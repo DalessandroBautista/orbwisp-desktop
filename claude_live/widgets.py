@@ -93,6 +93,10 @@ QWidget#root QFrame#switch QPushButton:checked { background: #42494a; color: #ff
 QFrame#dock { background: transparent; border: none; border-top: 1px solid #343b39; border-radius: 0; }
 QFrame#dock QToolButton:checked { background: #25312a; color: #bcf08c; border-radius: 11px; }
 QPushButton#model, QLineEdit { background: #242a2a; border-color: #383f3d; }
+QPushButton#chatToggle { background: transparent; border: none; border-radius: 12px; color: #9fb0a8; font-size: 12px; padding: 4px 10px; min-height: 14px; }
+QPushButton#chatToggle:hover { background: #232a28; color: #e6efe9; }
+QWidget#root QLabel#hint { font-size: 12px; color: #93a19a; }
+QLabel#claude { font-size: 14px; padding: 2px 6px; } QLabel#vos { font-size: 14px; } QLabel#note { font-size: 12px; }
 """.replace("FLECHA", os.path.join(os.path.dirname(__file__), "logos", "flecha.svg").replace("\\", "/"))
 
 SHAPES = {

@@ -80,9 +80,9 @@ class ShortcutText(unittest.TestCase):
 
         text = "Ctrl+Alt+Espacio · Hablar o enviar en modo manual"
         try:
-            shortcuts.SHIFT = False
+            shortcuts.SHIFT = shortcuts.ALTGR = False
             self.assertEqual(shortcuts.tk(text), i18n.tr(text))
             shortcuts.SHIFT = True
             self.assertIn("+Alt+Shift+", shortcuts.tk(text))
         finally:
-            shortcuts.SHIFT = False
+            shortcuts.SHIFT = shortcuts.ALTGR = False

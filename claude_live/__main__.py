@@ -1,5 +1,6 @@
 """OrbWisp: hablá con Claude Code mientras ve tu pantalla y tu puntero."""
 import argparse
+import html
 import json
 import os
 import re
@@ -72,6 +73,15 @@ def yes_or_no(text):
     if w[0] in NO:
         return False
     return True if " ".join(w) in YES else None
+
+
+def keycaps(text):
+    """Resalta las teclas de «Ctrl+Alt+M   Micrófono · Ctrl+Alt+V   Modo» y deja el resto atenuado."""
+    out = []
+    for part in re.split(r"\s+·\s+", text.strip()):
+        m = re.match(r"^(\S+\+\S+)\s+(.+)$", part)
+        out.append(f'<b style="color:#e6efe9">{html.escape(m[1])}</b>&nbsp;{html.escape(m[2])}' if m else html.escape(part))
+    return "&nbsp;&nbsp;·&nbsp;&nbsp;".join(out)
 
 
 class Bus(QObject):
@@ -266,8 +276,13 @@ class Window(QMainWindow):
         self.main_btn.setToolTip(tk("Ctrl+Alt+Espacio · Hablar o enviar en modo manual"))
         v.addWidget(switch)
         v.addLayout(row)
-        self.key_hint = QLabel(objectName="hint", alignment=Qt.AlignCenter)
+        self.key_hint = QLabel(objectName="hint", alignment=Qt.AlignCenter, wordWrap=True, textFormat=Qt.RichText)
+        self.key_hint.setSizePolicy(self.key_hint.sizePolicy().Policy.Ignored, self.key_hint.sizePolicy().Policy.Preferred)
         v.addWidget(self.key_hint)
+        self.chat_toggle = QPushButton(objectName="chatToggle", clicked=self.toggle_chat, cursor=Qt.PointingHandCursor,
+                                       toolTip=tr("Mostrar u ocultar la charla"))
+        self.chat_toggle.setSizePolicy(self.chat_toggle.sizePolicy().Policy.Ignored, self.chat_toggle.sizePolicy().Policy.Fixed)
+        v.addWidget(self.chat_toggle)
         self.pending = QPushButton(visible=False, clicked=self.remove_pending)
         self.pending.setIconSize(QSize(44, 26))
         v.addWidget(self.pending)
@@ -292,7 +307,7 @@ class Window(QMainWindow):
         t = QVBoxLayout(self.talk)
         t.setContentsMargins(0, 0, 0, 0)
         self.feed = Feed()
-        self.feed.setMinimumHeight(40)
+        self.feed.setMinimumHeight(150)
         t.addWidget(self.feed, 1)
         self.entry = QLineEdit(placeholderText=tr("También podés escribirle"))
         self.entry.returnPressed.connect(self.on_typed)
@@ -340,8 +355,7 @@ class Window(QMainWindow):
         m.addSeparator()
         keys = m.addMenu(tr("Atajos de teclado"))
         for key, title in BINDINGS:
-            name = tr("Espacio") if key == "Space" else key
-            keys.addAction(f"{title}\tCtrl+Alt+{'Shift+' if keys_mod.SHIFT else ''}{name}").setEnabled(False)
+            keys.addAction(f"{title}\t{keys_mod.label(key)}").setEnabled(False)
         keys.addSeparator()
         self.global_keys = keys.addAction(tr("Usar también desde otras ventanas"))
         self.global_keys.setCheckable(True)
@@ -401,8 +415,14 @@ class Window(QMainWindow):
         self.controls_col.setContentsMargins(pad, 0, pad, 0)
         self.dock_row.setContentsMargins(pad, 0, pad, 0)
         compact = not self.cfg["chat"]
-        self.orb.setMaximumHeight(64 if self.asks else min(300, int((side - 2 * pad) * 0.78)))
-        self.grid.setRowStretch(0, 3 if not two else 1)
+        orb_max = min(300, int((side - 2 * pad) * 0.78))
+        if self.cfg["chat"] and not two:
+            orb_max = min(orb_max, 150)  # con la charla abierta la bola cede lugar al texto
+        self.orb.setMinimumHeight(0 if self.asks else 100 if self.cfg["chat"] and not two else 0)
+        self.orb.setMaximumHeight(64 if self.asks else orb_max)
+        self.grid.setRowStretch(0, 1 if (two or self.cfg["chat"]) else 3)
+        if self.cfg["chat"] and not two:
+            self.grid.setRowStretch(1, 3)
         self.switch.setVisible(not self.asks)
         self.caption.setFixedHeight(48 if compact or two else 44)
 
@@ -416,6 +436,7 @@ class Window(QMainWindow):
     def show_chat(self):
         """Con la charla oculta queda sólo la bola y los controles."""
         on = self.cfg["chat"]
+        self.chat_toggle.setText(("▴  " if on else "▾  ") + tr("Mostrar u ocultar la charla"))
         self.talk.setVisible(on)
         self.arrange()
         self.root.layout().activate()
@@ -1045,8 +1066,8 @@ class Window(QMainWindow):
             return
         manual, rec, ready = self.cfg["manual"], self.ears.recording, self.ready()
         st = self.state()
-        self.key_hint.setText(tk("Ctrl+Alt+M   Micrófono     ·     Ctrl+Alt+V   Modo") if not manual else
-                              tk("Ctrl+Alt+Espacio   Hablar o enviar     ·     Ctrl+Alt+V   Modo"))
+        self.key_hint.setText(keycaps(tk("Ctrl+Alt+M   Micrófono     ·     Ctrl+Alt+V   Modo") if not manual else
+                                      tk("Ctrl+Alt+Espacio   Hablar o enviar     ·     Ctrl+Alt+V   Modo")))
         self.orb.set_state(st if ready else "off")
         state_name = NAMES[st]
         if st == "idle":
