@@ -2,10 +2,20 @@
 import json
 from pathlib import Path
 
-from .system import CONFIG
+from .system import CONFIG, FROZEN
 
 ROOT = Path(__file__).with_name("locales")
 LANGUAGES = json.loads((ROOT / "index.json").read_text("utf8"))
+
+
+def native_language():
+    from PySide6.QtCore import QLocale
+
+    tag = QLocale.system().name().lower().replace("_", "-")
+    if tag in {"zh-tw", "zh-hk", "zh-mo"}:
+        return "zh-TW"
+    primary = tag.split("-")[0]
+    return {"nb": "no", "nn": "no", "tl": "fil"}.get(primary, primary)
 
 
 def load_settings(config, bundled):
@@ -18,7 +28,7 @@ def load_settings(config, bundled):
     try:
         default = Path(bundled).read_text("utf8").strip()
     except OSError:
-        default = "es"
+        default = native_language() if FROZEN else "es"
     # Existing installations predate language selection and default to Rioplatense Spanish.
     default = "es" if cfg or default not in LANGUAGES else default
     ui = cfg.get("ui_language", default)

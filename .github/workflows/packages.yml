@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest, macos-15]
+        os: [ubuntu-22.04, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     steps:
@@ -32,6 +32,14 @@ jobs:
         run: bash empaquetar/mac.sh
       - if: runner.os == 'Linux'
         run: bash empaquetar/linux.sh
+      - name: Test native runtime
+        if: runner.os != 'Windows'
+        run: build/app/claude-live/claude-live --check-runtime
+      - name: Test Windows runtime
+        if: runner.os == 'Windows'
+        run: |
+          $process = Start-Process -FilePath build/app/claude-live/claude-live.exe -ArgumentList '--check-runtime' -Wait -PassThru
+          exit $process.ExitCode
       - uses: actions/upload-artifact@v4
         with:
           name: OrbWisp-${{ runner.os }}

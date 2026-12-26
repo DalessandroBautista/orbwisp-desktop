@@ -4,7 +4,7 @@
 
 Free, open-source voice assistant for Windows, macOS and Linux. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and sign in to a supported AI CLI. From this folder run `uv run --frozen python -m claude_live`. On Linux, install PulseAudio utilities, PipeWire, libsecret tools, FFmpeg and Qt system libraries first.
 
-Choose a language on the website before downloading the ZIP to set initial preferences. Change both languages in Settings → Language and restart. A plain checkout defaults to Spanish. Translations are machine-assisted. Not every language has speech recognition or synthesis. Online voices send response text to their providers. AI services may charge separately. Review permissions before enabling screen capture or automation.
+Choose a language on the website before downloading the ZIP to set initial preferences. Change both languages in Settings → Language and restart. A plain checkout defaults to Spanish. Standalone native packages use the system language on first launch when supported. Translations are machine-assisted. Not every language has speech recognition or synthesis. Online voices send response text to their providers. AI services may charge separately. Review permissions before enabling screen capture or automation.
 
 The original code uses the MIT license. Provider marks, third-party assets, dependencies and separately downloaded models retain their own terms. See `claude_live/logos` for credits.
 
@@ -47,7 +47,7 @@ En macOS usá ⌘ y Opción en lugar de Ctrl y Alt. En X11 podés activar **Opci
 - Con Pantalla activa se puede enviar el escritorio completo, incluidos todos los monitores en captura directa. **Zona** prepara un único recorte para el próximo mensaje. Esperá la miniatura antes de hablar. Al enviar o quitar ese recorte se apaga Pantalla. Volvé a activarla para compartir de nuevo.
 - Apagar el micrófono descarta el turno en curso y cierra la entrada de audio. En modo manual con el micrófono activo se ignoran las muestras fuera del turno.
 - Con cancelación de eco podés interrumpir mientras la IA habla. Sin ella, se pausa la escucha durante la reproducción para evitar realimentación. Con auriculares podés habilitar la interrupción en Opciones. El botón Interrumpir funciona en ambos casos.
-- Ante un pedido de permiso, usá Rechazar o Permitir una vez. La voz sólo permite aprobar lecturas y búsquedas locales identificadas como Read, read, Glob o Grep. Las frases ambiguas mantienen el pedido pendiente. Si el reconocimiento falla, usá los botones. Acciones automáticas está desactivada en configuraciones nuevas. Las existentes conservan su elección.
+- Ante un pedido de permiso, usá Rechazar o Permitir una vez. En español, la voz sólo permite aprobar lecturas y búsquedas locales identificadas como Read, read, Glob o Grep. Las frases ambiguas mantienen el pedido pendiente. Si el reconocimiento falla, usá los botones. Acciones automáticas está desactivada en configuraciones nuevas. Las existentes conservan su elección.
 - Si falta la IA configurada, elegí una instalada desde el selector. El botón de conversación alterna entre la esfera y la vista con transcripción. La app recuerda tu elección.
 - El historial de capturas conserva hasta dos minutos y limita los datos de cuadros a 64 MiB, salvo que un único cuadro supere ese tamaño. La ventana conserva las últimas 80 entradas. Las sesiones guardadas por cada proveedor son independientes.
 

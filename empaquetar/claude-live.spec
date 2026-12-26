@@ -1,5 +1,6 @@
 # PyInstaller: el mismo archivo para Linux, Windows y Mac.
 import os
+import re
 import sys
 import tomllib
 
@@ -25,7 +26,9 @@ a = Analysis([os.path.join(SPECPATH, "inicio.py")], pathex=[root], datas=datas, 
 a.datas = [x for x in a.datas if "/translations/" not in x[0].replace("\\", "/")]
 if sys.platform == "linux":  # éstas tienen que ser las del sistema: leen su configuración o dependen de su placa de video
     own = ("libfontconfig", "libfreetype", "libexpat", "libstdc++", "libgcc_s", "libpng", "libbrotli", "libuuid", "libGL", "libEGL", "libdrm")
-    a.binaries = [x for x in a.binaries if not os.path.basename(x[0]).startswith(own)]
+    # PyAV and Pillow load private, hash-qualified libraries by their exact names.
+    a.binaries = [x for x in a.binaries if not os.path.basename(x[0]).startswith(own)
+                  or re.search(r"-[a-f0-9]{8,}\.so", x[0])]
 exe = EXE(PYZ(a.pure), a.scripts, exclude_binaries=True, name="claude-live", console=False, icon=icon, upx=False)
 out = COLLECT(exe, a.binaries, a.datas, name="claude-live", upx=False)
 if mac:
