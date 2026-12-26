@@ -1,5 +1,4 @@
 """Ojos: graba la pantalla y el puntero, y arma las imágenes que ve Claude."""
-from .i18n import SPEECH, spoken, tr
 import base64
 import io
 import threading
@@ -11,6 +10,7 @@ import mss
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from .i18n import SPEECH, spoken, tr
 from .system import WAYLAND
 
 FPS = 3

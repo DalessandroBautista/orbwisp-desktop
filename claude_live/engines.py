@@ -2,7 +2,6 @@
 
 Claude Code usa su modo stream-json (brain.py); Codex, `app-server`; el resto, el protocolo ACP.
 Los catálogos salen siempre de cada programa: acá no hay listas escritas a mano."""
-from .i18n import tr
 import datetime
 import glob
 import json
@@ -13,6 +12,7 @@ import threading
 import time
 
 from .brain import VOICE_PROMPT, Brain, clean_env
+from .i18n import tr
 from .rpc import Rpc, RpcError
 from .system import CACHE, QUIET, TEXT, program
 

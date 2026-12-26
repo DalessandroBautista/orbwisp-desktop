@@ -1,5 +1,4 @@
 """OrbWisp: hablá con Claude Code mientras ve tu pantalla y tu puntero."""
-from .i18n import LANGUAGES, SPEECH, STT, UI, language_dialog, spoken, tr
 import argparse
 import json
 import os
@@ -39,6 +38,7 @@ from PySide6.QtWidgets import (
 from . import models
 from .audio import Ears, Mouth, SentenceSplitter
 from .engines import ALWAYS_ASK, CLIS, EFFORTS, Catalog, installed, make_brain
+from .i18n import LANGUAGES, SPEECH, STT, UI, language_dialog, spoken, tr
 from .orb import LOOKS, Orb
 from .panels import (
     FirstRun,
@@ -460,6 +460,11 @@ class Window(QMainWindow):
         if not self.available:
             self.chip.setText(tr("Elegir IA  ▾"))
         self.boxes["voice"].setText(tr("Voz activa") if self.mouth.enabled else tr("Sin voz"))
+        if self.cfg["speaker"] == "text":
+            self.boxes["voice"].setToolTip(tr("Solo texto"))
+            self.boxes["voice"].setEnabled(False)
+        else:
+            self.boxes["voice"].setEnabled(True)
         self.boxes["mic"].setText(tr("Mic. apagado") if self.ears.muted else tr("Mic. activo"))
         self.boxes["screen"].setText(tr("Sólo zona") if self.regions or self.selecting else
                                      tr("Pant. activa") if self.eyes.enabled else tr("Sin pantalla"))
@@ -574,7 +579,7 @@ class Window(QMainWindow):
         self.start_brain(self.brain.session if self.has_talk else None)
         self.refresh()
         if not self.cfg["auto"] and self.cfg["cli"] not in ALWAYS_ASK:
-            self.warn(f"{CLIS[self.cfg['cli']][0]} usa los permisos de su propia configuración: puede actuar sin preguntarte.")
+            self.warn(CLIS[self.cfg["cli"]][0] + " " + tr("usa los permisos de su propia configuración: puede actuar sin preguntarte."))
 
     # --- qué IA contesta
     def choice(self):
@@ -653,11 +658,11 @@ class Window(QMainWindow):
             if previous.strip():
                 dialog = QMessageBox(self)
                 dialog.setWindowTitle(tr("Cambiar de IA"))
-                dialog.setText(f"¿Qué querés compartir con {CLIS[cli][0]}?")
+                dialog.setText(tr("¿Qué querés compartir con") + " " + CLIS[cli][0] + "?")
                 dialog.setDetailedText(previous)
                 blank = dialog.addButton(tr("Empezar en blanco"), QMessageBox.AcceptRole)
                 carry = dialog.addButton(tr("Compartir texto"), QMessageBox.ActionRole)
-                dialog.addButton(QMessageBox.Cancel)
+                dialog.addButton(tr("Cancelar"), QMessageBox.RejectRole)
                 dialog.setDefaultButton(blank)
                 dialog.exec()
                 if dialog.clickedButton() not in (blank, carry):
@@ -666,7 +671,7 @@ class Window(QMainWindow):
             self.switch_cli(cli)
             if share:
                 self.attach_session(tr("charla anterior"), previous)
-        self.say_notice(f"Ahora hablás con {name}.")
+        self.say_notice(tr("Ahora hablás con") + " " + name)
 
     def switch_cli(self, cli, resume=None):
         self.mouth.stop()
@@ -706,7 +711,7 @@ class Window(QMainWindow):
     def attach_session(self, title, text):
         self.context.append((f"una sesión anterior: «{title}»", text))
         self.update_pending()
-        self.say_notice(f"Le paso «{title}» con lo próximo que digas.")
+        self.say_notice(tr("Va como contexto con lo próximo que digas") + " · " + title)
 
     def open_voices(self):
         d = VoicesDialog(self, self.cfg["speaker"], lambda: setattr(self.mouth.voices, "eleven_key", None))
@@ -877,7 +882,7 @@ class Window(QMainWindow):
                 self.add("vos", text)
                 self.resolve(allow)
                 return
-            self.warn(f"Oí «{text}». El permiso sigue pendiente.")
+            self.warn(tr("Usa los botones para aceptar o rechazar la solicitud.") + " · " + text)
             return
         self.submit(text, words)
 
@@ -941,7 +946,7 @@ class Window(QMainWindow):
         self.flush()
         self.acting = True
         self.refresh()
-        self.add(tr("acción"), ": ".join(filter(None, describe(name, data)))[:200])
+        self.add("acción", ": ".join(filter(None, describe(name, data)))[:200])
 
     def on_barge(self):
         self.mouth.pause()  # track() lo reanuda si era un ruido

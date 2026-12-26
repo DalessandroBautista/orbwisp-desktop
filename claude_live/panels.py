@@ -1,5 +1,4 @@
 """Selector de IA, modelo y esfuerzo; sesiones de otras IA; y voces."""
-from .i18n import SPEECH, tr
 import datetime
 import os
 import threading
@@ -30,6 +29,7 @@ from PySide6.QtWidgets import (
 
 from . import models, voices
 from .engines import ALWAYS_ASK, CLIS, EFFORTS, installed
+from .i18n import SPEECH, tr
 from .widgets import Feed, tool
 
 LOGOS = os.path.join(os.path.dirname(__file__), "logos")
@@ -297,8 +297,8 @@ class ModelPicker(QWidget):
         notes = []
         if data.get("error"):
             login = "auth" in data["error"].lower()
-            notes.append(f"Falta iniciar sesión: abrí una terminal y ejecutá «{CLIS[cli][1]}»." if login
-                         else f"No está disponible: {data['error'][:220]}")
+            notes.append(tr("Falta iniciar sesión: abrí una terminal y ejecutá «") + CLIS[cli][1] + "»" if login
+                         else tr("No está disponible:") + " " + data["error"][:220])
         elif cli == "opencode":
             notes.append(tr("Los grupos con clave propia, como OpenRouter o Google, pueden cobrar aparte de tu suscripción."))
         if cli not in ALWAYS_ASK and not data.get("error"):
@@ -326,7 +326,7 @@ class ModelPicker(QWidget):
 
     def show_pick(self):
         self.ok.setEnabled(bool(self.pick["model"]))
-        self.ok.setText(f"Usar {self.pick['name']}" if self.pick["model"] else tr("Elegí un modelo"))
+        self.ok.setText(tr("Usar") + " " + self.pick["name"] if self.pick["model"] else tr("Elegí un modelo"))
 
     def show_efforts(self, levels):
         while self.effort_row.count():
@@ -363,9 +363,9 @@ def ago(t):
         return ""
     mins = (time.time() - t) / 60
     if mins < 60:
-        return f"hace {max(1, int(mins))} min"
+        return f"{max(1, int(mins))} min"
     if mins < 60 * 24:
-        return f"hace {int(mins / 60)} h"
+        return f"{int(mins / 60)} h"
     return datetime.datetime.fromtimestamp(t).strftime("%d/%m/%Y")
 
 
@@ -412,7 +412,7 @@ class SessionsDialog(QDialog):
         row = QHBoxLayout()
         self.follow = QPushButton(tr("Seguirla acá"), objectName="main", clicked=self.on_follow, enabled=False)
         self.follow.setToolTip(tr("Abre esta charla en OrbWisp, con la misma IA y en su carpeta"))
-        self.give = QPushButton(f"Pasársela a {who}", clicked=self.on_give, enabled=False)
+        self.give = QPushButton(tr("Pasársela a") + " " + who, clicked=self.on_give, enabled=False)
         self.give.setToolTip(tr("Va como contexto con lo próximo que digas"))
         row.addWidget(self.follow)
         row.addWidget(self.give)
@@ -426,12 +426,12 @@ class SessionsDialog(QDialog):
         self.cli = cli
         self.list.clear()
         self.show_talk(None, [])
-        self.title.setText(f"Buscando las sesiones de {CLIS[cli][0]}…")
+        self.title.setText(tr("Buscando las sesiones de") + " " + CLIS[cli][0] + "…")
 
         def got(rows, error):
             if self.cli != cli:
                 return
-            self.title.setText(f"No pude leerlas: {error[:200]}" if error else
+            self.title.setText(tr("No pude leerlas:") + " " + error[:200] if error else
                                tr("Elegí una sesión para leerla") if rows else tr("No hay sesiones guardadas"))
             for r in rows or []:
                 it = QListWidgetItem(self.list)
@@ -459,7 +459,7 @@ class SessionsDialog(QDialog):
                 return
             self.show_talk(r, talk or [])
             if error:
-                self.where.setText(f"No pude leerla: {error[:300]}")
+                self.where.setText(tr("No pude leerla:") + " " + error[:300])
             elif not talk:
                 self.where.setText(tr("Esta sesión no tiene mensajes."))
         Job(lambda: self.catalog.consult(cli).read(r), got)
@@ -615,7 +615,7 @@ class VoicesDialog(QDialog):
                 if rows is not None:
                     VoicesDialog.eleven = rows
                     self.forget_key()
-                self.result(error, f"Conectada: sumé {len(rows or [])} voces de tu cuenta.")
+                self.result(error, str(len(rows or [])) + " " + tr("voces de tu cuenta."))
             Job(work, done)
         self.show_form([self.link(
             'Creá la clave en <a style="color:#a9b4ff" href="https://elevenlabs.io/app/settings/api-keys">elevenlabs.io</a>, '
@@ -669,7 +669,7 @@ class VoicesDialog(QDialog):
                     raise
 
             def done(new, error):
-                self.result(error, f"Lista la voz «{new}». Tocala para escucharla.")
+                self.result(error, tr("Voces") + " · " + new)
             Job(work, done)
         self.show_form(rows, tr("Clonar"), go)
 

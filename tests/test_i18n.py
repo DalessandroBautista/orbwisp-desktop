@@ -36,8 +36,9 @@ class Languages(unittest.TestCase):
                 self.assertTrue(vision.is_pointing(point))
 
     def test_recognizer(self):
-        from claude_live.audio import Ears
         import numpy as np
+
+        from claude_live.audio import Ears
         ears = Mock()
         ears.stt.transcribe.return_value = ([], None)
         for lang in ("de","en","ja","es"):

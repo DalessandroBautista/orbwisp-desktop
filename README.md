@@ -53,7 +53,7 @@ En macOS usá ⌘ y Opción en lugar de Ctrl y Alt. En X11 podés activar **Opci
 
 ## Cómo funciona
 
-- Voz a texto (Whisper Small, español fijo con contexto rioplatense), detección de habla (Silero) y texto a voz (Piper, `es_AR-daniela`, CC BY-SA 4.0) corren en la PC.
+- Voz a texto (Whisper Small, idioma de conversación seleccionado y contexto rioplatense para español), detección de habla (Silero) y texto a voz (Piper, `es_AR-daniela`, CC BY-SA 4.0) corren en la PC.
 - **Qué IA contesta**: el botón de arriba a la izquierda muestra logo, modelo y esfuerzo, y despliega las CLI instaladas. Claude Code usa stream-json; Codex, `app-server`; Antigravity, OpenCode, Copilot, Gemini y Grok, el protocolo ACP. Los modelos y esfuerzos los informa cada programa. Se usa el inicio de sesión de cada uno.
 - **Permisos**: Claude y Copilot preguntan antes de actuar si apagás Acciones automáticas. Codex, Antigravity y OpenCode respetan los permisos ya dados en su propia configuración y pueden actuar sin preguntar.
 - **Sesiones**: el reloj abre las charlas guardadas de cada IA, para leerlas, seguirlas acá o pasárselas como contexto a la que está hablando.
@@ -67,4 +67,4 @@ En macOS usá ⌘ y Opción en lugar de Ctrl y Alt. En X11 podés activar **Opci
 - En Wayland (el escritorio normal de Fedora) la pantalla se captura con el permiso del sistema (`portal.py`), que pregunta qué pantalla compartir. Ahí no se puede saber la posición exacta del puntero: no se marca el punto, pero el puntero sale dibujado en la imagen.
 - Lo que cambia entre sistemas está en `system.py`, `sound.py` y `portal.py`.
 
-Pruebas: `uv run python -m unittest tests.test_logic`
+Pruebas: `uv run python -m unittest tests.test_logic tests.test_i18n`

@@ -1,5 +1,4 @@
 """Las voces. En la PC: Daniela (Piper), Supertonic y Pocket TTS, que además clona. Por internet: Microsoft y ElevenLabs."""
-from .i18n import INFO, SPEECH, tr
 import glob
 import hashlib
 import io
@@ -19,6 +18,7 @@ import zipfile
 import numpy as np
 import sherpa_onnx as so
 
+from .i18n import INFO, SPEECH, tr
 from .system import DATA, MAC, QUIET, TEXT, WINDOWS, ffmpeg, secret
 from .system import save_secret as _save
 

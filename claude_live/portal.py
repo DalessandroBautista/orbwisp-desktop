@@ -1,5 +1,4 @@
 """Captura de pantalla en Wayland: el sistema pregunta qué pantalla compartir y entrega el video por PipeWire."""
-from .i18n import tr
 import io
 import itertools
 import os
@@ -9,6 +8,7 @@ import threading
 from PIL import Image
 
 from . import system
+from .i18n import tr
 
 TOKEN = os.path.join(system.CACHE, "pantalla-wayland")  # permiso ya dado: evita que pregunte cada vez
 DEST, PATH = "org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop"

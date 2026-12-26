@@ -1,5 +1,4 @@
 """Oídos y boca: micrófono -> texto con tiempos, y texto -> parlantes. Todo local."""
-from .i18n import SPEECH, STT, spoken, tr
 import collections
 import os
 import queue
@@ -10,6 +9,7 @@ import time
 import numpy as np
 import sherpa_onnx as so
 
+from .i18n import SPEECH, STT, spoken, tr
 from .models import FOLDER
 from .sound import Mic, Speaker
 from .voices import DEFAULT, VoiceError, Voices, one, online

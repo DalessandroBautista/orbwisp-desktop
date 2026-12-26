@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .i18n import tr
 from .system import pointer
 
 STYLE = """
@@ -193,7 +194,7 @@ class Feed(QScrollArea):
         w.label = QLabel(objectName=who if who in ("vos", "claude") else "note")
         if isinstance(body, QPixmap):
             w.label.setPixmap(body)
-            w.label.setToolTip("Lo que vio Claude")
+            w.label.setToolTip(tr("Pantalla"))
         else:
             w.label.setTextFormat(Qt.RichText)
             w.label.setWordWrap(True)

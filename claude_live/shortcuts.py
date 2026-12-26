@@ -1,9 +1,9 @@
 """Atajos Qt y registro opcional de tres combinaciones en X11."""
-from .i18n import tr
 from PySide6.QtCore import QSocketNotifier
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import QApplication
 
+from .i18n import tr
 from .system import LINUX, WAYLAND
 
 BINDINGS = (("M", tr("Activar o silenciar el micrófono")),

@@ -1,5 +1,4 @@
 """Los modelos de voz que corren en la PC: se bajan una sola vez y se verifican antes de usarlos."""
-from .i18n import tr
 import hashlib
 import os
 import shutil
@@ -7,6 +6,7 @@ import sys
 import tarfile
 import urllib.request
 
+from .i18n import tr
 from .system import DATA
 
 FOLDER = os.path.join(DATA, "models")
