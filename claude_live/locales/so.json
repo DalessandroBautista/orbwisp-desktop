@@ -328,5 +328,8 @@
  "Solo texto": "qoraal kaliya",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Codka Microsoft wuxuu u diraa qoraalka jawaabaha intarneedka.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Isticmaal badhamada si aad u aqbasho ama u diido codsiga",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ma jiro aqoonsi luqadan. Waad qori kartaa ama dooran kartaa luqad kale oo cod ah."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ma jiro aqoonsi luqadan. Waad qori kartaa ama dooran kartaa luqad kale oo cod ah.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "صرف متن",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft جو آواز انٽرنيٽ تي جوابن جو متن موڪلي ٿو.",
  "Usa los botones para aceptar o rechazar la solicitud.": "درخواست قبول ڪرڻ يا رد ڪرڻ لاءِ بٽڻ استعمال ڪريو.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "هن ٻوليءَ لاءِ ڪا به ٻولي جي سڃاڻپ ناهي. توھان ٽائيپ ڪري سگھو ٿا يا ٻي آواز جي ٻولي چونڊي سگھو ٿا."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "هن ٻوليءَ لاءِ ڪا به ٻولي جي سڃاڻپ ناهي. توھان ٽائيپ ڪري سگھو ٿا يا ٻي آواز جي ٻولي چونڊي سگھو ٿا.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

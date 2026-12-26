@@ -328,5 +328,8 @@
  "Solo texto": "ọrọ nikan",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Ohùn Microsoft nfi ọrọ ti awọn idahun ranṣẹ sori Intanẹẹti.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Lo awọn bọtini lati gba tabi kọ ibeere naa.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ko si idanimọ ọrọ fun ede yii. O le tẹ tabi yan ede ohun miiran."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ko si idanimọ ọrọ fun ede yii. O le tẹ tabi yan ede ohun miiran.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

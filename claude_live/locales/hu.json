@@ -328,5 +328,8 @@
  "Solo texto": "csak szöveg",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "A Microsoft hangja elküldi a válaszok szövegét az interneten keresztül.",
  "Usa los botones para aceptar o rechazar la solicitud.": "A kérés elfogadásához vagy elutasításához használja a gombokat.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ehhez a nyelvhez nincs beszédfelismerés. Gépelhet vagy választhat másik hangnyelvet."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ehhez a nyelvhez nincs beszédfelismerés. Gépelhet vagy választhat másik hangnyelvet.",
+ "Palabras de voz": "Hangszavak",
+ "Palabra de activación": "Aktiváló szó",
+ "Pausar y reanudar por voz": "Szüneteltetés és folytatás hanggal"
 }

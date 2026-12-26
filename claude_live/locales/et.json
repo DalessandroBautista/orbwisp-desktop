@@ -328,5 +328,8 @@
  "Solo texto": "ainult tekst",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsofti hääl saadab vastuste teksti üle Interneti.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Taotluse vastuvõtmiseks või tagasilükkamiseks kasutage nuppe.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Selle keele kõnetuvastus puudub. Saate trükkida või valida mõne muu häälekeele."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Selle keele kõnetuvastus puudub. Saate trükkida või valida mõne muu häälekeele.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

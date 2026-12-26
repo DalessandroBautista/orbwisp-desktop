@@ -328,5 +328,8 @@
  "Solo texto": "Diňe tekst",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft-yň sesi jogaplaryň tekstini internet arkaly iberýär.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Islegi kabul etmek ýa-da ret etmek üçin düwmeleri ulanyň.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu dil üçin söz tanamak ýok. Başga ses dilini ýazyp ýa-da saýlap bilersiňiz."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu dil üçin söz tanamak ýok. Başga ses dilini ýazyp ýa-da saýlap bilersiňiz.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

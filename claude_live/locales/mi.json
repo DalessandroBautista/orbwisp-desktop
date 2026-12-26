@@ -328,5 +328,8 @@
  "Solo texto": "kuputuhi anake",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Ka tukuna e te reo o Microsoft nga tuhinga o nga whakautu ki runga ipurangi.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Whakamahia nga paatene ki te whakaae, ki te whakakore ranei i te tono.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Karekau he mohiotanga korero mo tenei reo. Ka taea e koe te pato, te whiriwhiri ranei i tetahi atu reo reo."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Karekau he mohiotanga korero mo tenei reo. Ka taea e koe te pato, te whiriwhiri ranei i tetahi atu reo reo.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "텍스트만",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft의 음성은 인터넷을 통해 답변 텍스트를 보냅니다.",
  "Usa los botones para aceptar o rechazar la solicitud.": "버튼을 사용하여 요청을 수락하거나 거부합니다.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "이 언어에는 음성 인식 기능이 없습니다. 다른 음성 언어를 입력하거나 선택할 수 있습니다."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "이 언어에는 음성 인식 기능이 없습니다. 다른 음성 언어를 입력하거나 선택할 수 있습니다.",
+ "Palabras de voz": "음성 단어",
+ "Palabra de activación": "호출어",
+ "Pausar y reanudar por voz": "음성으로 일시중지 및 재개"
 }

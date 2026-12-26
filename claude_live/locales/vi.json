@@ -328,5 +328,8 @@
  "Solo texto": "chỉ văn bản",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Giọng nói của Microsoft gửi nội dung câu trả lời qua Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Sử dụng các nút để chấp nhận hoặc từ chối yêu cầu.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Không có nhận dạng giọng nói cho ngôn ngữ này. Bạn có thể nhập hoặc chọn ngôn ngữ giọng nói khác."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Không có nhận dạng giọng nói cho ngôn ngữ này. Bạn có thể nhập hoặc chọn ngôn ngữ giọng nói khác.",
+ "Palabras de voz": "Từ khóa giọng nói",
+ "Palabra de activación": "Từ đánh thức",
+ "Pausar y reanudar por voz": "Tạm dừng và tiếp tục bằng giọng nói"
 }

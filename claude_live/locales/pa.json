@@ -328,5 +328,8 @@
  "Solo texto": "ਸਿਰਫ਼ ਟੈਕਸਟ",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "ਮਾਈਕਰੋਸਾਫਟ ਦੀ ਆਵਾਜ਼ ਇੰਟਰਨੈੱਟ 'ਤੇ ਜਵਾਬਾਂ ਦਾ ਟੈਕਸਟ ਭੇਜਦੀ ਹੈ।",
  "Usa los botones para aceptar o rechazar la solicitud.": "ਬੇਨਤੀ ਨੂੰ ਸਵੀਕਾਰ ਜਾਂ ਅਸਵੀਕਾਰ ਕਰਨ ਲਈ ਬਟਨਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ।",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ਇਸ ਭਾਸ਼ਾ ਲਈ ਕੋਈ ਬੋਲੀ ਮਾਨਤਾ ਨਹੀਂ ਹੈ। ਤੁਸੀਂ ਟਾਈਪ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ ਕੋਈ ਹੋਰ ਅਵਾਜ਼ ਭਾਸ਼ਾ ਚੁਣ ਸਕਦੇ ਹੋ।"
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ਇਸ ਭਾਸ਼ਾ ਲਈ ਕੋਈ ਬੋਲੀ ਮਾਨਤਾ ਨਹੀਂ ਹੈ। ਤੁਸੀਂ ਟਾਈਪ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ ਕੋਈ ਹੋਰ ਅਵਾਜ਼ ਭਾਸ਼ਾ ਚੁਣ ਸਕਦੇ ਹੋ।",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

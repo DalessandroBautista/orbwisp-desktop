@@ -328,5 +328,8 @@
  "Solo texto": "テキストのみ",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft の音声は、回答のテキストをインターネット経由で送信します。",
  "Usa los botones para aceptar o rechazar la solicitud.": "ボタンを使用してリクエストを承認または拒否します。",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "この言語には音声認識がありません。別の音声言語を入力または選択できます。"
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "この言語には音声認識がありません。別の音声言語を入力または選択できます。",
+ "Palabras de voz": "音声ワード",
+ "Palabra de activación": "ウェイクワード",
+ "Pausar y reanudar por voz": "音声で一時停止・再開"
 }

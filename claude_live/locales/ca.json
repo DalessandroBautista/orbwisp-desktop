@@ -328,5 +328,8 @@
  "Solo texto": "Només text",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "La veu de Microsoft envia el text de les respostes per Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Fes servir els botons per acceptar o rebutjar la sol·licitud.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "No hi ha reconeixement de veu per a aquest idioma. Podeu escriure o triar un altre idioma de veu."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "No hi ha reconeixement de veu per a aquest idioma. Podeu escriure o triar un altre idioma de veu.",
+ "Palabras de voz": "Paraules de veu",
+ "Palabra de activación": "Paraula d'activació",
+ "Pausar y reanudar por voz": "Pausa i represa per veu"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "仅文本",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "微软的语音通过互联网发送答案文本。",
  "Usa los botones para aceptar o rechazar la solicitud.": "使用按钮接受或拒绝请求。",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "这种语言没有语音识别功能。您可以键入或选择其他语音语言。"
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "这种语言没有语音识别功能。您可以键入或选择其他语音语言。",
+ "Palabras de voz": "语音词",
+ "Palabra de activación": "唤醒词",
+ "Pausar y reanudar por voz": "语音暂停和恢复"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "یوازې متن",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "د مایکروسافټ غږ د ځوابونو متن د انټرنیټ له لارې لیږي.",
  "Usa los botones para aceptar o rechazar la solicitud.": "د غوښتنې منلو یا رد کولو لپاره تڼۍ وکاروئ.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "د دې ژبې لپاره د وینا پیژندنه شتون نلري. تاسو کولی شئ بله غږ ژبه ټایپ یا غوره کړئ."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "د دې ژبې لپاره د وینا پیژندنه شتون نلري. تاسو کولی شئ بله غږ ژبه ټایپ یا غوره کړئ.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

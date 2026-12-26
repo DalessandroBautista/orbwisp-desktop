@@ -328,5 +328,8 @@
  "Solo texto": "vetëm tekst",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Zëri i Microsoft dërgon tekstin e përgjigjeve përmes internetit.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Përdorni butonat për të pranuar ose refuzuar kërkesën.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Nuk ka njohje të të folurit për këtë gjuhë. Mund të shkruani ose të zgjidhni një gjuhë tjetër zanore."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Nuk ka njohje të të folurit për këtë gjuhë. Mund të shkruani ose të zgjidhni një gjuhë tjetër zanore.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

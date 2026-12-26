@@ -328,5 +328,8 @@
  "Solo texto": "толькі тэкст",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Голас Microsoft адпраўляе тэксты адказаў праз Інтэрнэт.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Выкарыстоўвайце кнопкі, каб прыняць або адхіліць запыт.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Для гэтай мовы не існуе распазнавання маўлення. Вы можаце ўвесці або выбраць іншую мову голасу."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Для гэтай мовы не існуе распазнавання маўлення. Вы можаце ўвесці або выбраць іншую мову голасу.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

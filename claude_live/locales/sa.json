@@ -328,5 +328,8 @@
  "Solo texto": "पाठमात्रम्",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "माइक्रोसॉफ्ट-संस्थायाः स्वरेण उत्तराणां पाठः अन्तर्जालमाध्यमेन प्रेष्यते ।",
  "Usa los botones para aceptar o rechazar la solicitud.": "अनुरोधं स्वीकुर्वितुं अस्वीकारं वा कर्तुं बटन्-उपयोगं कुर्वन्तु ।",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "अस्याः भाषायाः वाक्परिचयः नास्ति । अन्यां स्वरभाषां टङ्कयितुं वा चिन्वितुं वा शक्नुवन्ति ।"
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "अस्याः भाषायाः वाक्परिचयः नास्ति । अन्यां स्वरभाषां टङ्कयितुं वा चिन्वितुं वा शक्नुवन्ति ।",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

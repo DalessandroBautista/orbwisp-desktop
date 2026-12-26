@@ -328,5 +328,8 @@
  "Solo texto": "teacsa a-mhàin",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Bidh guth Microsoft a’ cur teacsa nam freagairtean thairis air an eadar-lìn.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Cleachd na putanan gus gabhail ris an iarrtas no a dhiùltadh.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Chan eil aithne cainnte ann airson a’ chànain seo. Faodaidh tu cànan guth eile a thaipeadh no a thaghadh."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Chan eil aithne cainnte ann airson a’ chànain seo. Faodaidh tu cànan guth eile a thaipeadh no a thaghadh.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

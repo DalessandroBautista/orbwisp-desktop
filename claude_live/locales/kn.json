@@ -328,5 +328,8 @@
  "Solo texto": "ಪಠ್ಯ ಮಾತ್ರ",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft ನ ಧ್ವನಿಯು ಉತ್ತರಗಳ ಪಠ್ಯವನ್ನು ಇಂಟರ್ನೆಟ್ ಮೂಲಕ ಕಳುಹಿಸುತ್ತದೆ.",
  "Usa los botones para aceptar o rechazar la solicitud.": "ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಲು ಅಥವಾ ತಿರಸ್ಕರಿಸಲು ಬಟನ್‌ಗಳನ್ನು ಬಳಸಿ.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ಈ ಭಾಷೆಗೆ ಯಾವುದೇ ಭಾಷಣ ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ. ನೀವು ಇನ್ನೊಂದು ಧ್ವನಿ ಭಾಷೆಯನ್ನು ಟೈಪ್ ಮಾಡಬಹುದು ಅಥವಾ ಆಯ್ಕೆ ಮಾಡಬಹುದು."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ಈ ಭಾಷೆಗೆ ಯಾವುದೇ ಭಾಷಣ ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ. ನೀವು ಇನ್ನೊಂದು ಧ್ವನಿ ಭಾಷೆಯನ್ನು ಟೈಪ್ ಮಾಡಬಹುದು ಅಥವಾ ಆಯ್ಕೆ ಮಾಡಬಹುದು.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

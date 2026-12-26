@@ -328,5 +328,8 @@
  "Solo texto": "test biss",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Il-vuċi ta' Microsoft tibgħat it-test tat-tweġibiet fuq l-Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Uża l-buttuni biex taċċetta jew tirrifjuta t-talba.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "M'hemm l-ebda rikonoxximent tad-diskors għal din il-lingwa. Tista' ttajpja jew tagħżel lingwa oħra tal-vuċi."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "M'hemm l-ebda rikonoxximent tad-diskors għal din il-lingwa. Tista' ttajpja jew tagħżel lingwa oħra tal-vuċi.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

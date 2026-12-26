@@ -328,5 +328,8 @@
  "Solo texto": "អត្ថបទតែប៉ុណ្ណោះ",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "សំឡេងរបស់ Microsoft ផ្ញើអត្ថបទនៃចម្លើយតាមអ៊ីនធឺណិត។",
  "Usa los botones para aceptar o rechazar la solicitud.": "ប្រើប៊ូតុងដើម្បីទទួលយក ឬបដិសេធសំណើ។",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "មិនមានការទទួលស្គាល់ការនិយាយសម្រាប់ភាសានេះទេ។ អ្នកអាចវាយ ឬជ្រើសរើសភាសាសំឡេងផ្សេងទៀត។"
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "មិនមានការទទួលស្គាល់ការនិយាយសម្រាប់ភាសានេះទេ។ អ្នកអាចវាយ ឬជ្រើសរើសភាសាសំឡេងផ្សេងទៀត។",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

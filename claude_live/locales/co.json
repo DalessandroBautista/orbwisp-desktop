@@ -328,5 +328,8 @@
  "Solo texto": "solu testu",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "A voce di Microsoft manda u testu di e risposte nantu à Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Aduprate i buttoni per accettà o rifiutà a dumanda.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ùn ci hè micca ricunniscenza di parlà per sta lingua. Pudete scrive o sceglie una altra lingua di voce."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ùn ci hè micca ricunniscenza di parlà per sta lingua. Pudete scrive o sceglie una altra lingua di voce.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "vain tekstiä",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoftin ääni lähettää vastaustekstit Internetin kautta.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Hyväksy tai hylkää pyyntö painikkeilla.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Tällä kielellä ei ole puheentunnistusta. Voit kirjoittaa tai valita toisen puhekielen."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Tällä kielellä ei ole puheentunnistusta. Voit kirjoittaa tai valita toisen puhekielen.",
+ "Palabras de voz": "Ääniohjaussanat",
+ "Palabra de activación": "Herätesana",
+ "Pausar y reanudar por voz": "Tauko ja jatko äänellä"
 }

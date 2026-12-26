@@ -328,5 +328,8 @@
  "Solo texto": "בלויז טעקסט",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "מייקראָסאָפֿט ס קול סענדז די טעקסט פון די ענטפֿערס איבער די אינטערנעט.",
  "Usa los botones para aceptar o rechazar la solicitud.": "ניצן די קנעפּלעך צו אָננעמען אָדער אָפּוואַרפן די בקשה.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "עס איז קיין רעדע דערקענונג פֿאַר דעם שפּראַך. איר קענען דרוקן אָדער קלייַבן אן אנדער קול שפּראַך."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "עס איז קיין רעדע דערקענונג פֿאַר דעם שפּראַך. איר קענען דרוקן אָדער קלייַבן אן אנדער קול שפּראַך.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "тек метин",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Джевапларнынъ метини Интернет ярдымынен Microsoftнынъ сеси ёллай.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Истекни къабул этмек я да ред этмек ичюн дёгмелерни къулланынъыз.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Бу тиль ичюн нутукъ танымасы ёкъ. Башкъа сес тилини язмакъ я да сечип алмакъ мумкюн."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Бу тиль ичюн нутукъ танымасы ёкъ. Башкъа сес тилини язмакъ я да сечип алмакъ мумкюн.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

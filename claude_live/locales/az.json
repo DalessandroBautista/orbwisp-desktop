@@ -328,5 +328,8 @@
  "Solo texto": "yalnız mətn",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoftun səsi cavabların mətnini internet üzərindən göndərir.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Sorğunu qəbul etmək və ya rədd etmək üçün düymələrdən istifadə edin.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu dil üçün nitqin tanınması yoxdur. You can type or choose another voice language."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu dil üçün nitqin tanınması yoxdur. You can type or choose another voice language.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

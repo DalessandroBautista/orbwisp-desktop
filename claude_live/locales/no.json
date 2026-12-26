@@ -328,5 +328,8 @@
  "Solo texto": "bare tekst",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsofts stemme sender teksten til svarene over Internett.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Bruk knappene for å godta eller avvise forespørselen.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Det er ingen talegjenkjenning for dette språket. Du kan skrive eller velge et annet talespråk."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Det er ingen talegjenkjenning for dette språket. Du kan skrive eller velge et annet talespråk.",
+ "Palabras de voz": "Stemmeord",
+ "Palabra de activación": "Vekkeord",
+ "Pausar y reanudar por voz": "Pause og gjenoppta med stemmen"
 }

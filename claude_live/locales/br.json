@@ -328,5 +328,8 @@
  "Solo texto": "testenn hepken",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Gant mouezh Microsoft e vez kaset testenn ar respontoù dre Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Implijit ar boutonoù evit degemer pe nac'h ar goulenn.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "N'eus anavezadur komz ebet evit ar yezh-mañ. Gallout a rit skrivañ pe dibab ur yezh mouezh all."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "N'eus anavezadur komz ebet evit ar yezh-mañ. Gallout a rit skrivañ pe dibab ur yezh mouezh all.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

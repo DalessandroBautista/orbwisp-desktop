@@ -328,5 +328,8 @@
  "Solo texto": "فقط متن",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "صدای مایکروسافت متن پاسخ ها را از طریق اینترنت ارسال می کند.",
  "Usa los botones para aceptar o rechazar la solicitud.": "از دکمه ها برای قبول یا رد درخواست استفاده کنید.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "هیچ تشخیص گفتاری برای این زبان وجود ندارد. می توانید زبان صوتی دیگری را تایپ یا انتخاب کنید."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "هیچ تشخیص گفتاری برای این زبان وجود ندارد. می توانید زبان صوتی دیگری را تایپ یا انتخاب کنید.",
+ "Palabras de voz": "کلمات صوتی",
+ "Palabra de activación": "کلمه فعال‌سازی",
+ "Pausar y reanudar por voz": "مکث و ازسرگیری با صدا"
 }

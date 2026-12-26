@@ -328,5 +328,8 @@
  "Solo texto": "faqat matn",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft ovozi javoblar matnini Internet orqali yuboradi.",
  "Usa los botones para aceptar o rechazar la solicitud.": "So'rovni qabul qilish yoki rad etish uchun tugmalardan foydalaning.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu til uchun nutqni aniqlash imkoniyati mavjud emas. Siz boshqa ovozli tilni yozishingiz yoki tanlashingiz mumkin."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu til uchun nutqni aniqlash imkoniyati mavjud emas. Siz boshqa ovozli tilni yozishingiz yoki tanlashingiz mumkin.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

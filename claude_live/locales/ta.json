@@ -328,5 +328,8 @@
  "Solo texto": "உரை மட்டுமே",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "மைக்ரோசாப்ட் குரல் இணையத்தில் பதில்களின் உரையை அனுப்புகிறது.",
  "Usa los botones para aceptar o rechazar la solicitud.": "கோரிக்கையை ஏற்க அல்லது நிராகரிக்க பொத்தான்களைப் பயன்படுத்தவும்.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "இந்த மொழிக்கு பேச்சு அங்கீகாரம் இல்லை. நீங்கள் வேறு குரல் மொழியை தட்டச்சு செய்யலாம் அல்லது தேர்வு செய்யலாம்."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "இந்த மொழிக்கு பேச்சு அங்கீகாரம் இல்லை. நீங்கள் வேறு குரல் மொழியை தட்டச்சு செய்யலாம் அல்லது தேர்வு செய்யலாம்.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

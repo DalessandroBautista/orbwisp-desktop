@@ -328,5 +328,8 @@
  "Solo texto": "solo testo",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "La voce di Microsoft invia il testo delle risposte su Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Utilizzare i pulsanti per accettare o rifiutare la richiesta.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Non è disponibile il riconoscimento vocale per questa lingua. Puoi digitare o scegliere un'altra lingua vocale."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Non è disponibile il riconoscimento vocale per questa lingua. Puoi digitare o scegliere un'altra lingua vocale.",
+ "Palabras de voz": "Parole vocali",
+ "Palabra de activación": "Parola di attivazione",
+ "Pausar y reanudar por voz": "Pausa e ripresa a voce"
 }

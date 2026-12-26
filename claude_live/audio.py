@@ -76,6 +76,9 @@ def words_with_times(tokens, stamps, t0):
 now0 = time.monotonic
 
 
+STANDBY_S = 6.0  # en pausa, los tramos más largos que esto no son una orden
+
+
 class Ears(threading.Thread):
     """on_partial(texto) por tramo; on_text(texto, palabras) al cerrar el turno.
 
@@ -88,6 +91,8 @@ class Ears(threading.Thread):
         self.on_partial = on_partial
         self.pause = 2.0  # silencio que cierra el turno
         self.manual = False
+        self.brand = False  # con palabra de activación: el reconocedor aprende el nombre «OrbWisp»
+        self.standby = False  # pausada por voz: sólo importan las frases cortas
         self.recording = False  # sólo en manual
         self._end_at = None  # cierre pedido con el botón
         self._drop = False
@@ -289,6 +294,13 @@ class Ears(threading.Thread):
                 self._end_at, self._drop, self.recording = None, False, False
             self._live = talking or open_turn
 
+    def _prompt(self, language):
+        base = "Conversación en español rioplatense de Argentina. Che, mirá, fijate, podés, avisame, pará, dale." \
+            if language == "es" else ""
+        if self.brand:
+            base += " Oye OrbWisp. OrbWisp, abrí la carpeta." if language == "es" else " Hey OrbWisp. OrbWisp."
+        return base.strip() or None
+
     def _decode(self, t0, samples, language=STT):
         if not language:
             return "", []
@@ -297,8 +309,7 @@ class Ears(threading.Thread):
         segments, _ = self.stt.transcribe(
             samples, language=language, task="transcribe", beam_size=3, word_timestamps=True,
             condition_on_previous_text=False, temperature=0.0, vad_filter=False,
-            initial_prompt="Conversación en español rioplatense de Argentina. Che, mirá, fijate, podés, avisame, pará, dale."
-            if language == "es" else None)
+            initial_prompt=self._prompt(language))
         parts, marks = [], []
         for seg in segments:
             if seg.no_speech_prob > 0.65 and seg.avg_logprob < -0.65:
@@ -332,6 +343,8 @@ class Ears(threading.Thread):
                 return
             self.on_text("" if bad else full, None if t0 == "drop" else words)
             return
+        if self.standby and len(samples) > STANDBY_S * RATE:
+            return  # una charla larga (un video, por ejemplo) no se descifra: ahorra batería
         got, marks = self._decode(t0, samples)
         if self.epoch != self._decode_epoch:
             return

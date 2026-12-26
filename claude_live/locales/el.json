@@ -328,5 +328,8 @@
  "Solo texto": "μόνο κείμενο",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Η φωνή της Microsoft στέλνει το κείμενο των απαντήσεων μέσω του Διαδικτύου.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Χρησιμοποιήστε τα κουμπιά για να αποδεχτείτε ή να απορρίψετε το αίτημα.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Δεν υπάρχει αναγνώριση ομιλίας για αυτήν τη γλώσσα. Μπορείτε να πληκτρολογήσετε ή να επιλέξετε άλλη γλώσσα φωνής."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Δεν υπάρχει αναγνώριση ομιλίας για αυτήν τη γλώσσα. Μπορείτε να πληκτρολογήσετε ή να επιλέξετε άλλη γλώσσα φωνής.",
+ "Palabras de voz": "Φωνητικές λέξεις",
+ "Palabra de activación": "Λέξη ενεργοποίησης",
+ "Pausar y reanudar por voz": "Παύση και συνέχιση με τη φωνή"
 }

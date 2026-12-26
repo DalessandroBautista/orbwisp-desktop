@@ -328,5 +328,8 @@
  "Solo texto": "solament tèxte",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "La votz de Microsoft manda lo tèxte de las responsas per internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Utilizatz los botons per acceptar o refusar la demanda.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "I a pas cap de reconeissença vocala per aquesta lenga. Podètz picar o causir una autra lenga vocala."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "I a pas cap de reconeissença vocala per aquesta lenga. Podètz picar o causir una autra lenga vocala.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

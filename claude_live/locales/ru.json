@@ -328,5 +328,8 @@
  "Solo texto": "только текст",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Голос Microsoft отправляет текст ответов через Интернет.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Используйте кнопки, чтобы принять или отклонить запрос.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Для этого языка не существует распознавания речи. Вы можете ввести или выбрать другой язык голосовой связи."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Для этого языка не существует распознавания речи. Вы можете ввести или выбрать другой язык голосовой связи.",
+ "Palabras de voz": "Голосовые слова",
+ "Palabra de activación": "Слово активации",
+ "Pausar y reanudar por voz": "Пауза и возобновление голосом"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "samo besedilo",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoftov glas pošlje besedilo odgovorov po internetu.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Uporabite gumbe za sprejem ali zavrnitev zahteve.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Za ta jezik ni prepoznavanja govora. Lahko vnesete ali izberete drug glasovni jezik."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Za ta jezik ni prepoznavanja govora. Lahko vnesete ali izberete drug glasovni jezik.",
+ "Palabras de voz": "Glasovne besede",
+ "Palabra de activación": "Aktivacijska beseda",
+ "Pausar y reanudar por voz": "Premor in nadaljevanje z glasom"
 }

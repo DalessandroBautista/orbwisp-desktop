@@ -328,5 +328,8 @@
  "Solo texto": "yalnızca metin",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft'un sesi yanıtların metnini İnternet üzerinden gönderir.",
  "Usa los botones para aceptar o rechazar la solicitud.": "İsteği kabul etmek veya reddetmek için butonları kullanın.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu dil için konuşma tanıma özelliği yoktur. Başka bir ses dili yazabilir veya seçebilirsiniz."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu dil için konuşma tanıma özelliği yoktur. Başka bir ses dili yazabilir veya seçebilirsiniz.",
+ "Palabras de voz": "Sesli sözcükler",
+ "Palabra de activación": "Uyandırma sözcüğü",
+ "Pausar y reanudar por voz": "Sesle duraklat ve devam et"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "শুধুমাত্র পাঠ্য",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "মাইক্রোসফটের ভয়েস ইন্টারনেটের মাধ্যমে উত্তরের পাঠ্য পাঠায়।",
  "Usa los botones para aceptar o rechazar la solicitud.": "অনুরোধ গ্রহণ বা প্রত্যাখ্যান করতে বোতাম ব্যবহার করুন.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "এই ভাষার জন্য কোন বক্তৃতা স্বীকৃতি নেই। আপনি অন্য ভয়েস ভাষা টাইপ বা চয়ন করতে পারেন।"
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "এই ভাষার জন্য কোন বক্তৃতা স্বীকৃতি নেই। আপনি অন্য ভয়েস ভাষা টাইপ বা চয়ন করতে পারেন।",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

@@ -86,7 +86,7 @@ class Logic(unittest.TestCase):
 
     def test_yes_before_prompt_does_not_count(self):
         got = []
-        w = mock.Mock(asks=[("1", "Read", {})], asked_at=10.0, partial="")
+        w = mock.Mock(asks=[("1", "Read", {})], asked_at=10.0, partial="", voice_gate=lambda t: t)
         w.resolve = got.append
         Window.on_heard(w, "Sí, dale.", [("Sí,", 9.0), ("dale.", 9.4)])
         self.assertEqual(got, [])
@@ -261,7 +261,7 @@ class Logic(unittest.TestCase):
         for text in ("Bueno, cancelalo", "Sí, pero esperá", "Si falla avisame", "See.", "Claro", "Sí, no sé"):
             self.assertIsNot(yes_or_no(text), True)
         for tool in ("Bash", "Write", "edit", "execute", "other"):
-            w = mock.Mock(asks=[("1", tool, {})], asked_at=5)
+            w = mock.Mock(asks=[("1", tool, {})], asked_at=5, voice_gate=lambda t: t)
             for text in ("Sí", "Bueno, cancelalo", "Sí, quiero revisar antes de seguir con esto"):
                 Window.on_heard(w, text, [(text, 10)])
             w.resolve.assert_not_called()

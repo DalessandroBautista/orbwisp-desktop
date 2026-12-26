@@ -328,5 +328,8 @@
  "Solo texto": "النص فقط",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "يرسل صوت Microsoft نص الإجابات عبر الإنترنت.",
  "Usa los botones para aceptar o rechazar la solicitud.": "استخدم الأزرار لقبول الطلب أو رفضه.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "لا يوجد التعرف على الكلام لهذه اللغة. يمكنك الكتابة أو اختيار لغة صوتية أخرى."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "لا يوجد التعرف على الكلام لهذه اللغة. يمكنك الكتابة أو اختيار لغة صوتية أخرى.",
+ "Palabras de voz": "كلمات صوتية",
+ "Palabra de activación": "كلمة التنشيط",
+ "Pausar y reanudar por voz": "الإيقاف المؤقت والاستئناف بالصوت"
 }

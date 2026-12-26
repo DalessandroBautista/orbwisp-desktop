@@ -328,5 +328,8 @@
  "Solo texto": "text only",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Vox Microsoft emittit textum responsabilium in Interreti.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Utere tesserae ad petitionem aut admiserit aut reiecerit.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Non est agnitio sermonis huius linguae. Linguam unam vel aliam vocem eligere potes."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Non est agnitio sermonis huius linguae. Linguam unam vel aliam vocem eligere potes.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

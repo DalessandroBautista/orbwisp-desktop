@@ -328,5 +328,8 @@
  "Solo texto": "පෙළ පමණි",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "මයික්‍රොසොෆ්ට් හඬ අන්තර්ජාලය හරහා පිළිතුරු පෙළ යවයි.",
  "Usa los botones para aceptar o rechazar la solicitud.": "ඉල්ලීම පිළිගැනීමට හෝ ප්‍රතික්ෂේප කිරීමට බොත්තම් භාවිතා කරන්න.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "මෙම භාෂාව සඳහා කථන හඳුනාගැනීමක් නොමැත. ඔබට වෙනත් හඬ භාෂාවක් ටයිප් කිරීමට හෝ තෝරා ගැනීමට හැකිය."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "මෙම භාෂාව සඳහා කථන හඳුනාගැනීමක් නොමැත. ඔබට වෙනත් හඬ භාෂාවක් ටයිප් කිරීමට හෝ තෝරා ගැනීමට හැකිය.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

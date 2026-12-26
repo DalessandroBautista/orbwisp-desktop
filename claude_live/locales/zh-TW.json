@@ -328,5 +328,8 @@
  "Solo texto": "僅文本",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "微軟的語音透過網路傳送答案文字。",
  "Usa los botones para aceptar o rechazar la solicitud.": "使用按钮接受或拒绝请求。",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "這種語言沒有語音辨識功能。您可以鍵入或選擇其他語音語言。"
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "這種語言沒有語音辨識功能。您可以鍵入或選擇其他語音語言。",
+ "Palabras de voz": "語音詞",
+ "Palabra de activación": "喚醒詞",
+ "Pausar y reanudar por voz": "語音暫停與恢復"
 }

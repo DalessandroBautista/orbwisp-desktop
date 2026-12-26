@@ -328,5 +328,8 @@
  "Solo texto": "танҳо матн",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Овози Microsoft матни ҷавобҳоро тавассути Интернет мефиристад.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Барои қабул ё рад кардани дархост тугмаҳоро истифода баред.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Барои ин забон эътирофи нутқ вуҷуд надорад. Шумо метавонед забони дигари овозиро нависед ё интихоб кунед."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Барои ин забон эътирофи нутқ вуҷуд надорад. Шумо метавонед забони дигари овозиро нависед ё интихоб кунед.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

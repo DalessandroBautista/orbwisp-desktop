@@ -328,5 +328,8 @@
  "Solo texto": "تەنها دەق",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "دەنگی مایکرۆسۆفت دەقی وەڵامەکان لە ڕێگەی ئینتەرنێتەوە دەنێرێت.",
  "Usa los botones para aceptar o rechazar la solicitud.": "بۆ قبوڵکردن یان ڕەتکردنەوەی داواکارییەکە دوگمەکان بەکاربهێنە.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ناسینی قسەکردن بۆ ئەم زمانە نییە. دەتوانیت زمانێکی دەنگی تر بنووسیت یان هەڵبژێریت."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ناسینی قسەکردن بۆ ئەم زمانە نییە. دەتوانیت زمانێکی دەنگی تر بنووسیت یان هەڵبژێریت.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

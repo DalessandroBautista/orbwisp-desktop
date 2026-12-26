@@ -328,5 +328,8 @@
  "Solo texto": "numai text",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Vocea Microsoft trimite textul răspunsurilor prin Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Folosiți butoanele pentru a accepta sau a respinge cererea.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Nu există recunoaștere a vorbirii pentru această limbă. Puteți introduce sau alege o altă limbă vocală."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Nu există recunoaștere a vorbirii pentru această limbă. Puteți introduce sau alege o altă limbă vocală.",
+ "Palabras de voz": "Cuvinte vocale",
+ "Palabra de activación": "Cuvânt de activare",
+ "Pausar y reanudar por voz": "Pauză și reluare prin voce"
 }

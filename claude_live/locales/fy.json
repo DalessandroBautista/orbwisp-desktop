@@ -328,5 +328,8 @@
  "Solo texto": "allinnich tekst",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "De stim fan Microsoft stjoert de tekst fan 'e antwurden oer it ynternet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Brûk de knoppen om it fersyk te akseptearjen of te fersmiten.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "D'r is gjin spraakherkenning foar dizze taal. Jo kinne in oare stimtaal typen of kieze."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "D'r is gjin spraakherkenning foar dizze taal. Jo kinne in oare stimtaal typen of kieze.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

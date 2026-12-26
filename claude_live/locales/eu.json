@@ -328,5 +328,8 @@
  "Solo texto": "testua soilik",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft-en ahotsak erantzunen testua Internet bidez bidaltzen du.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Erabili botoiak eskaera onartzeko edo ukatzeko.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Hizkuntza honetarako ez dago hizketa-aitorpenik. Beste ahots-hizkuntza bat idatzi edo hauta dezakezu."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Hizkuntza honetarako ez dago hizketa-aitorpenik. Beste ahots-hizkuntza bat idatzi edo hauta dezakezu.",
+ "Palabras de voz": "Ahots-hitzak",
+ "Palabra de activación": "Aktibazio-hitza",
+ "Pausar y reanudar por voz": "Ahotsez pausatu eta berrekin"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "ጽሑፍ ብቻ",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "የማይክሮሶፍት ድምጽ የመልሶቹን ጽሁፍ በኢንተርኔት ይልካል።",
  "Usa los botones para aceptar o rechazar la solicitud.": "ጥያቄውን ለመቀበል ወይም ላለመቀበል አዝራሮቹን ይጠቀሙ።",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ለዚህ ቋንቋ ምንም የንግግር እውቅና የለም. ሌላ የድምጽ ቋንቋ መተየብ ወይም መምረጥ ትችላለህ።"
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ለዚህ ቋንቋ ምንም የንግግር እውቅና የለም. ሌላ የድምጽ ቋንቋ መተየብ ወይም መምረጥ ትችላለህ።",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

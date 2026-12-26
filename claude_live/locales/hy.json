@@ -328,5 +328,8 @@
  "Solo texto": "միայն տեքստ",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft-ի ձայնը պատասխանների տեքստն ուղարկում է համացանցով։",
  "Usa los botones para aceptar o rechazar la solicitud.": "Օգտագործեք կոճակները՝ հարցումն ընդունելու կամ մերժելու համար:",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Այս լեզվի համար խոսքի ճանաչում չկա: Դուք կարող եք մուտքագրել կամ ընտրել այլ ձայնային լեզու:"
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Այս լեզվի համար խոսքի ճանաչում չկա: Դուք կարող եք մուտքագրել կամ ընտրել այլ ձայնային լեզու:",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "text lang",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Ipinapadala ng boses ng Microsoft ang teksto ng mga sagot sa Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Gamitin ang mga pindutan upang tanggapin o tanggihan ang kahilingan.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Walang speech recognition para sa wikang ito. Maaari kang mag-type o pumili ng ibang voice language."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Walang speech recognition para sa wikang ito. Maaari kang mag-type o pumili ng ibang voice language.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

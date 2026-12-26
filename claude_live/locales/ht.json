@@ -328,5 +328,8 @@
  "Solo texto": "tèks sèlman",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Vwa Microsoft voye tèks repons yo sou entènèt la.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Sèvi ak bouton yo pou aksepte oswa rejte demann lan.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Pa gen okenn rekonesans lapawòl pou lang sa a. Ou ka tape oswa chwazi yon lòt lang vwa."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Pa gen okenn rekonesans lapawòl pou lang sa a. Ou ka tape oswa chwazi yon lòt lang vwa.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

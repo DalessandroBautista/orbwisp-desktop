@@ -328,5 +328,8 @@
  "Solo texto": "umbhalo kuphela",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Izwi leMicrosoft lithumela umbhalo wezimpendulo nge-inthanethi.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Sebenzisa izinkinobho ukuze wamukele noma wenqabe isicelo.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Akukho ukuqashelwa kwenkulumo kwalolu limi. Ungathayipha noma ukhethe olunye ulimi lwezwi."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Akukho ukuqashelwa kwenkulumo kwalolu limi. Ungathayipha noma ukhethe olunye ulimi lwezwi.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

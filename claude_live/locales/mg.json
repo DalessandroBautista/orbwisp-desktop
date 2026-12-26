@@ -328,5 +328,8 @@
  "Solo texto": "soratra ihany",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Ny feon'i Microsoft dia mandefa ny lahatsoratry ny valiny amin'ny Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Ampiasao ny bokotra hanaiky na handà ny fangatahana.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Tsy misy fanekena kabary ho an'ity fiteny ity. Afaka mitendry na misafidy fiteny hafa amin'ny feo ianao."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Tsy misy fanekena kabary ho an'ity fiteny ity. Afaka mitendry na misafidy fiteny hafa amin'ny feo ianao.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

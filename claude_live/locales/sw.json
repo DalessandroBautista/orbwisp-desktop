@@ -328,5 +328,8 @@
  "Solo texto": "maandishi pekee",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Sauti ya Microsoft hutuma maandishi ya majibu kupitia mtandao.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Tumia vitufe kukubali au kukataa ombi.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Hakuna utambuzi wa usemi kwa lugha hii. Unaweza kuandika au kuchagua lugha nyingine ya sauti."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Hakuna utambuzi wa usemi kwa lugha hii. Unaweza kuandika au kuchagua lugha nyingine ya sauti.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "טקסט בלבד",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "קולה של מיקרוסופט שולח את הטקסט של התשובות דרך האינטרנט.",
  "Usa los botones para aceptar o rechazar la solicitud.": "השתמש בלחצנים כדי לקבל או לדחות את הבקשה.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "אין זיהוי דיבור לשפה זו. אתה יכול להקליד או לבחור שפה קולית אחרת."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "אין זיהוי דיבור לשפה זו. אתה יכול להקליד או לבחור שפה קולית אחרת.",
+ "Palabras de voz": "מילות קול",
+ "Palabra de activación": "מילת הפעלה",
+ "Pausar y reanudar por voz": "השהיה והמשך בקול"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "फक्त मजकूर",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "मायक्रोसॉफ्टचा आवाज इंटरनेटवर उत्तरांचा मजकूर पाठवतो.",
  "Usa los botones para aceptar o rechazar la solicitud.": "विनंती स्वीकारण्यासाठी किंवा नाकारण्यासाठी बटणे वापरा.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "या भाषेसाठी कोणतीही उच्चार ओळख नाही. तुम्ही टाइप करू शकता किंवा दुसरी व्हॉइस भाषा निवडू शकता."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "या भाषेसाठी कोणतीही उच्चार ओळख नाही. तुम्ही टाइप करू शकता किंवा दुसरी व्हॉइस भाषा निवडू शकता.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

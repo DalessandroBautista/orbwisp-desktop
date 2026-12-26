@@ -39,7 +39,8 @@ class Languages(unittest.TestCase):
         import numpy as np
 
         from claude_live.audio import Ears
-        ears = Mock()
+        ears = Mock(brand=False)
+        ears._prompt = lambda language: Ears._prompt(ears, language)
         ears.stt.transcribe.return_value = ([], None)
         for lang in ("de","en","ja","es"):
             Ears._decode(ears,0,np.ones(512),language=lang)
@@ -86,3 +87,11 @@ class ShortcutText(unittest.TestCase):
             self.assertIn("+Alt+Shift+", shortcuts.tk(text))
         finally:
             shortcuts.SHIFT = shortcuts.ALTGR = False
+
+    def test_brand_prompt_only_with_wake_word(self):
+        from claude_live.audio import Ears
+        ears = Mock(brand=True)
+        self.assertIn("OrbWisp", Ears._prompt(ears, "es"))
+        self.assertIn("OrbWisp", Ears._prompt(ears, "en"))
+        ears.brand = False
+        self.assertIsNone(Ears._prompt(ears, "en"))

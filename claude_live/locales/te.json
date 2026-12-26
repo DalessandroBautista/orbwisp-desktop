@@ -328,5 +328,8 @@
  "Solo texto": "వచనం మాత్రమే",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft వాయిస్ ఇంటర్నెట్ ద్వారా సమాధానాల వచనాన్ని పంపుతుంది.",
  "Usa los botones para aceptar o rechazar la solicitud.": "అభ్యర్థనను ఆమోదించడానికి లేదా తిరస్కరించడానికి బటన్లను ఉపయోగించండి.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ఈ భాషకు ప్రసంగ గుర్తింపు లేదు. మీరు మరొక వాయిస్ భాషను టైప్ చేయవచ్చు లేదా ఎంచుకోవచ్చు."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ఈ భాషకు ప్రసంగ గుర్తింపు లేదు. మీరు మరొక వాయిస్ భాషను టైప్ చేయవచ్చు లేదా ఎంచుకోవచ్చు.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

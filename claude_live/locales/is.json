@@ -328,5 +328,8 @@
  "Solo texto": "aðeins texta",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Rödd Microsoft sendir texta svara yfir netið.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Notaðu hnappana til að samþykkja eða hafna beiðninni.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Það er engin talgreining fyrir þetta tungumál. Þú getur slegið inn eða valið annað raddmál."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Það er engin talgreining fyrir þetta tungumál. Þú getur slegið inn eða valið annað raddmál.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

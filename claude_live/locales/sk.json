@@ -328,5 +328,8 @@
  "Solo texto": "iba text",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Hlas Microsoftu posiela text odpovedí cez internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Na prijatie alebo odmietnutie žiadosti použite tlačidlá.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Pre tento jazyk neexistuje rozpoznávanie reči. Môžete zadať alebo zvoliť iný jazyk hlasu."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Pre tento jazyk neexistuje rozpoznávanie reči. Môžete zadať alebo zvoliť iný jazyk hlasu.",
+ "Palabras de voz": "Hlasové slová",
+ "Palabra de activación": "Aktivačné slovo",
+ "Pausar y reanudar por voz": "Pozastaviť a obnoviť hlasom"
 }

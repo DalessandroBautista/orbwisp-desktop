@@ -328,5 +328,8 @@
  "Solo texto": "téks wungkul",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Sora Microsoft ngirimkeun téks jawaban ngaliwatan Internét.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Anggo tombol pikeun nampi atanapi nampik pamundut.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Teu aya pangakuan ucapan pikeun basa ieu. Anjeun tiasa ngetik atanapi milih basa sora anu sanés."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Teu aya pangakuan ucapan pikeun basa ieu. Anjeun tiasa ngetik atanapi milih basa sora anu sanés.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

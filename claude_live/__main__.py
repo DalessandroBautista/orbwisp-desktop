@@ -51,6 +51,7 @@ from .panels import (
     transcript,
 )
 from . import shortcuts as keys_mod
+from . import wake
 from .shortcuts import BINDINGS, Shortcuts, tk
 from .system import CONFIG, FROZEN, LINUX, WAYLAND, pointer, prepare, window_rect
 from .vision import Eyes, image_block
@@ -143,6 +144,8 @@ class Window(QMainWindow):
             self.cfg["cwd"] = os.path.abspath(args.dir)
         if not os.path.isdir(self.cfg.get("cwd", "")):
             self.cfg["cwd"] = os.path.expanduser("~")
+        self.vpause = False  # escucha pausada con la voz: sólo se oye la palabra para volver
+        self.awake_until = 0.0
         self.zone_id = 0
         self.selecting = False
         self.regions, self.asks, self.picker_panel = [], [], None
@@ -196,7 +199,7 @@ class Window(QMainWindow):
     def _build(self):
         for key, default in (("mic", True), ("screen", True), ("pointer", True), ("voice", True), ("auto", False),
                              ("headphones", False), ("manual", False), ("chat", False), ("cli", "claude"), ("models", {}),
-                             ("speaker", DEFAULT), ("speed", 1.08)):
+                             ("speaker", DEFAULT), ("speed", 1.08), ("voice_pause", True), ("voice_wake", False)):
             self.cfg.setdefault(key, default)
         if self.cfg.get("pause") not in [s for _, s in PAUSES]:
             self.cfg["pause"] = 2.0
@@ -359,6 +362,19 @@ class Window(QMainWindow):
         keys.addSeparator()
         self.global_keys = keys.addAction(tr("Usar también desde otras ventanas"))
         self.global_keys.setCheckable(True)
+        self.voice_words = wake.words(SPEECH, self.cfg.get("voice_words"))
+        voice = m.addMenu(tr("Palabras de voz"))
+        self.wake_act = voice.addAction(tr("Palabra de activación"))
+        self.wake_act.setCheckable(True)
+        voice.addAction("«" + self.voice_words["wake"][0] + "»").setEnabled(False)
+        voice.addSeparator()
+        self.pause_act = voice.addAction(tr("Pausar y reanudar por voz"))
+        self.pause_act.setCheckable(True)
+        voice.addAction("«" + self.voice_words["pause"][0] + "»  ·  «" + self.voice_words["resume"][0] + "»").setEnabled(False)
+        self.wake_act.setChecked(self.cfg["voice_wake"])
+        self.pause_act.setChecked(self.cfg["voice_pause"])
+        self.wake_act.toggled.connect(self.change_voice_words)
+        self.pause_act.toggled.connect(self.change_voice_words)
         self.headphones = m.addAction(tr("Auriculares · permitir interrupciones sin cancelación de eco"))
         self.headphones.setCheckable(True)
         self.headphones.setChecked(self.cfg["headphones"])
@@ -460,6 +476,7 @@ class Window(QMainWindow):
         self.cfg["manual"] = self.ears.manual = self.modes.checkedId() == 1
         self.cfg["headphones"] = self.ears.headphones = self.headphones.isChecked()
         self.ears.pause = self.cfg["pause"]
+        self.ears.brand = self.cfg["voice_wake"]
         self.ears.muted = not STT or not self.cfg["mic"] or not self.available
         self.boxes["mic"].setEnabled(bool(STT))
         if self.ears.muted:
@@ -508,6 +525,9 @@ class Window(QMainWindow):
         self.apply()
 
     def toggle_mic(self):
+        if self.vpause:
+            self.set_pause(False)
+            return
         if not STT:
             language_dialog(self)
             return
@@ -542,6 +562,9 @@ class Window(QMainWindow):
 
     # --- botón grande (o la bola) y botón de al lado
     def on_main(self):
+        if self.vpause:
+            self.set_pause(False)
+            return
         if not STT:
             language_dialog(self)
             return
@@ -777,6 +800,10 @@ class Window(QMainWindow):
         self.eyes.screens = [(g.x() * k, g.y() * k, g.width() * k, g.height() * k) for s in QApplication.screens()
                              for g, k in ((s.geometry(), s.devicePixelRatio()),)]
 
+        awake = self.is_awake()
+        if awake != getattr(self, "was_awake", awake):
+            self.refresh()
+        self.was_awake = awake
         # Si lo que lo calló era un ruido (no quedó nada por transcribir), sigue hablando.
         now = time.monotonic()
         if not self.mouth.paused or self.ears.engaged() or self.ears.recording:
@@ -870,6 +897,8 @@ class Window(QMainWindow):
         self.interrupted = next((body for who, body in reversed(self.log) if who == "vos"), "")
 
     def on_partial(self, text):
+        if self.deaf():
+            return  # en pausa o esperando la palabra de activación
         self.partial = text
         if self.asks:
             self.mouth.stop()  # puede ser el «sí»: el permiso sigue en pie
@@ -881,6 +910,13 @@ class Window(QMainWindow):
 
     def on_heard(self, text, words):
         self.partial = ""
+        if text:
+            text = self.voice_gate(text)
+            if text is None:
+                self.mouth.resume()
+                self.render()
+                self.refresh()
+                return
         if not text:
             self.mouth.resume()
             self.render()
@@ -971,6 +1007,62 @@ class Window(QMainWindow):
         self.refresh()
         self.add("acción", ": ".join(filter(None, describe(name, data)))[:200])
 
+    def change_voice_words(self):
+        self.cfg["voice_wake"] = self.wake_act.isChecked()
+        self.cfg["voice_pause"] = self.pause_act.isChecked()
+        self.ears.brand = self.cfg["voice_wake"]
+        if not self.cfg["voice_pause"] and self.vpause:
+            self.set_pause(False)
+        self.awake_until = time.monotonic() + wake.WAKE_S
+        self.apply()
+
+    def is_awake(self):
+        """Con palabra de activación: hay una charla en curso o se la nombró hace poco."""
+        return (not self.cfg["voice_wake"] or self.cfg["manual"] or bool(self.asks) or self.brain.busy
+                or self.is_speaking or time.monotonic() < self.awake_until)
+
+    def deaf(self):
+        """True si lo que se oiga no tiene que llegar a la IA ni cortar su voz."""
+        if self.cfg["manual"]:
+            return False
+        return self.vpause or not self.is_awake()
+
+    def set_pause(self, on):
+        self.vpause = on
+        self.ears.standby = on  # en pausa sólo se descifran frases cortas
+        self.partial = ""
+        if not on:
+            self.awake_until = time.monotonic() + wake.WAKE_S
+        self.say_notice(tr("En pausa") + " · «" + self.voice_words["resume"][0] + "»" if on else tr("Te escucho"))
+        self.render()
+        self.refresh()
+
+    def voice_gate(self, text):
+        """Aplica las palabras de voz. Devuelve el texto que sigue su camino o None si hay que ignorarlo."""
+        if self.cfg["manual"]:
+            return text
+        if self.vpause:
+            if self.cfg["voice_pause"] and wake.command(text, self.voice_words["resume"]):
+                self.set_pause(False)
+            return None
+        if self.cfg["voice_pause"] and wake.command(text, self.voice_words["pause"]):
+            self.set_pause(True)
+            return None
+        if self.asks or not self.cfg["voice_wake"]:
+            return text
+        rest = wake.call(text, self.voice_words["wake"])
+        if rest is not None:
+            self.awake_until = time.monotonic() + wake.WAKE_S
+            if not rest.strip():
+                self.say_notice(tr("Te escucho"))
+                self.refresh()
+                return None
+            return rest
+        if self.is_awake():
+            self.awake_until = time.monotonic() + wake.WAKE_S
+            return text
+        return None
+
     def on_barge(self):
         self.mouth.pause()  # track() lo reanuda si era un ruido
 
@@ -1059,7 +1151,7 @@ class Window(QMainWindow):
             return "speaking"
         if self.brain.busy:
             return "acting" if self.acting else "thinking"
-        return "idle" if self.cfg["mic"] else "off"
+        return "idle" if self.cfg["mic"] and not self.vpause else "off"
 
     def refresh(self):
         if not hasattr(self, "brain"):
@@ -1072,6 +1164,8 @@ class Window(QMainWindow):
         state_name = NAMES[st]
         if st == "idle":
             state_name = tr("Listo para hablar") if manual else tr("Escuchando")
+        if self.vpause:
+            state_name = tr("En pausa")
         if rec:
             state_name = tr("Grabando")
         if not ready:
@@ -1102,10 +1196,12 @@ class Window(QMainWindow):
             text = self.sentence
         elif st == "listening":
             text = tr("Te escucho")
+        elif st == "idle" and ready and not manual and self.cfg["voice_wake"] and not self.is_awake():
+            text = "«" + self.voice_words["wake"][0] + "»"
         elif st == "idle" and ready:
             text = tr("Vos marcás el final") if manual else tr("Hablame cuando quieras")
         elif st == "off":
-            text = tr("En pausa")
+            text = tr("En pausa") + (" · «" + self.voice_words["resume"][0] + "»" if self.vpause else "")
         elif st in ("thinking", "acting"):  # lo que entendió, para poder corregirlo
             text = next((f"«{t}»" for w, t in reversed(self.log) if w == "vos"), "")
         else:

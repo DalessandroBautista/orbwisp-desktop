@@ -328,5 +328,8 @@
  "Solo texto": "bert tekstur",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Røddin hjá Microsoft sendir tekstin av svarunum yvir internetið.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Brúka knøttarnar til at góðtaka ella vraka áheitanina.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Tað er eingin talgilding til hetta málið. Tú kanst skriva ella velja eitt annað talmál."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Tað er eingin talgilding til hetta málið. Tú kanst skriva ella velja eitt annað talmál.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

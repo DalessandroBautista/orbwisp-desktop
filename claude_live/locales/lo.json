@@ -328,5 +328,8 @@
  "Solo texto": "ຂໍ້ຄວາມເທົ່ານັ້ນ",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "ສຽງຂອງ Microsoft ສົ່ງຂໍ້ຄວາມຄໍາຕອບຜ່ານອິນເຕີເນັດ.",
  "Usa los botones para aceptar o rechazar la solicitud.": "ໃຊ້ປຸ່ມເພື່ອຍອມຮັບ ຫຼືປະຕິເສດຄຳຮ້ອງຂໍ.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ບໍ່ມີການຮັບຮູ້ສຽງເວົ້າສຳລັບພາສານີ້. ທ່ານສາມາດພິມ ຫຼືເລືອກພາສາສຽງອື່ນໄດ້."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ບໍ່ມີການຮັບຮູ້ສຽງເວົ້າສຳລັບພາສານີ້. ທ່ານສາມາດພິມ ຫຼືເລືອກພາສາສຽງອື່ນໄດ້.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

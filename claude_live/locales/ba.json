@@ -328,5 +328,8 @@
  "Solo texto": "текст ҡына",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Майкрософттың тауышы яуаптарҙың тексын интернет аша ебәрә.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Төймәләрҙе ҡулланып, үтенесте ҡабул итеү йәки кире ҡағыу.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Был тел өсөн телмәр таныу ҡоролмаһы юҡ. Һеҙ тип йәки башҡа тауыш телен һайларға мөмкин."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Был тел өсөн телмәр таныу ҡоролмаһы юҡ. Һеҙ тип йәки башҡа тауыш телен һайларға мөмкин.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

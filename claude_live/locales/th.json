@@ -328,5 +328,8 @@
  "Solo texto": "ข้อความเท่านั้น",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "เสียงของ Microsoft ส่งข้อความคำตอบผ่านทางอินเทอร์เน็ต",
  "Usa los botones para aceptar o rechazar la solicitud.": "ใช้ปุ่มเพื่อยอมรับหรือปฏิเสธคำขอ",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ไม่มีการรู้จำคำพูดสำหรับภาษานี้ คุณสามารถพิมพ์หรือเลือกภาษาเสียงอื่นได้"
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ไม่มีการรู้จำคำพูดสำหรับภาษานี้ คุณสามารถพิมพ์หรือเลือกภาษาเสียงอื่นได้",
+ "Palabras de voz": "คำสั่งเสียง",
+ "Palabra de activación": "คำปลุก",
+ "Pausar y reanudar por voz": "หยุดชั่วคราวและเริ่มต่อด้วยเสียง"
 }

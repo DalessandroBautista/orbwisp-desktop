@@ -68,3 +68,12 @@ En macOS usá ⌘ y Opción en lugar de Ctrl y Alt. En X11 podés activar **Opci
 - Lo que cambia entre sistemas está en `system.py`, `sound.py` y `portal.py`.
 
 Pruebas: `uv run python -m unittest tests.test_logic tests.test_i18n`
+
+## Voice words
+
+Menu → *Voice words*. Both are optional and work in automatic mode.
+
+- **Pause and resume by voice** (on by default): say "pause listening" or "stop listening" to pause. While paused, only short phrases are decoded (long speech such as a video is skipped), and nothing reaches the AI. Say "OrbWisp wake up" or "resume listening" to continue. Pressing the main button or the microphone shortcut also resumes.
+- **Wake word** (off by default): say "hey OrbWisp" before each request. After a conversation it stays attentive for 25 seconds.
+
+Phrases exist for Spanish, English, Portuguese, French, German and Italian; other languages use the English ones. Add your own in the config file (`claude-live.json`): `"voice_words": {"wake": ["jarvis"], "pause": ["silence please"], "resume": ["i'm back"]}`.

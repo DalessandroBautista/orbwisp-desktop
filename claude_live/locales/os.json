@@ -328,5 +328,8 @@
  "Solo texto": "æрмæст текст",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft-ы хъæлæс дзуæппыты текст интернеты уылты æрвиты.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Пайда кæнут кнопкæтæй, цæмæй райсат кæнæ нæ райсат курдиат.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ацы æвзагæн нæй ныхасы раиртасæн. Дæ бон у ныффыссын кæнæ равзарын æндæр хъæлæсон æвзаг."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ацы æвзагæн нæй ныхасы раиртасæн. Дæ бон у ныффыссын кæнæ равзарын æндæр хъæлæсон æвзаг.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

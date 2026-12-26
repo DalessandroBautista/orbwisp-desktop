@@ -328,5 +328,8 @@
  "Solo texto": "text only",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft's voice sends the text of the answers over the Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Use the buttons to accept or reject the request.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "There is no speech recognition for this language. You can type or choose another voice language."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "There is no speech recognition for this language. You can type or choose another voice language.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

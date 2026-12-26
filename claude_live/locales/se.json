@@ -328,5 +328,8 @@
  "Solo texto": "dušše teaksta",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft jietna sádde vástádusaid teavstta interneahta bokte.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Geavat boaluid dohkkehit dahje hilgut jearaldaga.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Dán gillii ii gávdno hupmandovddasteapmi. Sáhtát čállit dahje válljet eará jietnagiela."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Dán gillii ii gávdno hupmandovddasteapmi. Sáhtát čállit dahje válljet eará jietnagiela.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

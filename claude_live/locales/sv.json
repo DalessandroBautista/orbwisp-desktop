@@ -328,5 +328,8 @@
  "Solo texto": "endast text",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsofts röst skickar texten till svaren över Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Använd knapparna för att acceptera eller avvisa begäran.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Det finns ingen taligenkänning för detta språk. Du kan skriva eller välja ett annat röstspråk."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Det finns ingen taligenkänning för detta språk. Du kan skriva eller välja ett annat röstspråk.",
+ "Palabras de voz": "Röstord",
+ "Palabra de activación": "Väckningsord",
+ "Pausar y reanudar por voz": "Pausa och återuppta med rösten"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "വാചകം മാത്രം",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "മൈക്രോസോഫ്റ്റിൻ്റെ ശബ്ദം ഇൻ്റർനെറ്റിലൂടെ ഉത്തരങ്ങളുടെ വാചകം അയയ്ക്കുന്നു.",
  "Usa los botones para aceptar o rechazar la solicitud.": "അഭ്യർത്ഥന സ്വീകരിക്കാനോ നിരസിക്കാനോ ബട്ടണുകൾ ഉപയോഗിക്കുക.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ഈ ഭാഷയ്‌ക്ക് സംഭാഷണ അംഗീകാരമില്ല. നിങ്ങൾക്ക് മറ്റൊരു ശബ്ദ ഭാഷ ടൈപ്പ് ചെയ്യാനോ തിരഞ്ഞെടുക്കാനോ കഴിയും."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ഈ ഭാഷയ്‌ക്ക് സംഭാഷണ അംഗീകാരമില്ല. നിങ്ങൾക്ക് മറ്റൊരു ശബ്ദ ഭാഷ ടൈപ്പ് ചെയ്യാനോ തിരഞ്ഞെടുക്കാനോ കഴിയും.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

@@ -328,5 +328,8 @@
  "Solo texto": "მხოლოდ ტექსტი",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Microsoft-ის ხმა პასუხების ტექსტს ინტერნეტით აგზავნის.",
  "Usa los botones para aceptar o rechazar la solicitud.": "გამოიყენეთ ღილაკები მოთხოვნის მისაღებად ან უარსაყოფად.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ამ ენისთვის მეტყველების ამოცნობა არ არსებობს. შეგიძლიათ აკრიფოთ ან აირჩიოთ სხვა ხმის ენა."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ამ ენისთვის მეტყველების ამოცნობა არ არსებობს. შეგიძლიათ აკრიფოთ ან აირჩიოთ სხვა ხმის ენა.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }

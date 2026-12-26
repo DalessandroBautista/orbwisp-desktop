@@ -328,5 +328,8 @@
  "Solo texto": "nëmmen Text",
  "La voz de Microsoft envía el texto de las respuestas por internet.": "Dem Microsoft seng Stëmm schéckt den Text vun den Äntwerten iwwer den Internet.",
  "Usa los botones para aceptar o rechazar la solicitud.": "Benotzt d'Knäppercher fir d'Ufro ze akzeptéieren oder ze refuséieren.",
- "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Et gëtt keng Riederkennung fir dës Sprooch. Dir kënnt eng aner Stëmm Sprooch tippen oder wielen."
+ "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Et gëtt keng Riederkennung fir dës Sprooch. Dir kënnt eng aner Stëmm Sprooch tippen oder wielen.",
+ "Palabras de voz": "Voice words",
+ "Palabra de activación": "Wake word",
+ "Pausar y reanudar por voz": "Pause and resume by voice"
 }
