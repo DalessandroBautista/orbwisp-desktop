@@ -72,3 +72,17 @@ class Languages(unittest.TestCase):
         parent.apply.assert_called_once()
         parent.close()
         app.processEvents()
+
+
+class ShortcutText(unittest.TestCase):
+    def test_shift_variant(self):
+        from claude_live import shortcuts
+
+        text = "Ctrl+Alt+Espacio · Hablar o enviar en modo manual"
+        try:
+            shortcuts.SHIFT = False
+            self.assertEqual(shortcuts.tk(text), i18n.tr(text))
+            shortcuts.SHIFT = True
+            self.assertIn("+Alt+Shift+", shortcuts.tk(text))
+        finally:
+            shortcuts.SHIFT = False

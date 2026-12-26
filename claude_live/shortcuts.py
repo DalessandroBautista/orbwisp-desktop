@@ -11,6 +11,50 @@ BINDINGS = (("M", tr("Activar o silenciar el micrófono")),
             ("Space", tr("Hablar o enviar en modo manual")))
 
 
+SHIFT = False  # otro programa ya usa Ctrl+Alt+tecla: se agrega Mayús a todas
+
+
+def tk(text):
+    """Traduce un texto con atajos y le agrega Mayús si hace falta."""
+    t = tr(text)
+    if not SHIFT:
+        return t
+    return (t if "+Alt+" in t else text).replace("+Alt+", "+Alt+Shift+")
+
+
+def taken(mask):
+    """Teclas de BINDINGS que otro programa tiene registradas con estos modificadores en X11."""
+    from Xlib import XK, display, error
+    names = []
+    try:
+        d = display.Display()
+        root = d.screen().root
+        for key, _ in BINDINGS:
+            code = d.keysym_to_keycode(XK.string_to_keysym(key.lower()))
+            errors = []
+            root.grab_key(code, mask, False, 1, 1, onerror=lambda err, req: errors.append(err) or True)
+            d.sync()
+            if errors:
+                names.append(key)
+            else:
+                root.ungrab_key(code, mask)
+        d.sync()
+        d.close()
+    except (OSError, error.DisplayError, error.XError):
+        return []
+    return names
+
+
+def choose_modifiers():
+    """Usa Ctrl+Alt; si alguna tecla está ocupada por otro programa, Ctrl+Alt+Mayús."""
+    global SHIFT
+    SHIFT = False
+    if LINUX and not WAYLAND and QApplication.platformName() == "xcb":
+        from Xlib import X
+        SHIFT = bool(taken(X.ControlMask | X.Mod1Mask))
+    return SHIFT
+
+
 class Shortcuts:
     def __init__(self, window, callbacks):
         self.display = self.notifier = None
@@ -18,8 +62,9 @@ class Shortcuts:
         self.active = set()
         self.supported = LINUX and not WAYLAND and QApplication.platformName() == "xcb"
         self.callbacks = callbacks
+        choose_modifiers()
         for (key, _), callback in zip(BINDINGS, callbacks, strict=True):
-            shortcut = QShortcut(QKeySequence("Ctrl+Alt+" + key), window)
+            shortcut = QShortcut(QKeySequence("Ctrl+Alt+" + ("Shift+" if SHIFT else "") + key), window)
             shortcut.setAutoRepeat(False)
             shortcut.activated.connect(callback)
             self.local.append(shortcut)
@@ -57,7 +102,7 @@ class Shortcuts:
                     return False
                 self.keys[code] = callback
                 for locks in (0, X.LockMask, X.Mod2Mask, X.LockMask | X.Mod2Mask):
-                    root.grab_key(code, X.ControlMask | X.Mod1Mask | locks, False,
+                    root.grab_key(code, X.ControlMask | X.Mod1Mask | (X.ShiftMask if SHIFT else 0) | locks, False,
                                   X.GrabModeAsync, X.GrabModeAsync, onerror=failed)
             d.sync()
             if errors:

@@ -49,7 +49,8 @@ from .panels import (
     logo,
     transcript,
 )
-from .shortcuts import BINDINGS, Shortcuts
+from . import shortcuts as keys_mod
+from .shortcuts import BINDINGS, Shortcuts, tk
 from .system import CONFIG, FROZEN, LINUX, WAYLAND, pointer, prepare, window_rect
 from .vision import Eyes, image_block
 from .voices import DEFAULT, SPEEDS, catalog
@@ -116,6 +117,7 @@ class Backdrop(QWidget):
 class Window(QMainWindow):
     def __init__(self, args):
         super().__init__(None, Qt.WindowStaysOnTopHint)
+        keys_mod.choose_modifiers()  # antes de armar la interfaz: los textos muestran la combinación real
         self.setWindowTitle("OrbWisp")
         try:
             with open(CONFIG, encoding="utf-8") as f:
@@ -260,8 +262,8 @@ class Window(QMainWindow):
             self.modes.addButton(b, i)
             h.addWidget(b, 1)
         self.modes.idClicked.connect(self.change_mode)
-        switch.setToolTip(tr("Ctrl+Alt+V · Cambiar modo de escucha"))
-        self.main_btn.setToolTip(tr("Ctrl+Alt+Espacio · Hablar o enviar en modo manual"))
+        switch.setToolTip(tk("Ctrl+Alt+V · Cambiar modo de escucha"))
+        self.main_btn.setToolTip(tk("Ctrl+Alt+Espacio · Hablar o enviar en modo manual"))
         v.addWidget(switch)
         v.addLayout(row)
         self.key_hint = QLabel(objectName="hint", alignment=Qt.AlignCenter)
@@ -309,7 +311,7 @@ class Window(QMainWindow):
             b.toggled.connect(self.apply)
             self.boxes[key] = b
             h.addWidget(b, 1)
-        self.boxes["mic"].setToolTip(tr("Ctrl+Alt+M · Activar o silenciar el micrófono"))
+        self.boxes["mic"].setToolTip(tk("Ctrl+Alt+M · Activar o silenciar el micrófono"))
         self.mark = tool("zone", tr("Encerrá una parte de la pantalla para mostrársela"), tr("Zona"))
         self.mark.setObjectName("")
         self.mark.clicked.connect(self.pick_region)
@@ -339,7 +341,7 @@ class Window(QMainWindow):
         keys = m.addMenu(tr("Atajos de teclado"))
         for key, title in BINDINGS:
             name = tr("Espacio") if key == "Space" else key
-            keys.addAction(f"{title}\tCtrl+Alt+{name}").setEnabled(False)
+            keys.addAction(f"{title}\tCtrl+Alt+{'Shift+' if keys_mod.SHIFT else ''}{name}").setEnabled(False)
         keys.addSeparator()
         self.global_keys = keys.addAction(tr("Usar también desde otras ventanas"))
         self.global_keys.setCheckable(True)
@@ -499,7 +501,7 @@ class Window(QMainWindow):
 
     def toggle_record(self):
         if not self.cfg["manual"]:
-            self.say_notice(tr("Para grabar a mano, cambiá de modo con Ctrl+Alt+V."))
+            self.say_notice(tk("Para grabar a mano, cambiá de modo con Ctrl+Alt+V."))
         elif not self.asks:
             self.notice = ("", 0.0)
             self.on_main()
@@ -515,7 +517,7 @@ class Window(QMainWindow):
         self.partial = ""
         self.mouth.resume()
         self.apply()
-        self.say_notice(tr("Manual · Ctrl+Alt+Espacio para hablar") if mode else tr("Automático · Contesto al hacer silencio"))
+        self.say_notice(tk("Manual · Ctrl+Alt+Espacio para hablar") if mode else tr("Automático · Contesto al hacer silencio"))
 
     # --- botón grande (o la bola) y botón de al lado
     def on_main(self):
@@ -1043,8 +1045,8 @@ class Window(QMainWindow):
             return
         manual, rec, ready = self.cfg["manual"], self.ears.recording, self.ready()
         st = self.state()
-        self.key_hint.setText(tr("Ctrl+Alt+M   Micrófono     ·     Ctrl+Alt+V   Modo") if not manual else
-                              tr("Ctrl+Alt+Espacio   Hablar o enviar     ·     Ctrl+Alt+V   Modo"))
+        self.key_hint.setText(tk("Ctrl+Alt+M   Micrófono     ·     Ctrl+Alt+V   Modo") if not manual else
+                              tk("Ctrl+Alt+Espacio   Hablar o enviar     ·     Ctrl+Alt+V   Modo"))
         self.orb.set_state(st if ready else "off")
         state_name = NAMES[st]
         if st == "idle":
