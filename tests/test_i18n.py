@@ -47,3 +47,28 @@ class Languages(unittest.TestCase):
             self.assertEqual(kwargs["language"],lang)
             self.assertEqual(kwargs["task"],"transcribe")
             self.assertEqual(bool(kwargs["initial_prompt"]),lang=="es")
+
+    def test_independent_preferences(self):
+        import os
+
+        from PySide6.QtWidgets import QApplication, QComboBox, QDialog, QWidget
+
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        app = QApplication.instance() or QApplication([])
+        parent = QWidget()
+        parent.cfg = {"ui_language": "es", "speech_language": "es"}
+        parent.apply = Mock()
+        parent.say_notice = Mock()
+
+        def choose_language(dialog):
+            ui, speech = dialog.findChildren(QComboBox)
+            ui.setCurrentIndex(ui.findData("ja"))
+            self.assertEqual(speech.currentData(), "es")
+            return QDialog.Accepted
+
+        with patch.object(QDialog, "exec", choose_language):
+            i18n.language_dialog(parent)
+        self.assertEqual(parent.cfg, {"ui_language": "ja", "speech_language": "es"})
+        parent.apply.assert_called_once()
+        parent.close()
+        app.processEvents()

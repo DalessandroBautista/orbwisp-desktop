@@ -76,7 +76,8 @@ def language_dialog(parent):
 
     voice.currentIndexChanged.connect(update)
     update()
-    save = QPushButton(tr("Guardar y aplicar al volver a abrir"), clicked=dialog.accept)
+    form.addRow(QLabel(tr("Se aplicará al volver a abrir OrbWisp."), wordWrap=True))
+    save = QPushButton(tr("Guardar"), clicked=dialog.accept)
     form.addRow(save)
     if dialog.exec():
         parent.cfg.update(ui_language=ui.currentData(), speech_language=voice.currentData())
