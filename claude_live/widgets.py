@@ -4,7 +4,7 @@ import os
 import re
 
 from PySide6.QtCore import QByteArray, QRect, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
+from PySide6.QtGui import QColor, QIcon, QLinearGradient, QPainter, QPen, QPixmap, QRadialGradient
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QApplication,
@@ -93,6 +93,9 @@ QWidget#root QFrame#switch QPushButton:checked { background: #42494a; color: #ff
 QFrame#dock { background: transparent; border: none; border-top: 1px solid #343b39; border-radius: 0; }
 QFrame#dock QToolButton:checked { background: #25312a; color: #bcf08c; border-radius: 11px; }
 QPushButton#model, QLineEdit { background: #242a2a; border-color: #383f3d; }
+QLabel#titletext { color: #dfe9e3; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+QToolButton#win_min, QToolButton#win_close { background: transparent; border: none; border-radius: 8px; }
+QToolButton#win_min:hover { background: #222a27; } QToolButton#win_close:hover { background: #4a2328; }
 QPushButton#chatToggle { background: transparent; border: none; border-radius: 12px; color: #9fb0a8; font-size: 12px; padding: 4px 10px; min-height: 14px; }
 QPushButton#chatToggle:hover { background: #232a28; color: #e6efe9; }
 QWidget#root QLabel#hint { font-size: 12px; color: #93a19a; }
@@ -259,3 +262,131 @@ class RegionPicker(QWidget):
         if e.key() == Qt.Key_Escape:
             self.canceled.emit()
             self.close()
+
+
+BAR = 34  # alto de la barra de título propia
+EDGE = 4  # borde por donde se agranda la ventana
+
+
+class Titlebar(QWidget):
+    """Barra de título con los colores de la app: reemplaza la gris del sistema."""
+
+    def __init__(self, window):
+        super().__init__(objectName="titlebar")
+        self.win = window
+        self.setFixedHeight(BAR)
+        h = QHBoxLayout(self)
+        h.setContentsMargins(12, 0, 6, 0)
+        h.setSpacing(8)
+        logo = QLabel()
+        logo.setPixmap(self.orb())
+        h.addWidget(logo)
+        h.addWidget(QLabel("OrbWisp", objectName="titletext"))
+        h.addStretch(1)
+        for name, tip, action in (("min", "", window.showMinimized), ("close", tr("Cerrar"), window.close)):
+            b = QToolButton(objectName="win_" + name, toolTip=tip, cursor=Qt.PointingHandCursor, clicked=action)
+            b.setFixedSize(30, 24)
+            b.setAccessibleName(tip or "—")
+            b.setIcon(self.glyph(name))
+            b.setIconSize(QSize(12, 12))
+            h.addWidget(b)
+
+    @staticmethod
+    def orb():
+        """Un orbe verde chiquito, como la bola de la app."""
+        pm = QPixmap(36, 36)
+        pm.fill(Qt.transparent)
+        p = QPainter(pm)
+        p.setRenderHint(QPainter.Antialiasing)
+        g = QRadialGradient(18, 18, 17)
+        for at, c in ((0, "#e9ffd2"), (0.35, "#bcf08c"), (0.7, "#4f8f45"), (1, "#bcf08c00")):
+            g.setColorAt(at, QColor(c))
+        p.setPen(Qt.NoPen)
+        p.setBrush(g)
+        p.drawEllipse(1, 1, 34, 34)
+        p.end()
+        pm.setDevicePixelRatio(2)
+        return pm
+
+    @staticmethod
+    def glyph(name):
+        pm = QPixmap(24, 24)
+        pm.fill(Qt.transparent)
+        p = QPainter(pm)
+        p.setRenderHint(QPainter.Antialiasing)
+        p.setPen(QPen(QColor("#b7c4bd"), 2.2, Qt.SolidLine, Qt.RoundCap))
+        if name == "min":
+            p.drawLine(5, 17, 19, 17)
+        else:
+            p.drawLine(6, 6, 18, 18)
+            p.drawLine(18, 6, 6, 18)
+        p.end()
+        return QIcon(pm)
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.fillRect(self.rect(), QColor("#101413"))
+        g = QLinearGradient(0, 0, self.width(), 0)  # una línea fina verde que se desvanece
+        for at, a in ((0, 0), (0.5, 120), (1, 0)):
+            c = QColor("#bcf08c")
+            c.setAlpha(a)
+            g.setColorAt(at, c)
+        p.fillRect(QRect(0, self.height() - 1, self.width(), 1), g)
+
+    def mousePressEvent(self, e):
+        if e.button() == Qt.LeftButton and self.win.windowHandle():
+            self.win.windowHandle().startSystemMove()
+
+    def mouseDoubleClickEvent(self, e):
+        if e.button() == Qt.LeftButton:
+            self.win.showNormal() if self.win.isMaximized() else self.win.showMaximized()
+
+
+class Frame(QWidget):
+    """Marco sin borde del sistema: barra propia arriba y bordes finos por donde se agranda la ventana."""
+
+    def __init__(self, window, body):
+        super().__init__(objectName="frame")
+        self.win = window
+        self.setMouseTracking(True)
+        v = QVBoxLayout(self)
+        v.setContentsMargins(EDGE, EDGE, EDGE, EDGE)
+        v.setSpacing(0)
+        v.addWidget(Titlebar(window))
+        v.addWidget(body, 1)
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.fillRect(self.rect(), QColor("#101413"))
+        p.setPen(QPen(QColor("#2b3531"), 1))
+        p.drawRect(self.rect().adjusted(0, 0, -1, -1))
+
+    def edges(self, pos):
+        e = Qt.Edges()
+        if pos.x() < EDGE + 2:
+            e |= Qt.LeftEdge
+        if pos.x() > self.width() - EDGE - 2:
+            e |= Qt.RightEdge
+        if pos.y() < EDGE + 2:
+            e |= Qt.TopEdge
+        if pos.y() > self.height() - EDGE - 2:
+            e |= Qt.BottomEdge
+        return e
+
+    def mouseMoveEvent(self, ev):
+        e = self.edges(ev.position().toPoint())
+        diagonal = bool(e & (Qt.LeftEdge | Qt.RightEdge)) and bool(e & (Qt.TopEdge | Qt.BottomEdge))
+        if diagonal:
+            back = (e & Qt.LeftEdge and e & Qt.TopEdge) or (e & Qt.RightEdge and e & Qt.BottomEdge)
+            self.setCursor(Qt.SizeFDiagCursor if back else Qt.SizeBDiagCursor)
+        elif e & (Qt.LeftEdge | Qt.RightEdge):
+            self.setCursor(Qt.SizeHorCursor)
+        elif e:
+            self.setCursor(Qt.SizeVerCursor)
+        else:
+            self.unsetCursor()
+
+    def mousePressEvent(self, ev):
+        e = self.edges(ev.position().toPoint())
+        if ev.button() == Qt.LeftButton and e and self.win.windowHandle() and not self.win.isMaximized():
+            self.win.windowHandle().startSystemResize(e)

@@ -55,7 +55,7 @@ from .shortcuts import BINDINGS, Shortcuts, tk
 from .system import CONFIG, FROZEN, LINUX, WAYLAND, pointer, prepare, window_rect
 from .vision import Eyes, image_block
 from .voices import DEFAULT, SPEEDS, catalog
-from .widgets import STYLE, Feed, RegionPicker, tool
+from .widgets import BAR, EDGE, STYLE, Feed, Frame, RegionPicker, tool
 
 YES = {"sí", "si", "dale", "permitir", "permitilo", "autorizo", "sí dale", "si dale", "sí te dejo", "si te dejo"}
 NO = {"no", "cancelar", "cancelá", "cancelalo", "negar", "pará", "ni", "nunca", "tampoco", "esperá"}
@@ -126,7 +126,7 @@ class Backdrop(QWidget):
 
 class Window(QMainWindow):
     def __init__(self, args):
-        super().__init__(None, Qt.WindowStaysOnTopHint)
+        super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
         keys_mod.choose_modifiers()  # antes de armar la interfaz: los textos muestran la combinación real
         self.setWindowTitle("OrbWisp")
         try:
@@ -212,7 +212,7 @@ class Window(QMainWindow):
         if self.cfg["speed"] not in [s for _, s in SPEEDS]:
             self.cfg["speed"] = 1.08
         root = self.root = Backdrop()
-        self.setCentralWidget(root)
+        self.setCentralWidget(Frame(self, root))
         v = QVBoxLayout(root)
         v.setContentsMargins(14, 10, 14, 14)
         v.setSpacing(10)
@@ -442,13 +442,13 @@ class Window(QMainWindow):
         self.root.layout().activate()
         if self.isMaximized() or self.isFullScreen() or self.width() >= 808:
             return  # una ventana grande conserva el tamaño que le diste
-        self.resize(self.width() if self.isVisible() else 390, self.full_h if on else 570)
+        self.resize(self.width() if self.isVisible() else 390, (self.full_h if on else 570) + BAR + 2 * EDGE)
         if not on:
             QTimer.singleShot(0, self.fit_compact)
 
     def fit_compact(self):
         if not self.cfg["chat"] and not self.isMaximized() and not self.isFullScreen() and self.width() < 808:
-            self.resize(self.width(), 570)
+            self.resize(self.width(), 570 + BAR + 2 * EDGE)
 
     # --- opciones
     def apply(self):
