@@ -1,0 +1,256 @@
+"""Piezas de la ventana: estilo, íconos, botones de la barra, globos del chat y selector de zona."""
+import html
+import os
+import re
+
+from PySide6.QtCore import QByteArray, QRect, QRectF, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
+from PySide6.QtSvg import QSvgRenderer
+from PySide6.QtWidgets import (
+    QApplication,
+    QHBoxLayout,
+    QLabel,
+    QScrollArea,
+    QToolButton,
+    QVBoxLayout,
+    QWidget,
+)
+
+from .system import pointer
+
+STYLE = """
+* { font-size: 13px; color: #ececf1; }
+QMainWindow, QDialog { background: #0e0e11; }
+QWidget#feed, QScrollArea { background: transparent; border: none; }
+QFrame#panel { background: #18181d; border: 1px solid #34343e; border-radius: 14px; }
+QFrame#card { background: #18181d; border: 1px solid #2a2a32; border-radius: 14px; }
+QPushButton#model { background: rgba(30,30,36,190); text-align: left; padding: 7px 12px; font-weight: 600; }
+QPushButton#model:hover { background: #2a2a32; }
+QPushButton#cli { background: transparent; border: 1px solid transparent; border-radius: 9px; text-align: left; padding: 8px 10px; }
+QPushButton#cli:hover { background: #24242b; } QPushButton#cli:checked { background: #34343e; }
+QPushButton#chip { border-radius: 13px; padding: 5px 10px; } QPushButton#chip:checked { background: #ececf1; border-color: #ececf1; color: #0e0e11; font-weight: 600; }
+QPushButton#link { background: transparent; border: none; color: #a9b4ff; text-align: left; padding: 6px 10px; }
+QListWidget { background: #121216; border: 1px solid #2a2a32; border-radius: 10px; padding: 4px; outline: none; }
+QProgressBar { background: #24242b; border: none; border-radius: 4px; max-height: 8px; } QProgressBar::chunk { background: #a9b4ff; border-radius: 4px; }
+QComboBox { background: #24242b; border: 1px solid #34343e; border-radius: 17px; padding: 8px 14px; font-weight: 600; }
+QComboBox:hover { background: #2a2a32; } QComboBox:focus { border-color: #6f78b8; }
+QComboBox::drop-down { border: none; width: 30px; } QComboBox::down-arrow { image: url(FLECHA); width: 12px; height: 12px; }
+QComboBox QAbstractItemView { background: #1e1e24; border: 1px solid #34343e; outline: none; padding: 4px; }
+QComboBox QAbstractItemView::item { min-height: 34px; padding: 0 8px; border-radius: 7px; } QComboBox QAbstractItemView::item:selected { background: #34343e; }
+QListWidget#plain { background: transparent; border: none; padding: 0; }
+QListWidget::item { padding: 7px 9px; border-radius: 7px; } QListWidget::item:hover { background: #22222a; }
+QListWidget::item:selected { background: #34343e; color: #ffffff; } QListWidget::item:disabled { color: #a3a3b0; background: transparent; padding-top: 12px; }
+QCheckBox::indicator { width: 15px; height: 15px; border: 1px solid #6b6b78; border-radius: 4px; background: #121216; }
+QCheckBox::indicator:checked { background: #a9b4ff; border-color: #a9b4ff; }
+QLabel { background: transparent; }
+QLabel#caption { font-size: 17px; font-weight: 600; }
+QLabel#status, QLabel#hint { color: #a3a3b0; } QLabel#hint { font-size: 12px; } QLabel#section { font-weight: 600; }
+QLabel#vos { background: #25273f; border-radius: 14px; padding: 8px 12px; }
+QLabel#claude { padding: 2px 4px; }
+QLabel#note { color: #9b9ba8; font-size: 12px; padding: 0 4px; }
+QPushButton { background: #1e1e24; border: 1px solid #34343e; border-radius: 17px; padding: 8px 14px; min-height: 16px; }
+QPushButton:hover { background: #2a2a32; }
+QPushButton:focus, QToolButton:focus { border: 1px solid #a9b4ff; }
+QPushButton:disabled { color: #62626e; background: #16161a; border-color: #24242b; }
+QPushButton#main { background: #ececf1; border-color: #ececf1; color: #0e0e11; font-weight: 600; font-size: 14px; }
+QPushButton#main:hover { background: #ffffff; }
+QPushButton#main:disabled { background: #1e1e24; border-color: #1e1e24; color: #72727e; }
+QPushButton#main[rec="true"] { background: #2fd49b; border-color: #2fd49b; }
+QFrame#switch, QFrame#dock { background: rgba(24,24,29,210); border: 1px solid #2a2a32; border-radius: 19px; }
+QFrame#switch QPushButton { background: transparent; border: none; border-radius: 15px; padding: 7px 4px; color: #a5a5b2; }
+QFrame#switch QPushButton:hover { background: #26262d; } QFrame#switch QPushButton:focus { border: 1px solid #a9b4ff; }
+QFrame#switch QPushButton:checked { background: #34343e; color: #ffffff; }
+QFrame#dock QToolButton { background: transparent; border: 1px solid transparent; border-radius: 14px; padding: 5px 2px; font-size: 11px; color: #9b9ba8; }
+QFrame#dock QToolButton:hover { background: #26262d; }
+QFrame#dock QToolButton:checked { color: #ececf1; }
+QFrame#dock QToolButton:disabled { color: #55555f; }
+QToolButton#small { background: transparent; border: 1px solid transparent; border-radius: 12px; padding: 5px; }
+QToolButton#small:hover { background: #26262d; }
+QToolButton::menu-indicator, QPushButton::menu-indicator { image: none; width: 0; }
+QLineEdit { background: #18181d; border: 1px solid #2a2a32; border-radius: 17px; padding: 8px 14px; }
+QLineEdit:focus { border-color: #6f78b8; }
+QFrame#ask { background: #2a1d10; border: 1px solid #a8712a; border-radius: 14px; }
+QTextBrowser { background: #1a130c; border: none; border-radius: 8px; padding: 6px; }
+QMenu { background: #1e1e24; border: 1px solid #34343e; border-radius: 8px; padding: 5px; }
+QMenu::item { padding: 7px 22px; border-radius: 5px; } QMenu::item:selected { background: #34343e; }
+QMenu::item:disabled { color: #9b9ba8; padding: 7px 10px 3px; } QMenu::separator { height: 1px; background: #34343e; margin: 5px 8px; }
+QScrollBar:vertical { background: transparent; width: 8px; } QScrollBar::handle:vertical { background: #34343e; border-radius: 4px; min-height: 24px; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; } QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+QToolTip { background: #26262d; color: #ececf1; border: 1px solid #34343e; padding: 4px; }
+QWidget#root QLabel#headline { font-size: 23px; font-weight: 700; letter-spacing: -0.6px; }
+QWidget#root QLabel#caption { font-size: 14px; font-weight: 600; }
+QLabel#liveState { font-weight: 600; font-size: 13px; }
+QWidget#root QLabel#status, QWidget#root QLabel#hint { color: #b7c0bd; }
+QPushButton#voiceAction { background: #bcf08c; color: #131712; border: none; border-radius: 13px; min-height: 34px; font-size: 16px; font-weight: 700; }
+QPushButton#voiceAction:hover { background: #cef9a7; }
+QPushButton#voiceAction:focus { border: 2px solid #69bb78; padding: 6px 12px; }
+QPushButton#voiceAction:disabled { background: #303a36; color: #a3b2a9; }
+QPushButton#voiceAction[rec="true"] { background: #93f4c3; }
+QWidget#root QFrame#switch { background: #292e30; border-radius: 13px; border: none; }
+QWidget#root QFrame#switch QPushButton { border-radius: 10px; color: #c4ceca; padding: 9px 6px; }
+QWidget#root QFrame#switch QPushButton:checked { background: #42494a; color: #ffffff; font-weight: 600; }
+QFrame#dock { background: transparent; border: none; border-top: 1px solid #343b39; border-radius: 0; }
+QFrame#dock QToolButton:checked { background: #25312a; color: #bcf08c; border-radius: 11px; }
+QPushButton#model, QLineEdit { background: #242a2a; border-color: #383f3d; }
+""".replace("FLECHA", os.path.join(os.path.dirname(__file__), "logos", "flecha.svg").replace("\\", "/"))
+
+SHAPES = {
+    "mic": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
+    "screen": '<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/>',
+    "pointer": '<path d="M5.5 4l13.5 6.2-5.7 2.1-2.4 5.9z"/>',
+    "voice": '<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
+    "zone": '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/>',
+    "chat": '<path d="M4 5.5h16v11H10.5L6.5 20v-3.5H4z"/>',
+    "history": '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v3.5H8M12 8v4.3l2.8 1.7"/>',
+    "again": '<path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v3.8h-3.8"/>',
+    "gear": '<path d="M4 8h8M17 8h3M4 16h3M12 16h8"/><circle cx="14.5" cy="8" r="2.5"/><circle cx="9.5" cy="16" r="2.5"/>',
+}
+
+
+def icon(name):
+    """Encendido, apagado (tachado) y deshabilitado en un mismo ícono."""
+    out = QIcon()
+    slash = '<path d="M4 4l16 16"/>' if name in ("mic", "screen", "pointer", "voice") else ""
+    off = "#8d8d99" if slash else "#ececf1"
+    for state, mode, color, extra in ((QIcon.On, QIcon.Normal, "#ececf1", ""), (QIcon.Off, QIcon.Normal, off, slash),
+                                      (QIcon.On, QIcon.Disabled, "#55555f", ""), (QIcon.Off, QIcon.Disabled, "#55555f", slash)):
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{color}" '
+               f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{SHAPES[name]}{extra}</svg>')
+        px = QPixmap(66, 66)
+        px.fill(Qt.transparent)
+        p = QPainter(px)
+        QSvgRenderer(QByteArray(svg.encode())).render(p, QRectF(0, 0, 66, 66))
+        p.end()
+        out.addPixmap(px, mode, state)
+    return out
+
+
+def tool(name, tip, text="", checkable=False):
+    b = QToolButton(checkable=checkable, toolTip=tip, icon=icon(name), iconSize=QSize(20, 20))
+    b.setAccessibleName(text or tip)
+    b.setCursor(Qt.PointingHandCursor)
+    if text:
+        b.setText(text)
+        b.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
+    else:
+        b.setObjectName("small")
+    return b
+
+
+class Feed(QScrollArea):
+    """La charla en globos. show_items recibe [(quién, texto o QPixmap)] y sólo toca lo que cambió."""
+
+    def __init__(self):
+        super().__init__(widgetResizable=True, horizontalScrollBarPolicy=Qt.ScrollBarAlwaysOff)
+        box = QWidget(objectName="feed")
+        self.col = QVBoxLayout(box)
+        self.col.setContentsMargins(2, 6, 8, 6)
+        self.col.setSpacing(9)
+        self.col.addStretch()
+        self.setWidget(box)
+        self.items, self.rows = [], []
+        self.verticalScrollBar().rangeChanged.connect(lambda _, top: self.verticalScrollBar().setValue(top))
+
+    def show_items(self, items):
+        same = 0
+        while same < min(len(items), len(self.items)) and self.items[same] == items[same]:
+            same += 1
+        if same == len(items) - 1 == len(self.items) - 1 and items[same][0] == self.items[same][0] \
+                and isinstance(items[same][1], str):
+            self.rows[same].label.setText(self.text(items[same][1]))  # la respuesta que va creciendo
+        else:
+            for w in self.rows[same:]:
+                self.col.removeWidget(w)
+                w.deleteLater()
+            del self.rows[same:]
+            for who, body in items[same:]:
+                self.rows.append(self.row(who, body))
+                self.col.addWidget(self.rows[-1])
+        self.items = list(items)
+
+    @staticmethod
+    def text(body):
+        """El formato que usan las IA: código en bloque o en línea, negrita y enlaces."""
+        out = []
+        for i, part in enumerate(re.split(r"```[^\n`]*\n?", body)):
+            t = html.escape(part.strip("\n") if i % 2 else part.strip())
+            if i % 2:
+                out.append('<table width="100%" cellpadding="8" style="margin:6px 0"><tr><td bgcolor="#1b1b22">'
+                           f'<span style="font-family:monospace;font-size:12px;white-space:pre-wrap">{t}</span></td></tr></table>')
+                continue
+            t = re.sub(r"`([^`\n]+)`", r'<span style="font-family:monospace;background:#24242c">\1</span>', t)
+            t = re.sub(r"\*\*([^*\n]+)\*\*", r"<b>\1</b>", t)
+            t = re.sub(r"\[([^\]\n]+)\]\((https?://[^)\s\"]+)\)", r'<a style="color:#a9b4ff" href="\2">\1</a>', t)
+            out.append(t.replace("\n", "<br>"))
+        return "".join(out)
+
+    def row(self, who, body):
+        w = QWidget()
+        if isinstance(body, QPixmap):
+            w.setMaximumHeight(140)
+        h = QHBoxLayout(w)
+        h.setContentsMargins(0, 0, 0, 0)
+        w.label = QLabel(objectName=who if who in ("vos", "claude") else "note")
+        if isinstance(body, QPixmap):
+            w.label.setPixmap(body)
+            w.label.setToolTip("Lo que vio Claude")
+        else:
+            w.label.setTextFormat(Qt.RichText)
+            w.label.setWordWrap(True)
+            w.label.setTextInteractionFlags(Qt.TextSelectableByMouse | Qt.LinksAccessibleByMouse)
+            w.label.setOpenExternalLinks(True)
+            w.label.setText(self.text(body))
+        if who in ("vos", "imagen"):
+            h.addStretch(1)
+        h.setAlignment(w.label, Qt.AlignTop)
+        w.label.setMinimumWidth(1)  # se acomoda al ancho que haya, aunque traiga renglones largos
+        w.label.setMaximumWidth(720)
+        h.addWidget(w.label, 0 if isinstance(body, QPixmap) else 5)
+        if who not in ("vos", "imagen"):
+            h.addStretch(0)
+        return w
+
+
+class RegionPicker(QWidget):
+    """Capa sobre toda la pantalla para encerrar una zona arrastrando."""
+    canceled = Signal()
+    picked = Signal(int, int, int, int)  # en las coordenadas de la captura
+
+    def __init__(self):
+        super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
+        self.setAttribute(Qt.WA_TranslucentBackground)
+        self.setAttribute(Qt.WA_DeleteOnClose)
+        self.setCursor(Qt.CrossCursor)
+        self.setGeometry(QApplication.primaryScreen().virtualGeometry())
+        self.a = self.b = None
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.fillRect(self.rect(), QColor(0, 0, 0, 70))
+        if self.a:
+            p.setPen(QPen(QColor("#ff0050"), 3))
+            p.drawRect(QRect(self.a, self.b).normalized())
+
+    def mousePressEvent(self, e):
+        self.a = self.b = e.position().toPoint()
+        self.start = pointer(self)
+
+    def mouseMoveEvent(self, e):
+        if self.a:
+            self.b = e.position().toPoint()
+            self.update()
+
+    def mouseReleaseEvent(self, _):
+        r = QRect(self.a, self.b).normalized() if self.a else QRect()
+        self.close()
+        if r.width() > 8 and r.height() > 8:
+            (x, y), (x2, y2) = self.start, pointer(self)
+            self.picked.emit(int(min(x, x2)), int(min(y, y2)), int(abs(x2 - x)), int(abs(y2 - y)))
+
+        else:
+            self.canceled.emit()
+
+    def keyPressEvent(self, e):
+        if e.key() == Qt.Key_Escape:
+            self.canceled.emit()
+            self.close()

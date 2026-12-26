@@ -1,0 +1,975 @@
+{
+ "es": {
+  "name": "Español (Argentina)",
+  "stt": "es",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "es-AR-ElenaNeural",
+   "es-AR-TomasNeural"
+  ]
+ },
+ "en": {
+  "name": "English",
+  "stt": "en",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "en-US-AnaNeural",
+   "en-US-AndrewMultilingualNeural",
+   "en-US-AndrewNeural",
+   "en-US-AriaNeural"
+  ]
+ },
+ "pt": {
+  "name": "Português",
+  "stt": "pt",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "pt-BR-AntonioNeural",
+   "pt-BR-FranciscaNeural"
+  ]
+ },
+ "fr": {
+  "name": "Français",
+  "stt": "fr",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "fr-BE-CharlineNeural",
+   "fr-BE-GerardNeural",
+   "fr-CA-AntoineNeural",
+   "fr-CA-JeanNeural"
+  ]
+ },
+ "ru": {
+  "name": "Русский",
+  "stt": "ru",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "ru-RU-DmitryNeural",
+   "ru-RU-SvetlanaNeural"
+  ]
+ },
+ "de": {
+  "name": "Deutsch",
+  "stt": "de",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "de-AT-IngridNeural",
+   "de-AT-JonasNeural",
+   "de-CH-JanNeural",
+   "de-CH-LeniNeural"
+  ]
+ },
+ "ja": {
+  "name": "日本語",
+  "stt": "ja",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "ja-JP-KeitaNeural",
+   "ja-JP-NanamiNeural"
+  ]
+ },
+ "ko": {
+  "name": "한국어",
+  "stt": "ko",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "ko-KR-HyunsuMultilingualNeural",
+   "ko-KR-InJoonNeural",
+   "ko-KR-SunHiNeural"
+  ]
+ },
+ "it": {
+  "name": "Italiano",
+  "stt": "it",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "it-IT-DiegoNeural",
+   "it-IT-IsabellaNeural"
+  ]
+ },
+ "nl": {
+  "name": "Nederlands",
+  "stt": "nl",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "nl-BE-ArnaudNeural",
+   "nl-BE-DenaNeural",
+   "nl-NL-ColetteNeural",
+   "nl-NL-FennaNeural"
+  ]
+ },
+ "pl": {
+  "name": "Polski",
+  "stt": "pl",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "pl-PL-MarekNeural",
+   "pl-PL-ZofiaNeural"
+  ]
+ },
+ "uk": {
+  "name": "Українська",
+  "stt": "uk",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "uk-UA-OstapNeural",
+   "uk-UA-PolinaNeural"
+  ]
+ },
+ "zh": {
+  "name": "简体中文",
+  "stt": "zh",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "zh-CN-XiaoxiaoNeural",
+   "zh-CN-XiaoyiNeural",
+   "zh-CN-YunjianNeural",
+   "zh-CN-YunxiNeural"
+  ]
+ },
+ "zh-TW": {
+  "name": "繁體中文",
+  "stt": "zh",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "zh-TW-HsiaoChenNeural",
+   "zh-TW-HsiaoYuNeural",
+   "zh-TW-YunJheNeural"
+  ]
+ },
+ "ar": {
+  "name": "العربية",
+  "stt": "ar",
+  "local": true,
+  "rtl": true,
+  "edge": [
+   "ar-EG-SalmaNeural",
+   "ar-EG-ShakirNeural"
+  ]
+ },
+ "hi": {
+  "name": "हिन्दी",
+  "stt": "hi",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "hi-IN-MadhurNeural",
+   "hi-IN-SwaraNeural"
+  ]
+ },
+ "tr": {
+  "name": "Türkçe",
+  "stt": "tr",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "tr-TR-AhmetNeural",
+   "tr-TR-EmelNeural"
+  ]
+ },
+ "sv": {
+  "name": "Svenska",
+  "stt": "sv",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "sv-SE-MattiasNeural",
+   "sv-SE-SofieNeural"
+  ]
+ },
+ "no": {
+  "name": "Norsk",
+  "stt": "no",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "nb-NO-FinnNeural",
+   "nb-NO-PernilleNeural"
+  ]
+ },
+ "da": {
+  "name": "Dansk",
+  "stt": "da",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "da-DK-ChristelNeural",
+   "da-DK-JeppeNeural"
+  ]
+ },
+ "fi": {
+  "name": "Suomi",
+  "stt": "fi",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "fi-FI-HarriNeural",
+   "fi-FI-NooraNeural"
+  ]
+ },
+ "cs": {
+  "name": "Čeština",
+  "stt": "cs",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "cs-CZ-AntoninNeural",
+   "cs-CZ-VlastaNeural"
+  ]
+ },
+ "el": {
+  "name": "Ελληνικά",
+  "stt": "el",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "el-GR-AthinaNeural",
+   "el-GR-NestorasNeural"
+  ]
+ },
+ "hu": {
+  "name": "Magyar",
+  "stt": "hu",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "hu-HU-NoemiNeural",
+   "hu-HU-TamasNeural"
+  ]
+ },
+ "ro": {
+  "name": "Română",
+  "stt": "ro",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "ro-RO-AlinaNeural",
+   "ro-RO-EmilNeural"
+  ]
+ },
+ "bg": {
+  "name": "Български",
+  "stt": "bg",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "bg-BG-BorislavNeural",
+   "bg-BG-KalinaNeural"
+  ]
+ },
+ "et": {
+  "name": "Eesti",
+  "stt": "et",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "et-EE-AnuNeural",
+   "et-EE-KertNeural"
+  ]
+ },
+ "lv": {
+  "name": "Latviešu",
+  "stt": "lv",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "lv-LV-EveritaNeural",
+   "lv-LV-NilsNeural"
+  ]
+ },
+ "lt": {
+  "name": "Lietuvių",
+  "stt": "lt",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "lt-LT-LeonasNeural",
+   "lt-LT-OnaNeural"
+  ]
+ },
+ "hr": {
+  "name": "Hrvatski",
+  "stt": "hr",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "hr-HR-GabrijelaNeural",
+   "hr-HR-SreckoNeural"
+  ]
+ },
+ "sk": {
+  "name": "Slovenčina",
+  "stt": "sk",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "sk-SK-LukasNeural",
+   "sk-SK-ViktoriaNeural"
+  ]
+ },
+ "sl": {
+  "name": "Slovenščina",
+  "stt": "sl",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "sl-SI-PetraNeural",
+   "sl-SI-RokNeural"
+  ]
+ },
+ "ca": {
+  "name": "Català",
+  "stt": "ca",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "ca-ES-EnricNeural",
+   "ca-ES-JoanaNeural"
+  ]
+ },
+ "eu": {
+  "name": "Euskara",
+  "stt": "eu",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "gl": {
+  "name": "Galego",
+  "stt": "gl",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "gl-ES-RoiNeural",
+   "gl-ES-SabelaNeural"
+  ]
+ },
+ "cy": {
+  "name": "Cymraeg",
+  "stt": "cy",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "cy-GB-AledNeural",
+   "cy-GB-NiaNeural"
+  ]
+ },
+ "ga": {
+  "name": "Gaeilge",
+  "stt": null,
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "ga-IE-ColmNeural",
+   "ga-IE-OrlaNeural"
+  ]
+ },
+ "is": {
+  "name": "Íslenska",
+  "stt": "is",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "is-IS-GudrunNeural",
+   "is-IS-GunnarNeural"
+  ]
+ },
+ "mt": {
+  "name": "Malti",
+  "stt": "mt",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "mt-MT-GraceNeural",
+   "mt-MT-JosephNeural"
+  ]
+ },
+ "sq": {
+  "name": "Shqip",
+  "stt": "sq",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "sq-AL-AnilaNeural",
+   "sq-AL-IlirNeural"
+  ]
+ },
+ "mk": {
+  "name": "Македонски",
+  "stt": "mk",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "mk-MK-AleksandarNeural",
+   "mk-MK-MarijaNeural"
+  ]
+ },
+ "sr": {
+  "name": "Српски",
+  "stt": "sr",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "sr-RS-NicholasNeural",
+   "sr-RS-SophieNeural"
+  ]
+ },
+ "bs": {
+  "name": "Bosanski",
+  "stt": "bs",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "bs-BA-GoranNeural",
+   "bs-BA-VesnaNeural"
+  ]
+ },
+ "be": {
+  "name": "Беларуская",
+  "stt": "be",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "lb": {
+  "name": "Lëtzebuergesch",
+  "stt": "lb",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "hy": {
+  "name": "Հայերեն",
+  "stt": "hy",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "ka": {
+  "name": "ქართული",
+  "stt": "ka",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "ka-GE-EkaNeural",
+   "ka-GE-GiorgiNeural"
+  ]
+ },
+ "az": {
+  "name": "Azərbaycanca",
+  "stt": "az",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "az-AZ-BabekNeural",
+   "az-AZ-BanuNeural"
+  ]
+ },
+ "he": {
+  "name": "עברית",
+  "stt": "he",
+  "local": false,
+  "rtl": true,
+  "edge": [
+   "he-IL-AvriNeural",
+   "he-IL-HilaNeural"
+  ]
+ },
+ "fa": {
+  "name": "فارسی",
+  "stt": "fa",
+  "local": false,
+  "rtl": true,
+  "edge": [
+   "fa-IR-DilaraNeural",
+   "fa-IR-FaridNeural"
+  ]
+ },
+ "ur": {
+  "name": "اردو",
+  "stt": "ur",
+  "local": false,
+  "rtl": true,
+  "edge": [
+   "ur-IN-GulNeural",
+   "ur-IN-SalmanNeural",
+   "ur-PK-AsadNeural",
+   "ur-PK-UzmaNeural"
+  ]
+ },
+ "bn": {
+  "name": "বাংলা",
+  "stt": "bn",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "bn-BD-NabanitaNeural",
+   "bn-BD-PradeepNeural",
+   "bn-IN-BashkarNeural",
+   "bn-IN-TanishaaNeural"
+  ]
+ },
+ "ta": {
+  "name": "தமிழ்",
+  "stt": "ta",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "ta-IN-PallaviNeural",
+   "ta-IN-ValluvarNeural",
+   "ta-LK-KumarNeural",
+   "ta-LK-SaranyaNeural"
+  ]
+ },
+ "te": {
+  "name": "తెలుగు",
+  "stt": "te",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "te-IN-MohanNeural",
+   "te-IN-ShrutiNeural"
+  ]
+ },
+ "th": {
+  "name": "ไทย",
+  "stt": "th",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "th-TH-NiwatNeural",
+   "th-TH-PremwadeeNeural"
+  ]
+ },
+ "vi": {
+  "name": "Tiếng Việt",
+  "stt": "vi",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "vi-VN-HoaiMyNeural",
+   "vi-VN-NamMinhNeural"
+  ]
+ },
+ "id": {
+  "name": "Bahasa Indonesia",
+  "stt": "id",
+  "local": true,
+  "rtl": false,
+  "edge": [
+   "id-ID-ArdiNeural",
+   "id-ID-GadisNeural"
+  ]
+ },
+ "ms": {
+  "name": "Bahasa Melayu",
+  "stt": "ms",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "ms-MY-OsmanNeural",
+   "ms-MY-YasminNeural"
+  ]
+ },
+ "sw": {
+  "name": "Kiswahili",
+  "stt": "sw",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "sw-KE-RafikiNeural",
+   "sw-KE-ZuriNeural",
+   "sw-TZ-DaudiNeural",
+   "sw-TZ-RehemaNeural"
+  ]
+ },
+ "af": {
+  "name": "Afrikaans",
+  "stt": "af",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "af-ZA-AdriNeural",
+   "af-ZA-WillemNeural"
+  ]
+ },
+ "fil": {
+  "name": "Filipino",
+  "stt": "tl",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "fil-PH-AngeloNeural",
+   "fil-PH-BlessicaNeural"
+  ]
+ },
+ "ne": {
+  "name": "नेपाली",
+  "stt": "ne",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "ne-NP-HemkalaNeural",
+   "ne-NP-SagarNeural"
+  ]
+ },
+ "mr": {
+  "name": "मराठी",
+  "stt": "mr",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "mr-IN-AarohiNeural",
+   "mr-IN-ManoharNeural"
+  ]
+ },
+ "gu": {
+  "name": "ગુજરાતી",
+  "stt": "gu",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "gu-IN-DhwaniNeural",
+   "gu-IN-NiranjanNeural"
+  ]
+ },
+ "pa": {
+  "name": "ਪੰਜਾਬੀ",
+  "stt": "pa",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "kn": {
+  "name": "ಕನ್ನಡ",
+  "stt": "kn",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "kn-IN-GaganNeural",
+   "kn-IN-SapnaNeural"
+  ]
+ },
+ "ml": {
+  "name": "മലയാളം",
+  "stt": "ml",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "ml-IN-MidhunNeural",
+   "ml-IN-SobhanaNeural"
+  ]
+ },
+ "si": {
+  "name": "සිංහල",
+  "stt": "si",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "si-LK-SameeraNeural",
+   "si-LK-ThiliniNeural"
+  ]
+ },
+ "km": {
+  "name": "ខ្មែរ",
+  "stt": "km",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "km-KH-PisethNeural",
+   "km-KH-SreymomNeural"
+  ]
+ },
+ "lo": {
+  "name": "ລາວ",
+  "stt": "lo",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "lo-LA-ChanthavongNeural",
+   "lo-LA-KeomanyNeural"
+  ]
+ },
+ "my": {
+  "name": "မြန်မာ",
+  "stt": "my",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "my-MM-NilarNeural",
+   "my-MM-ThihaNeural"
+  ]
+ },
+ "mn": {
+  "name": "Монгол",
+  "stt": "mn",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "mn-MN-BataaNeural",
+   "mn-MN-YesuiNeural"
+  ]
+ },
+ "uz": {
+  "name": "Oʻzbek",
+  "stt": "uz",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "uz-UZ-MadinaNeural",
+   "uz-UZ-SardorNeural"
+  ]
+ },
+ "kk": {
+  "name": "Қазақша",
+  "stt": "kk",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "kk-KZ-AigulNeural",
+   "kk-KZ-DauletNeural"
+  ]
+ },
+ "ps": {
+  "name": "پښتو",
+  "stt": "ps",
+  "local": false,
+  "rtl": true,
+  "edge": [
+   "ps-AF-GulNawazNeural",
+   "ps-AF-LatifaNeural"
+  ]
+ },
+ "am": {
+  "name": "አማርኛ",
+  "stt": "am",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "am-ET-AmehaNeural",
+   "am-ET-MekdesNeural"
+  ]
+ },
+ "so": {
+  "name": "Soomaali",
+  "stt": "so",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "so-SO-MuuseNeural",
+   "so-SO-UbaxNeural"
+  ]
+ },
+ "yo": {
+  "name": "Yorùbá",
+  "stt": "yo",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "zu": {
+  "name": "isiZulu",
+  "stt": null,
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "zu-ZA-ThandoNeural",
+   "zu-ZA-ThembaNeural"
+  ]
+ },
+ "ht": {
+  "name": "Kreyòl ayisyen",
+  "stt": "ht",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "eo": {
+  "name": "Esperanto",
+  "stt": null,
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "la": {
+  "name": "Latina",
+  "stt": "la",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "gd": {
+  "name": "Gàidhlig",
+  "stt": null,
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "br": {
+  "name": "Brezhoneg",
+  "stt": "br",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "co": {
+  "name": "Corsu",
+  "stt": null,
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "fy": {
+  "name": "Frysk",
+  "stt": null,
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "yi": {
+  "name": "ייִדיש",
+  "stt": "yi",
+  "local": false,
+  "rtl": true,
+  "edge": []
+ },
+ "mi": {
+  "name": "Māori",
+  "stt": "mi",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "mg": {
+  "name": "Malagasy",
+  "stt": "mg",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "jv": {
+  "name": "Basa Jawa",
+  "stt": "jw",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "jv-ID-DimasNeural",
+   "jv-ID-SitiNeural"
+  ]
+ },
+ "su": {
+  "name": "Basa Sunda",
+  "stt": "su",
+  "local": false,
+  "rtl": false,
+  "edge": [
+   "su-ID-JajangNeural",
+   "su-ID-TutiNeural"
+  ]
+ },
+ "fo": {
+  "name": "Føroyskt",
+  "stt": "fo",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "oc": {
+  "name": "Occitan",
+  "stt": "oc",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "tt": {
+  "name": "Татарча",
+  "stt": "tt",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "ba": {
+  "name": "Башҡортса",
+  "stt": "ba",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "se": {
+  "name": "Davvisámegiella",
+  "stt": null,
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "crh": {
+  "name": "Qırımtatarca",
+  "stt": null,
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "os": {
+  "name": "Ирон",
+  "stt": null,
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "ckb": {
+  "name": "کوردی",
+  "stt": null,
+  "local": false,
+  "rtl": true,
+  "edge": []
+ },
+ "tg": {
+  "name": "Тоҷикӣ",
+  "stt": "tg",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "tk": {
+  "name": "Türkmençe",
+  "stt": "tk",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "sd": {
+  "name": "سنڌي",
+  "stt": "sd",
+  "local": false,
+  "rtl": true,
+  "edge": []
+ },
+ "ha": {
+  "name": "Hausa",
+  "stt": "ha",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ },
+ "sa": {
+  "name": "संस्कृतम्",
+  "stt": "sa",
+  "local": false,
+  "rtl": false,
+  "edge": []
+ }
+}

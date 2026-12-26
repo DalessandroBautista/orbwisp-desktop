@@ -1,0 +1,70 @@
+# OrbWisp
+
+[Website · Download · Languages](https://orbwisp.vercel.app/#download)
+
+Free, open-source voice assistant for Windows, macOS and Linux. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and sign in to a supported AI CLI. From this folder run `uv run --frozen python -m claude_live`. On Linux, install PulseAudio utilities, PipeWire, libsecret tools, FFmpeg and Qt system libraries first.
+
+Choose a language on the website before downloading the ZIP to set initial preferences. Change both languages in Settings → Language and restart. A plain checkout defaults to Spanish. Translations are machine-assisted. Not every language has speech recognition or synthesis. Online voices send response text to their providers. AI services may charge separately. Review permissions before enabling screen capture or automation.
+
+The original code uses the MIT license. Provider marks, third-party assets, dependencies and separately downloaded models retain their own terms. See `claude_live/logos` for credits.
+
+Conversación por voz con Claude Code, o con otra IA que tengas instalada, mientras ve tu pantalla y sabe qué señala tu puntero.
+
+## Instalar
+
+| Sistema | Archivo | Notas |
+|---|---|---|
+| Debian, Ubuntu, Mint | `sudo apt install ./claude-live_*.deb` | Debian 12, Ubuntu 22.04 o más nuevos |
+| Fedora | `sudo dnf install ./claude-live-*.rpm` | |
+| Windows 10/11 | `claude-live-*-windows.exe` | Sin firma: SmartScreen avisa la primera vez |
+| Mac (macOS 14 o más nuevo) | `claude-live-*-mac-*.dmg` | Sin firma: se autoriza en Ajustes › Privacidad y seguridad. Pide permiso de micrófono y de grabar la pantalla |
+
+La primera vez ofrece bajar los modelos de voz (~730 MB). Además hace falta tener instalada al menos una IA de consola, con la sesión iniciada.
+
+Desde el código, con `uv`:
+
+    uv run --frozen python -m claude_live
+
+### Armar los paquetes
+
+- Linux: `./empaquetar/linux-docker.sh` deja el `.deb` y el `.rpm` en `dist/`.
+- Windows y Mac: sólo se pueden armar en cada sistema, con `empaquetar/windows.ps1` y `empaquetar/mac.sh`, o con el flujo Packages de GitHub Actions.
+- `claude-live --revisar` comprueba que una instalación esté completa.
+
+## Atajos de voz
+
+| Teclas | Acción |
+|---|---|
+| Ctrl + Alt + M | Activar o apagar el micrófono. Apagarlo descarta el audio pendiente. |
+| Ctrl + Alt + V | Alternar entre «Detecta cuándo termino» y «Hasta que yo avise». Terminá el turno antes de cambiar. |
+| Ctrl + Alt + Espacio | En modo manual, empezar a hablar y volver a pulsar para enviar. Activa el micrófono si estaba apagado. |
+
+En macOS usá ⌘ y Opción en lugar de Ctrl y Alt. En X11 podés activar **Opciones → Atajos de teclado → Usar también desde otras ventanas**. Si otra aplicación ocupa una combinación, los tres atajos quedan disponibles sólo dentro de OrbWisp.
+
+## Privacidad y controles
+
+- Al cambiar de proveedor podés empezar en blanco o revisar y compartir el texto de la charla. La selección en blanco es la predeterminada. Las zonas pendientes y las imágenes anteriores quedan fuera de la nueva charla.
+- Con Pantalla activa se puede enviar el escritorio completo, incluidos todos los monitores en captura directa. **Zona** prepara un único recorte para el próximo mensaje. Esperá la miniatura antes de hablar. Al enviar o quitar ese recorte se apaga Pantalla. Volvé a activarla para compartir de nuevo.
+- Apagar el micrófono descarta el turno en curso y cierra la entrada de audio. En modo manual con el micrófono activo se ignoran las muestras fuera del turno.
+- Con cancelación de eco podés interrumpir mientras la IA habla. Sin ella, se pausa la escucha durante la reproducción para evitar realimentación. Con auriculares podés habilitar la interrupción en Opciones. El botón Interrumpir funciona en ambos casos.
+- Ante un pedido de permiso, usá Rechazar o Permitir una vez. La voz sólo permite aprobar lecturas y búsquedas locales identificadas como Read, read, Glob o Grep. Las frases ambiguas mantienen el pedido pendiente. Si el reconocimiento falla, usá los botones. Acciones automáticas está desactivada en configuraciones nuevas. Las existentes conservan su elección.
+- Si falta la IA configurada, elegí una instalada desde el selector. El botón de conversación alterna entre la esfera y la vista con transcripción. La app recuerda tu elección.
+- El historial de capturas conserva hasta dos minutos y limita los datos de cuadros a 64 MiB, salvo que un único cuadro supere ese tamaño. La ventana conserva las últimas 80 entradas. Las sesiones guardadas por cada proveedor son independientes.
+
+## Cómo funciona
+
+- Voz a texto (Whisper Small, español fijo con contexto rioplatense), detección de habla (Silero) y texto a voz (Piper, `es_AR-daniela`, CC BY-SA 4.0) corren en la PC.
+- **Qué IA contesta**: el botón de arriba a la izquierda muestra logo, modelo y esfuerzo, y despliega las CLI instaladas. Claude Code usa stream-json; Codex, `app-server`; Antigravity, OpenCode, Copilot, Gemini y Grok, el protocolo ACP. Los modelos y esfuerzos los informa cada programa. Se usa el inicio de sesión de cada uno.
+- **Permisos**: Claude y Copilot preguntan antes de actuar si apagás Acciones automáticas. Codex, Antigravity y OpenCode respetan los permisos ya dados en su propia configuración y pueden actuar sin preguntar.
+- **Sesiones**: el reloj abre las charlas guardadas de cada IA, para leerlas, seguirlas acá o pasárselas como contexto a la que está hablando.
+- **Voces** (Opciones › Voz): Daniela y Supertonic 3 en la PC; Pocket TTS (Kyutai, CC BY 4.0), 27 más y clonación, también en la PC; Microsoft (`edge-tts`, no oficial) y ElevenLabs con tu clave, por internet: **ese servicio recibe el texto de lo que dice la IA**, no tu voz ni tu pantalla. Si una falla, sigue Daniela. Las claves van al llavero del sistema. Para clonar hay que aceptar las condiciones de Kyutai en Hugging Face y tener permiso de quien habla.
+- Claude es el `claude` oficial, con el login de suscripción. Las claves de API del entorno se quitan a propósito.
+- Al decir «esto», «ese», «acá»… se cruza el instante de la palabra con el recorrido del mouse, y se manda la pantalla con el punto marcado más un recorte. Si la pantalla no cambió y no se señaló nada, no se manda imagen.
+- El micrófono usa cancelación de eco cuando está disponible. En Linux es la de PipeWire (`echo.py`) y resta también videos y música; en Windows y Mac es la de WebRTC (`sound.py`) y resta sólo la voz de la app.
+- Dos formas de escuchar: **Detecta cuándo termino** (contesta al hacer silencio; la espera se elige en Opciones) y **Hasta que yo avise** (graba todo, pausas incluidas, hasta tocar el botón o la bola; fuera de eso el micrófono se ignora).
+- La esfera muestra el estado: verde en espera o escuchando, gris con el micrófono apagado, violeta y ámbar pensando, rosa trabajando, violeta hablando, naranja esperando permiso.
+- Con Claude Code los servidores MCP no se cargan (`--strict-mcp-config`), para gastar menos contexto.
+- En Wayland (el escritorio normal de Fedora) la pantalla se captura con el permiso del sistema (`portal.py`), que pregunta qué pantalla compartir. Ahí no se puede saber la posición exacta del puntero: no se marca el punto, pero el puntero sale dibujado en la imagen.
+- Lo que cambia entre sistemas está en `system.py`, `sound.py` y `portal.py`.
+
+Pruebas: `uv run python -m unittest tests.test_logic`

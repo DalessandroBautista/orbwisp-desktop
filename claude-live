@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+D="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+# El perfil alternativo se guarda fuera del repositorio y sólo se usa en esta PC.
+profile="${XDG_CONFIG_HOME:-$HOME/.config}/claude-live/claude-profile"
+if [[ -z ${CLAUDE_CONFIG_DIR:-} && -r "$profile" ]]; then
+    dir="$(<"$profile")"
+    if [[ ! -d "$dir" ]]; then
+        echo "Revisá la ruta del perfil de Claude en $profile." >&2
+        exit 1
+    fi
+    export CLAUDE_CONFIG_DIR="$dir"
+fi
+runner="$(command -v uv || printf '%s' "$HOME/.local/bin/uv")"
+PYTHONPATH="$D" exec "$runner" run -q --project "$D" python -P -m claude_live "$@"

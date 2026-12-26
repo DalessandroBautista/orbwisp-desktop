@@ -1,0 +1,20 @@
+[project]
+name = "claude-live"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "edge-tts>=7.4.2",
+    "faster-whisper>=1.2.1,<2",
+    "imageio-ffmpeg>=0.8 ; sys_platform != 'linux'",
+    "jeepney>=0.9 ; sys_platform == 'linux'",
+    "keyring>=25 ; sys_platform != 'linux'",
+    "livekit>=1.4,<2 ; sys_platform != 'linux'",
+    "mss>=10.2.0",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "pyside6-essentials>=6.12.1",
+    "python-xlib>=0.33 ; sys_platform == 'linux'",
+    "sherpa-onnx<2",
+    "sherpa-onnx-core<2",
+    "sounddevice>=0.5.6 ; sys_platform != 'linux'",
+]

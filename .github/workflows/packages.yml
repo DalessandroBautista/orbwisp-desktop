@@ -1,0 +1,39 @@
+name: Packages
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm libgl1 libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
+      - run: uv sync --frozen
+      - run: uv run --frozen python -m unittest tests.test_i18n
+      - if: runner.os == 'Windows'
+        run: ./empaquetar/windows.ps1
+      - if: runner.os == 'macOS'
+        run: bash empaquetar/mac.sh
+      - if: runner.os == 'Linux'
+        run: bash empaquetar/linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OrbWisp-${{ runner.os }}
+          path: dist/*
+          if-no-files-found: error
