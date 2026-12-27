@@ -25,11 +25,34 @@ def pieces():
         yield "sonido", lambda: __import__("sounddevice").query_hostapis()
         yield "cancelación de eco", echo
         yield "llavero", lambda: __import__("keyring").get_keyring()
+    if system.PACKAGE:
+        yield "paquete", package
     yield "voz por internet", lambda: __import__("edge_tts")
     yield "cambio de frecuencia", lambda: sound.resample(np.zeros(100, np.int16), 24000, 48000)
     yield "ventana", window
     if not models.missing():
         yield "voz y reconocimiento", talk
+
+
+def package():
+    """Los programas que abre la app tienen que ver sus datos y escribir en el AppData verdadero."""
+    ours = os.path.join(system.DATA, "prueba.txt")
+    local = os.environ["LOCALAPPDATA"]
+    moved = os.path.join(local, "Packages", system.PACKAGE, "LocalCache", "Local", "orbwisp-prueba.txt")
+    outside = os.path.join(local, "orbwisp-prueba.txt")
+    with open(ours, "w", encoding="utf-8") as f:
+        f.write("hola")
+    try:
+        seen = subprocess.run(["cmd", "/c", "type", ours], check=False, capture_output=True, **system.TEXT, **system.QUIET).stdout
+        if "hola" not in seen:
+            raise RuntimeError("los programas externos no ven los datos de la app")
+        subprocess.run(["cmd", "/c", "copy", ours, outside], check=True, capture_output=True, **system.QUIET)
+        if os.path.exists(moved):
+            raise RuntimeError("AppData queda redirigido para los programas externos")
+    finally:
+        for path in (ours, outside, moved):
+            if os.path.exists(path):
+                os.remove(path)
 
 
 def echo():
@@ -69,7 +92,7 @@ def check():
             out.append(f"MAL   {name}: {type(e).__name__}: {e}")
     text = "\n".join(out)
     if system.WINDOWS:  # el programa de Windows no tiene consola
-        with open(os.path.join(tempfile.gettempdir(), "claude-live-revision.txt"), "w", encoding="utf-8") as f:
+        with open(os.path.join(system.DATA if system.PACKAGE else tempfile.gettempdir(), "claude-live-revision.txt"), "w", encoding="utf-8") as f:
             f.write(text)
     print(text, flush=True)
     return 1 if bad else 0

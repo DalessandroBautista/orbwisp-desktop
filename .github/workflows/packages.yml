@@ -40,6 +40,19 @@ jobs:
         run: |
           $process = Start-Process -FilePath build/app/orbwisp/orbwisp.exe -ArgumentList '--check-runtime' -Wait -PassThru
           exit $process.ExitCode
+      - name: Build and test the Microsoft Store package
+        if: runner.os == 'Windows'
+        env:
+          STORE_NAME: ${{ vars.STORE_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_PUBLISHER_NAME: ${{ vars.STORE_PUBLISHER_NAME }}
+        run: ./empaquetar/msix.ps1 -Test
+      - if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Store-msix
+          path: build/store/*.msix
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: OrbWisp-${{ runner.os }}
@@ -55,6 +68,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: release
+          pattern: OrbWisp-*
           merge-multiple: true
       - env:
           GH_TOKEN: ${{ github.token }}

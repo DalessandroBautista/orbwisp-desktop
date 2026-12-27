@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
 from . import models, voices
 from .engines import ALWAYS_ASK, CLIS, EFFORTS, installed
 from .i18n import SPEECH, tr
+from .system import PACKAGE
 from .widgets import Feed, tool
 
 LOGOS = os.path.join(os.path.dirname(__file__), "logos")
@@ -517,7 +518,7 @@ class VoicesDialog(QDialog):
         row.addWidget(self.eleven_btn, 1)
         v.addLayout(row)
         self.more = QPushButton(tr("Instalar 27 voces más en tu PC (230 MB)"), clicked=self.on_install)
-        self.more.setVisible(not voices.pocket_bin())
+        self.more.setVisible(not PACKAGE and not voices.pocket_bin())  # la Store no admite bajar programas
         v.addWidget(self.more)
         self.form = QFrame(objectName="card", visible=False)
         v.addWidget(self.form)

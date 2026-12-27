@@ -13,7 +13,26 @@ FROZEN = getattr(sys, "frozen", False)
 NAME = "claude-live"
 HOME = os.path.expanduser("~")
 
-if WINDOWS:
+
+def package_family():
+    """El nombre de familia si se instaló desde Microsoft Store; vacío en los demás casos."""
+    if not WINDOWS:
+        return ""
+    import ctypes
+    size, ask = ctypes.c_uint32(0), ctypes.windll.kernel32.GetCurrentPackageFamilyName
+    if ask(ctypes.byref(size), None) != 122:  # ERROR_INSUFFICIENT_BUFFER: hay paquete
+        return ""
+    name = ctypes.create_unicode_buffer(size.value)
+    return name.value if ask(ctypes.byref(size), name) == 0 else ""
+
+
+PACKAGE = package_family()
+
+if PACKAGE:
+    # Lo que un paquete escribe en AppData queda redirigido y las IA de consola no lo verían. Esta carpeta es real.
+    DATA = os.path.join(os.environ["LOCALAPPDATA"], "Packages", PACKAGE, "LocalState")
+    CONFIG, CACHE = os.path.join(DATA, "config.json"), os.path.join(DATA, "cache")
+elif WINDOWS:
     CONFIG = os.path.join(os.environ.get("APPDATA") or HOME, NAME, "config.json")
     DATA = os.path.join(os.environ.get("LOCALAPPDATA") or HOME, NAME)
     CACHE = os.path.join(DATA, "cache")
