@@ -11,7 +11,7 @@ import sherpa_onnx as so
 
 from .i18n import SPEECH, STT, spoken, tr
 from .models import FOLDER
-from .sound import Mic, Speaker
+from .sound import Mic, Speaker, resample
 from .voices import DEFAULT, VoiceError, Voices, one, online
 
 RATE = 16000
@@ -50,6 +50,24 @@ def is_echo(text, said):
     if len(w) < 3 or STOP.intersection(w):
         return False
     return " " + " ".join(w) + " " in " " + " ".join(plain_words(said)) + " "
+
+
+def playback_echo(x, at, reference):
+    """Correlación normalizada con el audio local, tolerando latencia del parlante y del mic."""
+    if reference is None:
+        return False
+    started, samples = reference
+    end = round((at - started) * RATE)
+    # Se busca sólo cerca del instante capturado, nunca en frases futuras.
+    ref = samples[max(0, end - len(x) - int(0.65 * RATE)):max(0, end)]
+    power = float(x @ x)
+    if len(ref) < len(x) or power < len(x) * 1e-7:
+        return False
+    cross = np.correlate(ref, x, mode="valid")
+    energy = np.cumsum(np.r_[0., ref * ref], dtype=np.float64)
+    windows = energy[len(x):] - energy[:-len(x)]
+    # Un segundo hablante reduce la similitud. Dejarlo pasar para poder interrumpir.
+    return bool(np.any(cross ** 2 > 0.72 ** 2 * power * np.maximum(windows, 1e-6)))
 
 
 # Si la frase quedó colgada de una de éstas, falta algo: se espera más.
@@ -99,6 +117,7 @@ class Ears(threading.Thread):
         self._extra = 0.0
         self._live = False  # hay habla o un turno abierto
         self._undone = 0  # tramos sin transcribir
+        self.reference = lambda: None
         self.said = lambda: ""  # lo último que dijo Claude
         self.mic = Mic(device, sink)
         self.open_mic = False  # con cancelación de eco se escucha aunque la IA hable
@@ -204,7 +223,7 @@ class Ears(threading.Thread):
         self.mic.open()
         self.vad.reset()
         skip, fed, base, dc = int(WARMUP_S * RATE), 0, None, 0.0
-        talking, n, over = False, 0, 0.0
+        talking, barged, n, over = False, False, 0, 0.0
         hist = np.zeros(HIST_S * RATE, np.float32)
         cut_at, quiet, open_turn, was_rec = 0, now0(), False, False
         seg0, mode = 0, self.manual  # seg0: muestra en la que el detector empezó a contar
@@ -246,7 +265,7 @@ class Ears(threading.Thread):
                 cut_at = fed - CHUNK
                 open_turn = True
             was_rec = rec
-            if silent:
+            if silent or (not mode and not self.headphones and playback_echo(x, now, self.reference())):
                 x = np.zeros_like(x)  # se mantiene la cuenta de muestras
             hist[np.arange(fed - CHUNK, fed) % len(hist)] = x
             n += 1
@@ -259,9 +278,11 @@ class Ears(threading.Thread):
                 self.on_state(talking)
             # Con 0,16 s de voz, aunque sea entrecortada, Claude se calla o ni arranca.
             over = over + CHUNK / RATE if talking else max(0.0, over - CHUNK / RATE / 4)
-            if over > 0.16:
+            if talking and over > 0.16 and not barged:
                 self.on_barge()
-                over = -0.5
+                barged = True
+            if not talking and barged:
+                over, barged = 0.0, False
             ending = self._end_at is not None and now >= self._end_at
             if ending:
                 self.vad.flush()
@@ -345,11 +366,15 @@ class Ears(threading.Thread):
             return
         if self.standby and len(samples) > STANDBY_S * RATE:
             return  # una charla larga (un video, por ejemplo) no se descifra: ahorra batería
+        # La referencia puede vencer durante una transcripción lenta.
+        said = "" if self.manual else self.said()
         got, marks = self._decode(t0, samples)
         if self.epoch != self._decode_epoch:
             return
         if not got or is_noise(got) and (not text or all(w in NOISE for w in plain_words(got))):
             return
+        if said and is_echo(got, said):
+            return  # no sumar el eco a una intervención real que venga después
         text.append(got)
         words.extend(marks)
         full = " ".join(text)
@@ -372,9 +397,17 @@ class SentenceSplitter:
         self.buf += piece
         out = []
         while True:
-            m = re.search(r"```|[。！？؟।]|[.!?…:;](?=\s)|\n", self.buf)
+            m = re.search(r"```|`[^`\n]+`|[。！？؟।]|[.!?…:;](?=\s)|\n", self.buf)
             if not m:
                 break
+            if not self.code and m.group().startswith("`") and m.group() != "```":
+                value = m.group()[1:-1]
+                if not re.fullmatch(r"[\w.-]+", value):
+                    value = "el código en pantalla" if SPEECH == "es" else "code"
+                self.buf = self.buf[:m.start()] + value + self.buf[m.end():]
+                continue
+            if not self.code and not final and "`" in self.buf[:m.start()] and m.group() != "\n":
+                break  # el código en línea puede llegar partido entre dos eventos
             head, self.buf = self.buf[:m.end()], self.buf[m.end():]
             if m.group() == "```":
                 if not self.code:
@@ -411,6 +444,7 @@ class Mouth:
         self._failed = None  # la voz que falló hace poco: no se insiste con cada frase
         self.paused = False
         self.recent = collections.deque(maxlen=6)
+        self.reference = None
         self._gen = 0
         self._lock = threading.Lock()
         self._pending = 0
@@ -428,6 +462,13 @@ class Mouth:
     def speaking(self):
         return self._pending > 0 or time.monotonic() < self._until
 
+    def recent_text(self):
+        # Silero necesita 600 ms de silencio y Whisper termina después de la reproducción.
+        with self._lock:
+            if self._sounding or time.monotonic() < self._until + 3:
+                return " ".join(self.recent)
+            return ""
+
     def audible(self):
         return (self._sounding and not self.paused) or time.monotonic() < self._until
 
@@ -435,6 +476,7 @@ class Mouth:
         """Silencio inmediato, recuperable: por si era sólo un ruido. Tampoco arranca nada nuevo."""
         with self._lock:
             if self._sounding and not self.paused:
+                self._paused_at = time.monotonic()
                 self.out.pause()
             self.paused = True
 
@@ -446,6 +488,9 @@ class Mouth:
     def resume(self):
         with self._lock:
             if self.paused and self._sounding:
+                if self.reference is not None:
+                    start, samples = self.reference
+                    self.reference = (start + time.monotonic() - self._paused_at, samples)
                 self.out.resume()
             self.paused = False
 
@@ -458,6 +503,8 @@ class Mouth:
             self._gen += 1
             self._pending = 0
             self._until = 0.0
+            self.reference = None
+            self.recent.clear()
             self.paused = False
             if self._sounding:
                 self.out.kill()
@@ -507,6 +554,7 @@ class Mouth:
             item = self._audio.get()
             while item:
                 gen, rate, pcm, text, env = item
+                ref = resample(pcm, rate, RATE).astype(np.float32) / 32768 if gen == self._gen and len(pcm) else None
                 while self.paused and gen == self._gen:
                     time.sleep(0.03)
                 if gen == self._gen:
@@ -516,6 +564,8 @@ class Mouth:
                             continue  # justo te pusiste a hablar: vuelve a esperar
                         try:
                             self.out.begin(rate)
+                            if ref is not None:
+                                self.reference = (time.monotonic(), ref)
                             self._sounding = True
                             self.recent.append(text)
                         except (RuntimeError, OSError, ValueError) as e:

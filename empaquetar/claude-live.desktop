@@ -2,8 +2,8 @@
 Type=Application
 Name=OrbWisp
 Comment=Hablá con tu IA mientras ve tu pantalla
-Exec=claude-live
+Exec=orbwisp
 Icon=claude-live
 Terminal=false
 Categories=Utility;Development;
-StartupWMClass=claude-live
+StartupWMClass=orbwisp

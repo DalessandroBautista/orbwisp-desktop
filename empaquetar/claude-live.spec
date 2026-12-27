@@ -29,8 +29,8 @@ if sys.platform == "linux":  # éstas tienen que ser las del sistema: leen su co
     # PyAV and Pillow load private, hash-qualified libraries by their exact names.
     a.binaries = [x for x in a.binaries if not os.path.basename(x[0]).startswith(own)
                   or re.search(r"-[a-f0-9]{8,}\.so", x[0])]
-exe = EXE(PYZ(a.pure), a.scripts, exclude_binaries=True, name="claude-live", console=False, icon=icon, upx=False)
-out = COLLECT(exe, a.binaries, a.datas, name="claude-live", upx=False)
+exe = EXE(PYZ(a.pure), a.scripts, exclude_binaries=True, name="orbwisp", console=False, icon=icon, upx=False)
+out = COLLECT(exe, a.binaries, a.datas, name="orbwisp", upx=False)
 if mac:
     BUNDLE(out, name="OrbWisp.app", icon=icon, bundle_identifier="ar.claudelive.app", version=version, info_plist={
         "NSMicrophoneUsageDescription": "Para escucharte durante la charla.",

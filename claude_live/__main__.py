@@ -31,16 +31,18 @@ from PySide6.QtWidgets import (
     QMenu,
     QMessageBox,
     QPushButton,
+    QStackedWidget,
     QTextBrowser,
     QVBoxLayout,
     QWidget,
 )
 
-from . import models
+from . import accounts, models
 from .audio import Ears, Mouth, SentenceSplitter
 from .engines import ALWAYS_ASK, CLIS, EFFORTS, Catalog, installed, make_brain
+from .garabato import badge
 from .i18n import LANGUAGES, SPEECH, STT, UI, language_dialog, spoken, tr
-from .orb import LOOKS, Orb
+from .orb import Orb, look
 from .panels import (
     FirstRun,
     Job,
@@ -52,11 +54,11 @@ from .panels import (
 )
 from . import shortcuts as keys_mod
 from . import wake
-from .shortcuts import BINDINGS, Shortcuts, tk
+from .shortcuts import BINDINGS, Shortcuts
 from .system import CONFIG, FROZEN, LINUX, WAYLAND, pointer, prepare, window_rect
 from .vision import Eyes, image_block
 from .voices import DEFAULT, SPEEDS, catalog
-from .widgets import BAR, EDGE, STYLE, Feed, Frame, RegionPicker, tool
+from .widgets import BAR, EDGE, STYLE, Bubble, Feed, Frame, RegionPicker, icon, tool
 
 YES = {"sí", "si", "dale", "permitir", "permitilo", "autorizo", "sí dale", "si dale", "sí te dejo", "si te dejo"}
 NO = {"no", "cancelar", "cancelá", "cancelalo", "negar", "pará", "ni", "nunca", "tampoco", "esperá"}
@@ -77,7 +79,7 @@ def yes_or_no(text):
 
 
 def keycaps(text):
-    """Resalta las teclas de «Ctrl+Alt+M   Micrófono · Ctrl+Alt+V   Modo» y deja el resto atenuado."""
+    """Resalta las teclas de «Alt+M   Micrófono · Alt+N   Modo» y deja el resto atenuado."""
     out = []
     for part in re.split(r"\s+·\s+", text.strip()):
         m = re.match(r"^(\S+\+\S+)\s+(.+)$", part)
@@ -128,7 +130,6 @@ class Backdrop(QWidget):
 class Window(QMainWindow):
     def __init__(self, args):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
-        keys_mod.choose_modifiers()  # antes de armar la interfaz: los textos muestran la combinación real
         self.setWindowTitle("OrbWisp")
         try:
             with open(CONFIG, encoding="utf-8") as f:
@@ -155,6 +156,13 @@ class Window(QMainWindow):
         self.sentence, self.notice, self.quiet_at = "", ("", 0.0), 0.0
         self.has_talk = bool(args.resume)
         self.splitter = SentenceSplitter()
+        self.account = self.cfg.get("claude_account", "")
+        self.accounts = {"": accounts.DEFAULT, **self.cfg.get("claude_profiles", {})}
+        if self.account == "home":
+            self.accounts["home"] = "Claude Code (~/.claude)"
+        self.bubble = Bubble()
+        self.bubble.restore.connect(self.restore_window)
+        self.destroyed.connect(self.bubble.deleteLater)
         self._build()
 
         b = self.bus = Bus()
@@ -172,9 +180,13 @@ class Window(QMainWindow):
                          lambda *a: b.event.emit(self.ears._decode_epoch, self.on_partial, a), b.talking.emit, b.level.emit, b.barge.emit, b.error.emit,
                          args.mic, args.sink)
         self.ears.speaking = self.mouth.audible
-        self.ears.said = lambda: " ".join(self.mouth.recent) if self.mouth.speaking() else ""
+        self.ears.said = self.mouth.recent_text
+        self.ears.reference = lambda: self.mouth.reference
         self.context = []  # charlas para pasarle a la IA con el próximo mensaje: [(título, texto)]
-        self.catalog = Catalog()
+        self.catalog = Catalog(accounts.profile(self.account))
+        if "claude" in installed():
+            key = self.account
+            Job(lambda: accounts.identity(key), lambda name, _: self.account_name(key, name))
         self.brain = None
         self.start_brain(args.resume)
         self.shortcuts = Shortcuts(self, (self.toggle_mic, self.toggle_mode, self.toggle_record))
@@ -237,6 +249,10 @@ class Window(QMainWindow):
         top.addWidget(self.chat_btn)
         top.addWidget(gear)
         v.addLayout(top)
+        self.account_btn = QPushButton(objectName="link", clicked=self.pick_account)
+        self.account_btn.setAccessibleName(accounts.TITLE)
+        self.account_btn.setMaximumHeight(30)
+        v.addWidget(self.account_btn)
         self.grid = QGridLayout(horizontalSpacing=18, verticalSpacing=10)
         v.addLayout(self.grid, 1)
         self.controls = QWidget()
@@ -244,7 +260,14 @@ class Window(QMainWindow):
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(10)
         self.live = QLabel(objectName="liveState", alignment=Qt.AlignCenter)
-        v.addWidget(self.live)
+        self.indicator = QLabel()
+        status_row = QHBoxLayout()
+        status_row.setSpacing(6)
+        status_row.addStretch()
+        status_row.addWidget(self.indicator)
+        status_row.addWidget(self.live)
+        status_row.addStretch()
+        v.addLayout(status_row)
         v.addStretch(1)
 
         self.orb = root.orb = Orb()
@@ -258,9 +281,23 @@ class Window(QMainWindow):
         v.addWidget(self.status)
 
         row = QHBoxLayout()
-        self.main_btn = QPushButton(objectName="voiceAction", clicked=self.on_main)
+        # Cada acción conserva su nombre accesible durante toda la conversación.
+        # Renombrar el botón enfocado al detectar voz hace que AT-SPI lo anuncie.
+        self.actions_stack = QStackedWidget()
+        self.voice_actions = {}
+        for label in ("Silenciar", "Activar micrófono", "Ya terminé", "Hablar", "Enviar audio",
+                      "Interrumpir y hablar", "Idioma y voz"):
+            button = QPushButton(tr(label), objectName="voiceAction", clicked=self.on_main)
+            button.setFocusPolicy(Qt.TabFocus)
+            button.setProperty("manual", label in ("Hablar", "Enviar audio", "Interrumpir y hablar"))
+            button.setProperty("rec", label == "Enviar audio")
+            if button.property("manual"):
+                button.setToolTip(tr("Alt+Shift+M · Hablar o enviar en modo manual"))
+            self.actions_stack.addWidget(button)
+            self.voice_actions[label] = button
+        self.main_btn = self.actions_stack.currentWidget()
         self.side_btn = QPushButton(clicked=self.on_side)
-        row.addWidget(self.main_btn, 2)
+        row.addWidget(self.actions_stack, 2)
         row.addWidget(self.side_btn, 1)
 
         switch = self.switch = QFrame(objectName="switch")
@@ -272,11 +309,11 @@ class Window(QMainWindow):
                 (tr("Automático"), tr("Detecta cuándo termino · Responde al hacer silencio")),
                 (tr("Manual"), tr("Hasta que yo avise · Tocá Enviar audio para terminar")))):
             b = QPushButton(label, checkable=True, checked=i == int(self.cfg["manual"]), toolTip=tip)
+            b.setProperty("manual", bool(i))
             self.modes.addButton(b, i)
             h.addWidget(b, 1)
         self.modes.idClicked.connect(self.change_mode)
-        switch.setToolTip(tk("Ctrl+Alt+V · Cambiar modo de escucha"))
-        self.main_btn.setToolTip(tk("Ctrl+Alt+Espacio · Hablar o enviar en modo manual"))
+        switch.setToolTip(tr("Alt+N · Cambiar modo de escucha"))
         v.addWidget(switch)
         v.addLayout(row)
         self.key_hint = QLabel(objectName="hint", alignment=Qt.AlignCenter, wordWrap=True, textFormat=Qt.RichText)
@@ -329,7 +366,7 @@ class Window(QMainWindow):
             b.toggled.connect(self.apply)
             self.boxes[key] = b
             h.addWidget(b, 1)
-        self.boxes["mic"].setToolTip(tk("Ctrl+Alt+M · Activar o silenciar el micrófono"))
+        self.boxes["mic"].setToolTip(tr("Alt+M · Activar o silenciar el micrófono"))
         self.mark = tool("zone", tr("Encerrá una parte de la pantalla para mostrársela"), tr("Zona"))
         self.mark.setObjectName("")
         self.mark.clicked.connect(self.pick_region)
@@ -400,6 +437,20 @@ class Window(QMainWindow):
                 g.addAction(a)
             g.triggered.connect(lambda _, f=changed: f())
         return m
+
+    def show_bubble(self):
+        if self.picker_panel:
+            self.picker_panel.close()
+        self.shortcuts.bubble_mode(True)
+        self.bubble.present(self)
+        self.hide()
+
+    def restore_window(self):
+        self.shortcuts.bubble_mode(False)
+        self.show()
+        self.bubble.hide()
+        self.raise_()
+        self.activateWindow()
 
     def resizeEvent(self, e):
         super().resizeEvent(e)
@@ -474,6 +525,15 @@ class Window(QMainWindow):
             self.cfg[k] = g.checkedAction().data()
         self.cfg["auto"] = self.auto.isChecked()
         self.cfg["manual"] = self.ears.manual = self.modes.checkedId() == 1
+        if self.orb.manual != self.ears.manual:
+            self.orb.manual = self.ears.manual
+            self.centralWidget().titlebar.set_mode(self.ears.manual)
+            self.bubble.set_mode(self.ears.manual)
+            self.boxes["mic"].setIcon(icon("mic", self.bubble.color.name()))
+            for button in self.boxes.values():
+                button.setProperty("manual", self.ears.manual)
+                button.style().polish(button)
+                button.update()
         self.cfg["headphones"] = self.ears.headphones = self.headphones.isChecked()
         self.ears.pause = self.cfg["pause"]
         self.ears.brand = self.cfg["voice_wake"]
@@ -495,6 +555,8 @@ class Window(QMainWindow):
         self.boxes["pointer"].setEnabled(self.eyes.enabled and not (self.regions or self.selecting))
         self.voice_item.setText(tr("Voz:") + " " + self.cfg["speaker_name"] + "…")
         now = self.choice()
+        self.account_btn.setVisible(self.cfg["cli"] == "claude" and self.available)
+        self.account_name(self.account)
         self.chip.setIcon(logo(self.cfg["cli"]))
         self.chip.setText(" " + " · ".join(filter(None, (now["name"], EFFORTS.get(now["effort"], now["effort"])))) + "  ▾")
         if not self.available:
@@ -542,7 +604,7 @@ class Window(QMainWindow):
 
     def toggle_record(self):
         if not self.cfg["manual"]:
-            self.say_notice(tk("Para grabar a mano, cambiá de modo con Ctrl+Alt+V."))
+            self.say_notice(tr("Para grabar a mano, cambiá de modo con Alt+N."))
         elif not self.asks:
             self.notice = ("", 0.0)
             self.on_main()
@@ -558,7 +620,7 @@ class Window(QMainWindow):
         self.partial = ""
         self.mouth.resume()
         self.apply()
-        self.say_notice(tk("Manual · Ctrl+Alt+Espacio para hablar") if mode else tr("Automático · Contesto al hacer silencio"))
+        self.say_notice(tr("Manual · Alt+Shift+M para hablar") if mode else tr("Automático · Contesto al hacer silencio"))
 
     # --- botón grande (o la bola) y botón de al lado
     def on_main(self):
@@ -645,7 +707,7 @@ class Window(QMainWindow):
         def only(handler):
             return lambda *a: b.event.emit(brain, handler, a)
         handlers = (self.on_delta, self.on_done, self.on_tool, self.on_permission, self.brain_error, self.on_usage)
-        brain = make_brain(self.cfg["cli"], *map(only, handlers))
+        brain = make_brain(self.cfg["cli"], *map(only, handlers), root=self.catalog.root)
         return brain
 
     def start_brain(self, resume=None):
@@ -669,13 +731,55 @@ class Window(QMainWindow):
         """El nombre completo del modelo («Sonnet 5.6») lo da la propia IA."""
         cli = self.cfg["cli"]
 
+        catalog = self.catalog
+
         def named(data, _):
+            if self.catalog is not catalog:
+                return
             m = next((m for m in (data or {}).get("models", []) if m["id"] == self.cfg["models"][cli]["model"]), None)
             if m:
                 self.cfg["models"][cli]["name"] = m["name"]
                 self.apply()
         fresh = self.catalog.fresh(cli)
-        Job(lambda: self.catalog.data[cli] if fresh else self.catalog.refresh(cli), named)
+        Job(lambda: catalog.data[cli] if fresh else catalog.refresh(cli), named)
+
+    def account_name(self, key, name=None):
+        if name:
+            self.accounts[key] = name
+        if key == self.account:
+            title = accounts.TITLE + " · " + self.accounts.get(key, "Claude")
+            self.account_btn.setToolTip(title)
+            self.account_btn.setText(self.account_btn.fontMetrics().elidedText(title, Qt.ElideMiddle, 320) + "  ▾")
+
+    def pick_account(self):
+        if self.picker_panel:
+            self.picker_panel.close()
+        dialog = accounts.Accounts(self, self.account, self.accounts.copy())
+        accepted = dialog.exec()
+        dialog.deleteLater()
+        self.accounts = dialog.names
+        self.cfg["claude_profiles"] = {k: v for k, v in self.accounts.items() if k and k != "home"}
+        if not accepted:
+            self.apply()
+            return
+        if self.brain.busy or self.ears.recording or self.asks:
+            self.apply()
+            self.warn("Terminá el turno antes de cambiar de cuenta." if UI == "es"
+                      else "Finish the turn before switching accounts.")
+            return
+        self.switch_account(dialog.key)
+
+    def switch_account(self, key):
+        for window in self.findChildren(SessionsDialog):
+            window.close()
+        old = self.catalog
+        self.account = self.cfg["claude_account"] = key
+        self.catalog = Catalog(accounts.profile(key))
+        threading.Thread(target=old.close, daemon=True).start()
+        self.used, self.notice = "", ("", 0.0)
+        self.restart()
+        self.apply()
+        self.check_name()
 
     def pick_model(self):
         if self.picker_panel:
@@ -796,7 +900,8 @@ class Window(QMainWindow):
     def track(self):
         self.eyes.track(*pointer(self))
         shown = self.isVisible() and not self.isMinimized()
-        self.eyes.own_rect = window_rect(self) if shown else None
+        visible = self if shown else self.bubble if self.bubble.isVisible() else None
+        self.eyes.own_rect = window_rect(visible) if visible else None
         self.eyes.screens = [(g.x() * k, g.y() * k, g.width() * k, g.height() * k) for s in QApplication.screens()
                              for g, k in ((s.geometry(), s.devicePixelRatio()),)]
 
@@ -1083,6 +1188,8 @@ class Window(QMainWindow):
             self.show_ask()
 
     def show_ask(self):
+        if self.asks and self.bubble.isVisible():
+            self.restore_window()
         self.fit_ask()
         if self.asks:
             if self.picker_panel:
@@ -1111,7 +1218,7 @@ class Window(QMainWindow):
 
     def fit_ask(self):
         """El pedido ocupa el lugar de lo que ahí no hace falta: así la ventana no se sale de la pantalla."""
-        for w in (self.switch, self.status, self.entry, self.main_btn, self.side_btn):
+        for w in (self.switch, self.status, self.entry, self.actions_stack, self.side_btn):
             w.setVisible(not self.asks)
         self.key_hint.setVisible(not self.asks)
         self.ask.setVisible(bool(self.asks))
@@ -1158,8 +1265,8 @@ class Window(QMainWindow):
             return
         manual, rec, ready = self.cfg["manual"], self.ears.recording, self.ready()
         st = self.state()
-        self.key_hint.setText(keycaps(tk("Ctrl+Alt+M   Micrófono     ·     Ctrl+Alt+V   Modo") if not manual else
-                                      tk("Ctrl+Alt+Espacio   Hablar o enviar     ·     Ctrl+Alt+V   Modo")))
+        self.key_hint.setText(keycaps(tr("Alt+M   Micrófono     ·     Alt+N   Modo") if not manual else
+                                      tr("Alt+Shift+M   Hablar o enviar     ·     Alt+N   Modo")))
         self.orb.set_state(st if ready else "off")
         state_name = NAMES[st]
         if st == "idle":
@@ -1170,14 +1277,16 @@ class Window(QMainWindow):
             state_name = tr("Grabando")
         if not ready:
             state_name = tr("Cargando")
-        self.live.setText("●  " + "  ·  ".join(filter(None, (state_name, self.used))))
-        color = LOOKS[st if ready else "off"][0][0]
+        self.live.setText("  ·  ".join(filter(None, (state_name, self.used))))
+        color = look(st if ready else "off", manual)[0][0]
         if self.live.styleSheet() != f"color: {color}":
             self.live.setStyleSheet(f"color: {color}")
-        self.orb.setAccessibleName(state_name)
+            self.indicator.setPixmap(badge(color, 16))
+        if self.orb.accessibleName() != state_name:
+            self.orb.setAccessibleName(state_name)
         hint = tr("Tocá Enviar audio cuando termines") if rec else tr("Vos decidís cuándo enviar") if manual else tr("Respondo cuando hacés silencio")
         self.status.setText(hint if st in ("idle", "listening") and ready else self.cfg["speaker_name"])
-        tint = QColor(LOOKS[st][0][0])
+        tint = QColor(look(st, manual)[0][0])
         if tint != self.root.tint:
             self.root.tint = tint
             self.root.update()
@@ -1216,16 +1325,15 @@ class Window(QMainWindow):
         self.caption.setToolTip(text)
 
         busy = self.is_speaking or self.brain.busy
-        if manual:
-            label = tr("Enviar audio") if rec else tr("Interrumpir y hablar") if busy and not self.asks else tr("Hablar")
-            self.main_btn.setEnabled(ready)
+        if not STT:
+            action = "Idioma y voz"
+        elif manual:
+            action = "Enviar audio" if rec else "Interrumpir y hablar" if busy and not self.asks else "Hablar"
         else:
-            label = (tr("Ya terminé") if self.ears.engaged() else tr("Silenciar")) if self.cfg["mic"] else tr("Activar micrófono")
-            self.main_btn.setEnabled(ready)
-        self.main_btn.setText(label if STT else tr("Idioma y voz"))
-        if self.main_btn.property("rec") != rec:
-            self.main_btn.setProperty("rec", rec)
-            self.main_btn.style().polish(self.main_btn)
+            action = ("Ya terminé" if self.ears.engaged() else "Silenciar") if self.cfg["mic"] else "Activar micrófono"
+        self.main_btn = self.voice_actions[action]
+        self.actions_stack.setCurrentWidget(self.main_btn)
+        self.actions_stack.setEnabled(ready or not STT)
         self.side_btn.setText(tr("Descartar") if rec else tr("Interrumpir"))
         self.side_btn.setVisible((rec or busy) and not self.asks)
         self.side_btn.setEnabled(rec or busy)
@@ -1242,6 +1350,7 @@ class Window(QMainWindow):
         self.feed.show_items(items)
 
     def closeEvent(self, e):
+        self.bubble.hide()
         self.pointer.stop()
         self.shortcuts.close()
         self.mouth.stop()
@@ -1255,7 +1364,7 @@ class Window(QMainWindow):
 
 
 def main():
-    ap = argparse.ArgumentParser(prog="claude-live")
+    ap = argparse.ArgumentParser(prog="orbwisp")
     ap.add_argument("dir", nargs="?", help="carpeta del proyecto")
     ap.add_argument("--mic", help="micrófono: fuente de PulseAudio en Linux, nombre del dispositivo en Windows y Mac")
     ap.add_argument("--resume", help="id de una sesión de Claude Code para seguirla")

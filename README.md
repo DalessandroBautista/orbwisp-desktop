@@ -10,14 +10,20 @@ The original code uses the MIT license. Provider marks, third-party assets, depe
 
 Conversación por voz con Claude Code, o con otra IA que tengas instalada, mientras ve tu pantalla y sabe qué señala tu puntero.
 
+## Cuentas de Claude
+
+Con Claude seleccionado, abrí **Cuenta de Claude** debajo del modelo. Elegí **Agregar cuenta**, iniciá sesión en el navegador y volvé a OrbWisp. Seleccioná el correo y tocá **Usar**. El cambio abre una charla en blanco y descarta el borrador y los adjuntos pendientes. Podés volver al historial de cada perfil al seleccionarlo otra vez.
+
+OrbWisp recuerda el perfil activo y los correos de los perfiles agregados. Claude Code gestiona la autenticación. Cada perfil tiene su propia configuración y sus propios permisos. El directorio de trabajo sigue siendo el mismo.
+
 ## Instalar
 
 | Sistema | Archivo | Notas |
 |---|---|---|
-| Debian, Ubuntu, Mint | `sudo apt install ./claude-live_*.deb` | Debian 12, Ubuntu 22.04 o más nuevos |
-| Fedora | `sudo dnf install ./claude-live-*.rpm` | |
-| Windows 10/11 | `claude-live-*-windows.exe` | Sin firma: SmartScreen avisa la primera vez |
-| Mac (macOS 14 o más nuevo) | `claude-live-*-mac-*.dmg` | Sin firma: se autoriza en Ajustes › Privacidad y seguridad. Pide permiso de micrófono y de grabar la pantalla |
+| Debian, Ubuntu, Mint | `sudo apt install ./orbwisp_*.deb` | Debian 12, Ubuntu 22.04 o más nuevos |
+| Fedora | `sudo dnf install ./orbwisp-*.rpm` | |
+| Windows 10/11 | `orbwisp-*-windows.exe` | Sin firma: SmartScreen avisa la primera vez |
+| Mac (macOS 14 o más nuevo) | `orbwisp-*-mac-*.dmg` | Sin firma: se autoriza en Ajustes › Privacidad y seguridad. Pide permiso de micrófono y de grabar la pantalla |
 
 La primera vez ofrece bajar los modelos de voz (~730 MB). Además hace falta tener instalada al menos una IA de consola, con la sesión iniciada.
 
@@ -29,17 +35,25 @@ Desde el código, con `uv`:
 
 - Linux: `./empaquetar/linux-docker.sh` deja el `.deb` y el `.rpm` en `dist/`.
 - Windows y Mac: sólo se pueden armar en cada sistema, con `empaquetar/windows.ps1` y `empaquetar/mac.sh`, o con el flujo Packages de GitHub Actions.
-- `claude-live --revisar` comprueba que una instalación esté completa.
+- `orbwisp --revisar` comprueba que una instalación esté completa.
+
+## Minimizar
+
+En la barra de título, **—** minimiza la ventana al sistema. El **círculo** deja una burbuja flotante, verde en automático y azul en manual. Arrastrala para moverla o hacé clic para volver. Si llega un pedido de permiso mientras usás la burbuja, se vuelve a abrir la ventana.
+
+En X11, la burbuja reserva **Alt + N** mientras está visible si la combinación está libre, aunque los atajos globales estén desactivados. Al volver se respeta tu preferencia. La ventana principal también muestra el modo en verde o azul.
+
+Ambas opciones mantienen los ajustes de micrófono y pantalla. Para dejar de escuchar, apagá el micrófono.
 
 ## Atajos de voz
 
 | Teclas | Acción |
 |---|---|
-| Ctrl + Alt + M | Activar o apagar el micrófono. Apagarlo descarta el audio pendiente. |
-| Ctrl + Alt + V | Alternar entre «Detecta cuándo termino» y «Hasta que yo avise». Terminá el turno antes de cambiar. |
-| Ctrl + Alt + Espacio | En modo manual, empezar a hablar y volver a pulsar para enviar. Activa el micrófono si estaba apagado. |
+| Alt + M | Activar o apagar el micrófono. Apagarlo descarta el audio pendiente. |
+| Alt + N | Alternar entre «Detecta cuándo termino» y «Hasta que yo avise». Terminá el turno antes de cambiar. |
+| Alt + Shift + M | En modo manual, empezar a hablar y volver a pulsar para enviar. Activa el micrófono si estaba apagado. |
 
-En macOS usá ⌘ y Opción en lugar de Ctrl y Alt. En X11 podés activar **Opciones → Atajos de teclado → Usar también desde otras ventanas**. Si otra aplicación ocupa una combinación, los tres atajos quedan disponibles sólo dentro de OrbWisp.
+En macOS usá Opción en lugar de Alt. En X11 podés activar **Opciones → Atajos de teclado → Usar también desde otras ventanas**. Si otra aplicación ocupa una combinación, los tres atajos quedan disponibles sólo dentro de OrbWisp.
 
 ## Privacidad y controles
 
@@ -67,7 +81,7 @@ En macOS usá ⌘ y Opción en lugar de Ctrl y Alt. En X11 podés activar **Opci
 - En Wayland (el escritorio normal de Fedora) la pantalla se captura con el permiso del sistema (`portal.py`), que pregunta qué pantalla compartir. Ahí no se puede saber la posición exacta del puntero: no se marca el punto, pero el puntero sale dibujado en la imagen.
 - Lo que cambia entre sistemas está en `system.py`, `sound.py` y `portal.py`.
 
-Pruebas: `uv run python -m unittest tests.test_logic tests.test_i18n`
+Ejecutá las pruebas con `uv run python -m unittest discover -s tests`. Si ya instalaste los modelos locales Daniela, Silero y Whisper, usá `ORBWISP_AUDIO_TEST=1 uv run python -m unittest tests.test_playback` para incluir voz sintética, eco e interrupciones sin abrir el micrófono ni los parlantes.
 
 ## Voice words
 

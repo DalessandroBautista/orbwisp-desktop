@@ -88,7 +88,8 @@ def when(value):
 class Consult:
     """Un programa abierto sólo para preguntarle cosas. Todo bloquea: usar desde otro hilo."""
 
-    def __init__(self, cli):
+    def __init__(self, cli, root=None):
+        self.root = root
         self.cli, self.rpc, self.sid, self.caps, self.seen = cli, None, None, {}, []
         self.lock = threading.Lock()
         os.makedirs(PROBE_DIR, exist_ok=True)
@@ -111,7 +112,7 @@ class Consult:
     def models(self):
         with self.lock:
             if self.cli == "claude":
-                return claude_models()
+                return claude_models(self.root)
             self._open()
             if self.cli == "codex":
                 return [{"id": m["id"], "name": m["displayName"], "group": "",
@@ -139,7 +140,7 @@ class Consult:
         """[{id, title, cwd, when, resumable}] de la más nueva a la más vieja."""
         with self.lock:
             if self.cli == "claude":
-                return claude_sessions()
+                return claude_sessions(root=self.root)
             self._open()
             if self.cli == "codex":
                 rows = [{"id": t["id"], "title": t.get("name") or t.get("preview") or "", "cwd": t.get("cwd") or "",
@@ -182,10 +183,10 @@ class Consult:
         self.rpc = self.sid = None
 
 
-def claude_models():
+def claude_models(root=None):
     p = subprocess.Popen([*program("claude"), "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
                           "--strict-mcp-config", "--no-session-persistence"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                         stderr=subprocess.DEVNULL, cwd=PROBE_DIR, env=clean_env(), **TEXT, **QUIET)
+                         stderr=subprocess.DEVNULL, cwd=PROBE_DIR, env=clean_env(root), **TEXT, **QUIET)
     timer = threading.Timer(40, p.kill)
     timer.start()
     try:
@@ -241,9 +242,10 @@ def _lines(path):
                 yield d
 
 
-def claude_sessions(limit=60):
-    roots = list(dict.fromkeys(os.path.realpath(r) for r in (claude_root(), os.path.expanduser("~/.claude"))))
-    files = sorted({os.path.realpath(f) for r in roots for f in glob.glob(os.path.join(r, "projects", "*", "*.jsonl"))},
+def claude_sessions(limit=60, root=None):
+    base = os.path.realpath(root or claude_root())
+    files = sorted({os.path.realpath(f) for f in glob.glob(os.path.join(glob.escape(base), "projects", "*", "*.jsonl"))
+                    if os.path.realpath(f).startswith(base + os.sep)},
                    key=os.path.getmtime, reverse=True)
     out = []
     for path in files[:limit]:
@@ -256,7 +258,7 @@ def claude_sessions(limit=60):
                 break
         if first and os.path.realpath(cwd or "/") != os.path.realpath(PROBE_DIR):
             out.append({"id": os.path.basename(path)[:-6], "title": str(title or first), "cwd": cwd, "path": path,
-                        "when": os.path.getmtime(path), "resumable": os.path.realpath(path).startswith(roots[0])})
+                        "when": os.path.getmtime(path), "resumable": True})
     return out
 
 
@@ -545,9 +547,9 @@ class CodexBrain(RpcBrain):
                                   ("red", p.get("networkApprovalContext")), ("cambios", item.get("changes"))) if v}})
 
 
-def make_brain(cli, *callbacks):
+def make_brain(cli, *callbacks, root=None):
     if cli == "claude":
-        return Brain(*callbacks)
+        return Brain(*callbacks, root=root)
     return CodexBrain(cli, *callbacks) if cli == "codex" else AcpBrain(cli, *callbacks)
 
 
@@ -556,7 +558,12 @@ def make_brain(cli, *callbacks):
 class Catalog:
     PATH = os.path.join(CACHE, "modelos.json")
 
-    def __init__(self):
+    def __init__(self, root=None):
+        self.root = root
+        if root:
+            import hashlib
+            key = hashlib.sha256(os.fsencode(root)).hexdigest()[:20]
+            self.PATH = os.path.join(CACHE, f"modelos-{key}.json")
         self.consults = {}
         try:
             with open(self.PATH, encoding="utf-8") as f:
@@ -565,7 +572,7 @@ class Catalog:
             self.data = {}
 
     def consult(self, cli):
-        return self.consults.setdefault(cli, Consult(cli))
+        return self.consults.setdefault(cli, Consult(cli, self.root))
 
     def fresh(self, cli):
         d = self.data.get(cli)

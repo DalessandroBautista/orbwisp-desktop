@@ -12,6 +12,10 @@ class Languages(unittest.TestCase):
         for code in i18n.LANGUAGES:
             strings = json.loads((i18n.ROOT / (code + ".json")).read_text("utf8"))
             self.assertEqual(set(strings), set(i18n.TEXTS), code)
+            for source, translated in strings.items():
+                for combo in ("Alt+M", "Alt+N", "Alt+Shift+M"):
+                    if combo in source:
+                        self.assertIn(combo, translated, (code, source))
             self.assertTrue(all(v.strip() for v in strings.values()), code)
             self.assertNotEqual(strings["Permitir una vez"], strings["Rechazar"], code)
 
@@ -76,17 +80,11 @@ class Languages(unittest.TestCase):
 
 
 class ShortcutText(unittest.TestCase):
-    def test_shift_variant(self):
+    def test_shortcut_labels(self):
         from claude_live import shortcuts
 
-        text = "Ctrl+Alt+Espacio · Hablar o enviar en modo manual"
-        try:
-            shortcuts.SHIFT = shortcuts.ALTGR = False
-            self.assertEqual(shortcuts.tk(text), i18n.tr(text))
-            shortcuts.SHIFT = True
-            self.assertIn("+Alt+Shift+", shortcuts.tk(text))
-        finally:
-            shortcuts.SHIFT = shortcuts.ALTGR = False
+        self.assertEqual([shortcuts.label(k) for k, _ in shortcuts.BINDINGS],
+                         ["Alt+M", "Alt+N", "Alt+Shift+M"])
 
     def test_brand_prompt_only_with_wake_word(self):
         from claude_live.audio import Ears

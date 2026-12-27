@@ -113,7 +113,7 @@ def save_secret(name, value):
     try:
         if not value:
             return subprocess.run(["secret-tool", "clear", "app", NAME, "clave", name], check=False, capture_output=True).returncode == 0
-        return subprocess.run(["secret-tool", "store", f"--label=Claude Live: {name}", "app", NAME, "clave", name],
+        return subprocess.run(["secret-tool", "store", f"--label=OrbWisp: {name}", "app", NAME, "clave", name],
                               input=value, check=False, capture_output=True, **TEXT).returncode == 0
     except FileNotFoundError:
         return False

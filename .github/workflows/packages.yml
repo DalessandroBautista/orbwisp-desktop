@@ -34,11 +34,11 @@ jobs:
         run: bash empaquetar/linux.sh
       - name: Test native runtime
         if: runner.os != 'Windows'
-        run: build/app/claude-live/claude-live --check-runtime
+        run: build/app/orbwisp/orbwisp --check-runtime
       - name: Test Windows runtime
         if: runner.os == 'Windows'
         run: |
-          $process = Start-Process -FilePath build/app/claude-live/claude-live.exe -ArgumentList '--check-runtime' -Wait -PassThru
+          $process = Start-Process -FilePath build/app/orbwisp/orbwisp.exe -ArgumentList '--check-runtime' -Wait -PassThru
           exit $process.ExitCode
       - uses: actions/upload-artifact@v4
         with:

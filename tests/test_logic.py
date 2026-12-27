@@ -353,9 +353,10 @@ class Desktop(unittest.TestCase):
         for target, name, value in (
             (ui, "CONFIG", os.path.join(tmp, "cfg.json")),
             (ui, "installed", lambda: list(providers)),
-            (ui, "Catalog", mock.Mock),
+            (ui, "Catalog", lambda root: mock.Mock(root=root)),
+            (ui.accounts, "identity", lambda key: "demo@example.org"),
             (ui, "Mouth", lambda *args: mock.Mock()),
-            (ui, "make_brain", lambda *args: mock.Mock(busy=False, cut=False)),
+            (ui, "make_brain", lambda *args, root: mock.Mock(busy=False, cut=False, root=root)),
             (ui.Ears, "start", lambda _: None),
             (ui.Eyes, "start", lambda _: None),
             (ui.Window, "check_name", lambda _: None),
@@ -370,6 +371,29 @@ class Desktop(unittest.TestCase):
         self.addCleanup(w.hide)
         self.app.processEvents()
         return w
+
+    def test_account_switch_is_a_clean_session(self):
+        from claude_live import accounts
+
+        w = self.window()
+        old = w.brain
+        w.log = [("vos", "privado")]
+        w.entry.setText("borrador")
+        w.context = [("anterior", "privado")]
+        w.used = "32%"
+        w.eyes.remember(frame(1, "blue"))
+        key = "a" * 32
+        w.accounts[key] = "other@example.org"
+        w.switch_account(key)
+        old.stop.assert_called_once()
+        self.assertEqual(w.cfg["claude_account"], key)
+        self.assertEqual(w.brain.root, accounts.profile(key))
+        self.assertEqual(w.catalog.root, w.brain.root)
+        self.assertIsNone(w.brain.start.call_args.args[2])
+        self.assertFalse(w.log or w.context or w.used or w.eyes.frames or w.entry.text())
+        w.dispatch(old, w.on_usage, (0.5,))
+        self.assertFalse(w.used)
+        self.assertIn("other@example.org", w.account_btn.text())
 
     def test_no_implicit_fallback(self):
         w = self.window(("codex",))
@@ -436,6 +460,102 @@ class Desktop(unittest.TestCase):
         w.restart()
         self.assertFalse(w.interrupted)
 
+    def test_garabato_identity(self):
+        from PySide6.QtGui import QIcon
+
+        from claude_live.garabato import LOGOS, symbol
+
+        w = self.window()
+        w.refresh()
+        self.assertTrue(symbol().isValid())
+        self.assertTrue(symbol(w.bubble.color.name()).isValid())
+        self.assertFalse(QIcon(str(LOGOS / "app.png")).pixmap(32, 32).isNull())
+        self.assertFalse(w.indicator.pixmap().isNull())
+        mic = w.boxes["mic"]
+
+        def icon(state):
+            return mic.icon().pixmap(20, 20, QIcon.Normal, state).toImage()
+
+        green = icon(QIcon.On)
+        self.assertNotEqual(green, icon(QIcon.Off))
+        w.toggle_mode()
+        self.assertNotEqual(green, icon(QIcon.On))
+        self.assertTrue(mic.isChecked())
+
+    def test_bubble_drag_modes_restore_and_minimize(self):
+        from PySide6.QtCore import QPoint, Qt
+        from PySide6.QtTest import QTest
+        from PySide6.QtWidgets import QToolButton
+
+        w = self.window()
+        bubble = w.bubble
+        w.findChild(QToolButton, "win_bubble").click()
+        self.assertFalse(w.isVisible())
+        self.assertTrue(bubble.isVisible())
+        self.assertGreater(bubble.color.green(), bubble.color.blue())
+        center = bubble.rect().center()
+        QTest.mousePress(bubble, Qt.LeftButton, pos=center)
+        QTest.mouseMove(bubble, center + QPoint(0, 40))
+        QTest.mouseRelease(bubble, Qt.LeftButton, pos=center)
+        self.assertTrue(bubble.isVisible())
+        self.assertIsNotNone(bubble.saved)
+        w.toggle_mode()
+        self.assertTrue(w.ears.manual)
+        self.assertGreater(bubble.color.blue(), bubble.color.green())
+        self.assertTrue(w.orb.manual)
+        self.assertEqual(w.root.tint, bubble.color)
+        self.assertTrue(w.main_btn.property("manual"))
+        QTest.mouseClick(bubble, Qt.LeftButton, pos=center)
+        self.assertTrue(w.isVisible())
+        self.assertFalse(bubble.isVisible())
+        w.findChild(QToolButton, "win_min").click()
+        self.assertTrue(w.isMinimized())
+        self.assertFalse(bubble.isVisible())
+
+    def test_stable_voice_actions(self):
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+
+        w = self.window()
+        w.refresh()
+        mute = w.main_btn
+        self.assertEqual(mute.focusPolicy(), Qt.TabFocus)
+        QTest.mouseClick(mute, Qt.LeftButton)
+        self.assertTrue(w.ears.muted)
+        self.assertIsNot(w.main_btn, mute)
+        self.assertEqual(mute.text(), self.ui.tr("Silenciar"))
+        QTest.mouseClick(w.main_btn, Qt.LeftButton)
+        self.assertIs(w.main_btn, mute)
+        w.ears._live = True
+        w.refresh()
+        self.assertIsNot(w.main_btn, mute)
+        self.assertEqual(mute.text(), self.ui.tr("Silenciar"))
+        w.mouth.say.assert_not_called()
+
+    def test_bubble_shortcut_scope(self):
+        w = self.window()
+        keys = w.shortcuts
+        with mock.patch.object(keys, "enable_global", return_value=True) as register:
+            w.show_bubble()
+            register.assert_called_once_with(mode_only=True)
+            self.assertTrue(keys.temporary)
+            w.restore_window()
+            self.assertFalse(keys.temporary)
+            self.assertFalse(w.global_keys.isChecked())
+        with mock.patch.object(keys, "display", mock.Mock()) as existing:
+            w.show_bubble()
+            w.restore_window()
+            existing.close.assert_not_called()
+
+    def test_bubble_restores_for_permission(self):
+        w = self.window()
+        w.show_bubble()
+        w.on_permission("ask", "Bash", {"command": "echo prueba"})
+        self.assertTrue(w.reject.isVisible())
+        self.assertFalse(w.bubble.isVisible())
+        w.brain.answer.assert_not_called()
+        self.assertNotIn("echo prueba", w.mouth.say.call_args.args[0])
+
     def test_voice_shortcuts(self):
         from PySide6.QtCore import Qt
         from PySide6.QtTest import QTest
@@ -445,26 +565,29 @@ class Desktop(unittest.TestCase):
         w.entry.setFocus()
         self.app.processEvents()
 
-        def press(key):
-            QTest.keyClick(w.entry, key, Qt.ControlModifier | Qt.AltModifier)
+        def press(key, modifiers=Qt.AltModifier):
+            QTest.keyClick(w.entry, key, modifiers)
 
+        QTest.keyClick(w.entry, Qt.Key_M, Qt.ControlModifier | Qt.AltModifier)
+        w.entry.clear()  # La combinación anterior queda libre para el editor.
+        self.assertFalse(w.ears.muted)
         press(Qt.Key_M)
         self.assertTrue(w.ears.muted)
         press(Qt.Key_M)
         self.assertFalse(w.ears.muted)
-        press(Qt.Key_Space)
+        press(Qt.Key_M, Qt.AltModifier | Qt.ShiftModifier)
         self.assertFalse(w.ears.recording)
-        press(Qt.Key_V)
+        press(Qt.Key_N)
         self.assertTrue(w.ears.manual)
-        press(Qt.Key_Space)
+        press(Qt.Key_M, Qt.AltModifier | Qt.ShiftModifier)
         self.assertTrue(w.ears.recording)
-        press(Qt.Key_V)
+        press(Qt.Key_N)
         self.assertTrue(w.ears.manual)
-        press(Qt.Key_Space)
+        press(Qt.Key_M, Qt.AltModifier | Qt.ShiftModifier)
         self.assertIsNotNone(w.ears._end_at)
         press(Qt.Key_M)
         self.assertFalse(w.ears.recording)
-        press(Qt.Key_V)
+        press(Qt.Key_N)
         self.assertFalse(w.ears.manual)
         self.assertEqual(w.entry.text(), "")
 

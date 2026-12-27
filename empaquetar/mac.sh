@@ -9,4 +9,4 @@ uv run -q --with pyinstaller==6.22.3 pyinstaller --noconfirm --log-level WARN --
 rm -rf build/dmg; mkdir -p build/dmg
 cp -R "build/app/OrbWisp.app" build/dmg/
 ln -s /Applications build/dmg/Applications
-hdiutil create -volname "OrbWisp" -srcfolder build/dmg -ov -format UDZO "dist/claude-live-$V-mac-$(uname -m).dmg"
+hdiutil create -volname "OrbWisp" -srcfolder build/dmg -ov -format UDZO "dist/orbwisp-$V-mac-$(uname -m).dmg"

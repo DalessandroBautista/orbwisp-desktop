@@ -3,9 +3,11 @@ import math
 import time
 
 import numpy as np
-from PySide6.QtCore import QPointF, Qt, QTimer, Signal
+from PySide6.QtCore import QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QConicalGradient, QPainter, QPen, QRadialGradient
 from PySide6.QtWidgets import QWidget
+
+from .garabato import symbol
 
 # estado: (tres colores de onda, color del vidrio, amplitud, velocidad, brillo)
 LOOKS = {
@@ -19,13 +21,25 @@ LOOKS = {
 }
 
 
+MODE_COLORS = ("#63e59c", "#58afff")
+
+
+def look(state, manual=False):
+    waves, glass, amp, speed, light = LOOKS[state]
+    if state in ("idle", "listening"):
+        waves = (MODE_COLORS[manual], "#8bceff", "#a8ddff") if manual else (MODE_COLORS[manual], *waves[1:])
+        if manual:
+            glass = "#183957"
+    return waves, glass, amp, speed, light
+
+
 def _rgb(h):
     c = QColor(h)
     return [c.redF(), c.greenF(), c.blueF()]
 
 
-def _params(state):
-    waves, glass, amp, speed, light = LOOKS[state]
+def _params(state, manual=False):
+    waves, glass, amp, speed, light = look(state, manual)
     return np.array([*(v for w in waves for v in _rgb(w)), *_rgb(glass), amp, speed, light], np.float32)
 
 
@@ -36,6 +50,7 @@ class Orb(QWidget):
         super().__init__()
         self.setMinimumSize(64, 64)
         self.setMouseTracking(True)
+        self.manual = False
         self.state, self.level = "idle", 0.0
         self.now, self.vol, self.phase = _params("idle"), 0.0, 0.0
         self.last = time.monotonic()
@@ -48,12 +63,11 @@ class Orb(QWidget):
     def set_state(self, state):
         if state != self.state:
             self.state = state
-            self.setAccessibleName(state)
 
     def step(self):
         now = time.monotonic()
         dt, self.last = min(0.1, now - self.last), now
-        self.now += (_params(self.state) - self.now) * min(1, dt * 7)
+        self.now += (_params(self.state, self.manual) - self.now) * min(1, dt * 7)
         self.vol += (min(1.0, self.level) - self.vol) * min(1, dt * (22 if self.level > self.vol else 7))
         self.phase += dt * self.now[13]
         self.timer.setInterval(33 if self.state not in ("idle", "off") else 66)
@@ -85,16 +99,12 @@ class Orb(QWidget):
         p.setBrush(glass)
         p.drawEllipse(c, r, r)
 
-        # El nivel de la entrada o salida controla la altura de las barras.
-        p.setPen(QPen(rim[0], max(1.2, r * 0.033), Qt.SolidLine, Qt.RoundCap))
-        for i in range(-12, 13):
-            x = c.x() + i * r * 0.059
-            pulse = abs(math.cos(i * 0.47 + self.phase * 2.8) * math.cos(i * 0.83 - self.phase))
-            amp = self.now[12] + 0.45 * self.vol
-            h = r * (0.021 + amp * (0.18 + pulse) * (1 - (i / 14) ** 2))
-            if self.state == "off":
-                h = r * 0.012
-            p.drawLine(QPointF(x, c.y() - h), QPointF(x, c.y() + h))
+        # El volumen anima el halo y la escala sin desplazar la cara del centro.
+        half = r * (0.72 + 0.09 * self.vol + self.now[12] * 0.04 * math.sin(self.phase * 2))
+        p.save()
+        p.setOpacity(min(1.0, 0.25 + light))
+        symbol().render(p, QRectF(c.x() - half, c.y() - half, 2 * half, 2 * half))
+        p.restore()
         p.setBrush(Qt.NoBrush)
         g = QConicalGradient(c, 60 + 25 * math.sin(self.phase * 0.6))
         for at, col, lift in ((0, 0, 150), (0.25, 1, 105), (0.5, 2, 135), (0.75, 1, 95), (1, 0, 150)):

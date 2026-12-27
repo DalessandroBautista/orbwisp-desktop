@@ -1,7 +1,6 @@
 """Atajos Qt y registro opcional de tres combinaciones en X11."""
-import re
 
-from PySide6.QtCore import QEvent, QObject, QSocketNotifier
+from PySide6.QtCore import QSocketNotifier
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import QApplication
 
@@ -9,112 +8,12 @@ from .i18n import tr
 from .system import LINUX, WAYLAND
 
 BINDINGS = (("M", tr("Activar o silenciar el micrófono")),
-            ("V", tr("Alternar automático y manual")),
-            ("Space", tr("Hablar o enviar en modo manual")))
-
-
-SHIFT = False  # otro programa ya usa Ctrl+Alt+tecla: se agrega Mayús a todas
-
-
-ALTGR = False  # teclado con AltGr en X11: AltGr con coma, punto y guion
-ALTGR_KEYS = (("comma", ","), ("period", "."), ("minus", "-"))
-MOD5 = 1 << 7
+            ("N", tr("Alternar automático y manual")),
+            ("Shift+M", tr("Hablar o enviar en modo manual")))
 
 
 def label(key):
-    """Combinación a mostrar para una tecla de BINDINGS."""
-    if ALTGR:
-        return "AltGr+" + ALTGR_KEYS[[k for k, _ in BINDINGS].index(key)][1]
-    return "Ctrl+Alt+" + ("Shift+" if SHIFT else "") + (tr("Espacio") if key == "Space" else key)
-
-
-def keysyms():
-    return [k for k, _ in ALTGR_KEYS] if ALTGR else [k.lower() for k, _ in BINDINGS]
-
-
-def modifiers():
-    from Xlib import X
-    if ALTGR:
-        return MOD5
-    return X.ControlMask | X.Mod1Mask | (X.ShiftMask if SHIFT else 0)
-
-
-def tk(text):
-    """Traduce un texto con atajos y le agrega Mayús si hace falta."""
-    t = tr(text)
-    if ALTGR:  # las traducciones nombran la barra espaciadora cada una a su modo
-        return re.sub(r"Ctrl\+Alt\+(M|V|[^\s,.·:]+)",
-                      lambda m: label(m[1] if m[1] in ("M", "V") else "Space"), t)
-    if not SHIFT:
-        return t
-    return (t if "+Alt+" in t else text).replace("+Alt+", "+Alt+Shift+")
-
-
-def taken(mask, syms=None):
-    """Teclas que otro programa tiene registradas con estos modificadores en X11."""
-    from Xlib import XK, display, error
-    names = []
-    try:
-        d = display.Display()
-        root = d.screen().root
-        for key in syms or [k.lower() for k, _ in BINDINGS]:
-            code = d.keysym_to_keycode(XK.string_to_keysym(key))
-            errors = []
-            root.grab_key(code, mask, False, 1, 1, onerror=lambda err, req: errors.append(err) or True)
-            d.sync()
-            if errors:
-                names.append(key)
-            else:
-                root.ungrab_key(code, mask)
-        d.sync()
-        d.close()
-    except (OSError, error.DisplayError, error.XError):
-        return []
-    return names
-
-
-def has_altgr():
-    """El Alt derecho del teclado actual es AltGr."""
-    from Xlib import XK, display, error
-    try:
-        d = display.Display()
-        found = d.keycode_to_keysym(108, 0) == XK.string_to_keysym("ISO_Level3_Shift") or \
-            d.keycode_to_keysym(108, 0) == 0xfe03
-        d.close()
-        return found
-    except (OSError, error.DisplayError, error.XError):
-        return False
-
-
-def choose_modifiers():
-    """AltGr si el teclado lo tiene; si no, Ctrl+Alt, con Mayús si hay alguna tecla ocupada."""
-    global SHIFT, ALTGR
-    SHIFT = ALTGR = False
-    if LINUX and not WAYLAND and QApplication.platformName() == "xcb":
-        from Xlib import X
-        ALTGR = has_altgr() and not taken(MOD5, [k for k, _ in ALTGR_KEYS])
-        SHIFT = not ALTGR and bool(taken(X.ControlMask | X.Mod1Mask))
-    return SHIFT
-
-
-class AltGrFilter(QObject):
-    """QShortcut no reconoce AltGr: con la ventana enfocada se mira la tecla física."""
-
-    def __init__(self, window, callbacks):
-        super().__init__(window)
-        from Xlib import XK, display
-        d = display.Display()
-        self.codes = {d.keysym_to_keycode(XK.string_to_keysym(k)): c for k, c in zip(keysyms(), callbacks)}
-        d.close()
-        self.enabled = True
-
-    def eventFilter(self, obj, event):
-        if (self.enabled and event.type() == QEvent.KeyPress and event.nativeModifiers() & MOD5
-                and event.nativeScanCode() in self.codes and not QApplication.activeModalWidget()):
-            if not event.isAutoRepeat():
-                self.codes[event.nativeScanCode()]()
-            return True
-        return False
+    return "Alt+" + key
 
 
 class Shortcuts:
@@ -122,21 +21,29 @@ class Shortcuts:
         self.display = self.notifier = None
         self.local, self.keys = [], {}
         self.active = set()
+        self.temporary = False
         self.supported = LINUX and not WAYLAND and QApplication.platformName() == "xcb"
         self.callbacks = callbacks
-        choose_modifiers()
-        self.altgr = None
-        if ALTGR:
-            self.altgr = AltGrFilter(window, callbacks)
-            QApplication.instance().installEventFilter(self.altgr)
-            return
         for (key, _), callback in zip(BINDINGS, callbacks, strict=True):
-            shortcut = QShortcut(QKeySequence("Ctrl+Alt+" + ("Shift+" if SHIFT else "") + key), window)
+            shortcut = QShortcut(QKeySequence(label(key)), window)
+            if key == "N":
+                bubble_key = QShortcut(QKeySequence(label(key)), window.bubble)
+                bubble_key.setAutoRepeat(False)
+                bubble_key.activated.connect(callback)
+                self.bubble_key = bubble_key
             shortcut.setAutoRepeat(False)
             shortcut.activated.connect(callback)
             self.local.append(shortcut)
 
+    def bubble_mode(self, visible):
+        """La burbuja sólo reserva Alt+N si no se registraron ya todos los atajos."""
+        if visible and self.display is None:
+            self.temporary = self.enable_global(mode_only=True)
+        elif not visible and self.temporary:
+            self.close()
+
     def close(self):
+        self.temporary = False
         if self.notifier:
             self.notifier.setEnabled(False)
             self.notifier.deleteLater()
@@ -144,14 +51,13 @@ class Shortcuts:
         if self.display:
             self.display.close()  # X11 libera todos los registros de esta conexión.
             self.display = None
+        self.bubble_key.setEnabled(True)
         self.active.clear()
         self.keys.clear()
         for shortcut in self.local:
             shortcut.setEnabled(True)
-        if self.altgr:
-            self.altgr.enabled = True
 
-    def enable_global(self):
+    def enable_global(self, mode_only=False):
         if not self.supported:
             return False
         from Xlib import XK, X, display, error
@@ -164,14 +70,17 @@ class Shortcuts:
                 errors.append(err)
                 return True
 
-            for key, callback in zip(keysyms(), self.callbacks, strict=True):
-                code = d.keysym_to_keycode(XK.string_to_keysym(key))
+            for (key, _), callback in zip(BINDINGS, self.callbacks, strict=True):
+                if mode_only and key != "N":
+                    continue
+                code = d.keysym_to_keycode(XK.string_to_keysym(key.split("+")[-1].lower()))
                 if not code:
                     self.close()
                     return False
-                self.keys[code] = callback
+                self.keys[code, key.startswith("Shift+")] = callback
+                mask = X.Mod1Mask | (X.ShiftMask if key.startswith("Shift+") else 0)
                 for locks in (0, X.LockMask, X.Mod2Mask, X.LockMask | X.Mod2Mask):
-                    root.grab_key(code, modifiers() | locks, False,
+                    root.grab_key(code, mask | locks, False,
                                   X.GrabModeAsync, X.GrabModeAsync, onerror=failed)
             d.sync()
             if errors:
@@ -179,10 +88,9 @@ class Shortcuts:
                 return False
             self.notifier = QSocketNotifier(d.fileno(), QSocketNotifier.Read)
             self.notifier.activated.connect(self.events)
-            for shortcut in self.local:
-                shortcut.setEnabled(False)
-            if self.altgr:
-                self.altgr.enabled = False
+            self.bubble_key.setEnabled(False)
+            for (key, _), shortcut in zip(BINDINGS, self.local, strict=True):
+                shortcut.setEnabled(mode_only and key != "N")
             return True
         except (OSError, error.DisplayError, error.XError):
             self.close()
@@ -193,14 +101,17 @@ class Shortcuts:
         d = self.display
         while d is self.display and d.pending_events():
             event = d.next_event()
-            if event.type not in (X.KeyRelease, X.KeyPress) or event.detail not in self.keys:
+            if event.type not in (X.KeyRelease, X.KeyPress):
                 continue
             key = event.detail
             if event.type == X.KeyRelease:
                 self.active.discard(key)
                 self.last_release = (key, event.time)
             elif key not in self.active:
+                callback = self.keys.get((key, bool(event.state & X.ShiftMask)))
+                if callback is None or event.state & (X.ControlMask | X.Mod4Mask | X.Mod5Mask):
+                    continue
                 self.active.add(key)
                 # La repetición de X11 genera soltar y pulsar con la misma marca temporal.
                 if getattr(self, "last_release", None) != (key, event.time) and not QApplication.activeModalWidget():
-                    self.keys[key]()
+                    callback()

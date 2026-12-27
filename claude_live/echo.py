@@ -24,7 +24,7 @@ context.modules = [
       audio.position = [ MONO ]
       aec.args = { webrtc.gain_control = false webrtc.noise_suppression = false webrtc.high_pass_filter = true }
       capture.props = { node.name = "claude_live_capture" %s }
-      source.props = { node.name = "SOURCE" node.description = "Claude Live (sin eco)" priority.session = 0 }
+      source.props = { node.name = "SOURCE" node.description = "OrbWisp (sin eco)" priority.session = 0 }
       sink.props = { node.name = "claude_live_ref" %s }
   } }
 ]

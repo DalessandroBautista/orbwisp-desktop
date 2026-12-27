@@ -3,8 +3,8 @@ import html
 import os
 import re
 
-from PySide6.QtCore import QByteArray, QRect, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QIcon, QLinearGradient, QPainter, QPen, QPixmap, QRadialGradient
+from PySide6.QtCore import QByteArray, QPoint, QRect, QRectF, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QIcon, QLinearGradient, QPainter, QPen, QPixmap, QRadialGradient, QRegion
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QApplication,
@@ -16,7 +16,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .i18n import tr
+from .garabato import badge, symbol
+from .i18n import UI, tr
+from .orb import MODE_COLORS
 from .system import pointer
 
 STYLE = """
@@ -82,20 +84,25 @@ QWidget#root QLabel#headline { font-size: 23px; font-weight: 700; letter-spacing
 QWidget#root QLabel#caption { font-size: 14px; font-weight: 600; }
 QLabel#liveState { font-weight: 600; font-size: 13px; }
 QWidget#root QLabel#status, QWidget#root QLabel#hint { color: #b7c0bd; }
-QPushButton#voiceAction { background: #bcf08c; color: #131712; border: none; border-radius: 13px; min-height: 34px; font-size: 16px; font-weight: 700; }
-QPushButton#voiceAction:hover { background: #cef9a7; }
+QPushButton#voiceAction { background: #63e59c; color: #131712; border: none; border-radius: 13px; min-height: 34px; font-size: 16px; font-weight: 700; }
+QPushButton#voiceAction:hover { background: #8af5ba; }
 QPushButton#voiceAction:focus { border: 2px solid #69bb78; padding: 6px 12px; }
 QPushButton#voiceAction:disabled { background: #303a36; color: #a3b2a9; }
-QPushButton#voiceAction[rec="true"] { background: #93f4c3; }
+QPushButton#voiceAction[manual="true"]:enabled { background: #58afff; }
+QPushButton#voiceAction[manual="true"]:hover { background: #89c9ff; }
+QPushButton#voiceAction[manual="true"]:focus { border-color: #a5d8ff; }
+QPushButton#voiceAction[rec="true"]:enabled { background: #a5d8ff; }
 QWidget#root QFrame#switch { background: #292e30; border-radius: 13px; border: none; }
 QWidget#root QFrame#switch QPushButton { border-radius: 10px; color: #c4ceca; padding: 9px 6px; }
-QWidget#root QFrame#switch QPushButton:checked { background: #42494a; color: #ffffff; font-weight: 600; }
+QWidget#root QFrame#switch QPushButton:checked { background: #234838; color: #94f3bf; font-weight: 600; }
+QWidget#root QFrame#switch QPushButton[manual="true"]:checked { background: #1c4060; color: #a5d8ff; }
 QFrame#dock { background: transparent; border: none; border-top: 1px solid #343b39; border-radius: 0; }
 QFrame#dock QToolButton:checked { background: #25312a; color: #bcf08c; border-radius: 11px; }
+QFrame#dock QToolButton[manual="true"]:checked { background: #1b3349; color: #8bccff; }
 QPushButton#model, QLineEdit { background: #242a2a; border-color: #383f3d; }
 QLabel#titletext { color: #dfe9e3; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
-QToolButton#win_min, QToolButton#win_close { background: transparent; border: none; border-radius: 8px; }
-QToolButton#win_min:hover { background: #222a27; } QToolButton#win_close:hover { background: #4a2328; }
+QToolButton#win_bubble, QToolButton#win_min, QToolButton#win_close { background: transparent; border: none; border-radius: 8px; }
+QToolButton#win_bubble:hover, QToolButton#win_min:hover { background: #222a27; } QToolButton#win_close:hover { background: #4a2328; }
 QPushButton#chatToggle { background: transparent; border: none; border-radius: 12px; color: #9fb0a8; font-size: 12px; padding: 4px 10px; min-height: 14px; }
 QPushButton#chatToggle:hover { background: #232a28; color: #e6efe9; }
 QWidget#root QLabel#hint { font-size: 12px; color: #93a19a; }
@@ -103,7 +110,6 @@ QLabel#claude { font-size: 14px; padding: 2px 6px; } QLabel#vos { font-size: 14p
 """.replace("FLECHA", os.path.join(os.path.dirname(__file__), "logos", "flecha.svg").replace("\\", "/"))
 
 SHAPES = {
-    "mic": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
     "screen": '<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/>',
     "pointer": '<path d="M5.5 4l13.5 6.2-5.7 2.1-2.4 5.9z"/>',
     "voice": '<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
@@ -115,13 +121,23 @@ SHAPES = {
 }
 
 
-def icon(name):
+def icon(name, accent="#63e59c"):
     """Encendido, apagado (tachado) y deshabilitado en un mismo ícono."""
     out = QIcon()
     slash = '<path d="M4 4l16 16"/>' if name in ("mic", "screen", "pointer", "voice") else ""
     off = "#8d8d99" if slash else "#ececf1"
     for state, mode, color, extra in ((QIcon.On, QIcon.Normal, "#ececf1", ""), (QIcon.Off, QIcon.Normal, off, slash),
                                       (QIcon.On, QIcon.Disabled, "#55555f", ""), (QIcon.Off, QIcon.Disabled, "#55555f", slash)):
+        if name == "mic":
+            px = badge(accent if state == QIcon.On and mode == QIcon.Normal else color, 30)
+            if extra:
+                with QPainter(px) as p:
+                    p.setRenderHint(QPainter.Antialiasing)
+                    for ink, width in (("#171a1c", 5), (color, 2.5)):
+                        p.setPen(QPen(QColor(ink), width, Qt.SolidLine, Qt.RoundCap))
+                        p.drawLine(3, 3, 27, 27)
+            out.addPixmap(px, mode, state)
+            continue
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="{color}" '
                f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{SHAPES[name]}{extra}</svg>')
         px = QPixmap(66, 66)
@@ -268,6 +284,89 @@ BAR = 34  # alto de la barra de título propia
 EDGE = 4  # borde por donde se agranda la ventana
 
 
+class Bubble(QWidget):
+    """Ventana independiente para seguir escuchando con la ventana principal oculta."""
+    restore = Signal()
+
+    def __init__(self):
+        super().__init__(None, Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
+        self.setAttribute(Qt.WA_TranslucentBackground)
+        self.setAttribute(Qt.WA_ShowWithoutActivating)
+        self.setWindowTitle("OrbWisp")
+        self.setFixedSize(68, 68)
+        self.setMask(QRegion(self.rect(), QRegion.Ellipse))
+        self.setCursor(Qt.PointingHandCursor)
+        self.anchor = self.saved = None
+        self.set_mode(False)
+
+    def set_mode(self, manual):
+        self.manual = manual
+        self.color = QColor(MODE_COLORS[manual])
+        action = "Volver a OrbWisp" if UI == "es" else "Restore OrbWisp"
+        tip = action + " · " + (tr("Manual") if manual else tr("Automático"))
+        self.setAccessibleName(tip)
+        self.setToolTip(tip)
+        self.update()
+
+    def place(self, pos, screen):
+        g = screen.availableGeometry()
+        self.move(max(g.left(), min(pos.x(), g.right() + 1 - self.width())),
+                  max(g.top(), min(pos.y(), g.bottom() + 1 - self.height())))
+
+    def present(self, window):
+        screen = QApplication.screenAt(self.saved + self.rect().center()) if self.saved is not None else None
+        if screen:
+            self.place(self.saved, screen)
+        else:
+            self.place(window.frameGeometry().topRight() - QPoint(self.width(), 0), window.screen())
+        self.show()
+        self.raise_()
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        g = QRadialGradient(29, 23, 43)
+        g.setColorAt(0, self.color.lighter(135))
+        g.setColorAt(0.63, self.color)
+        g.setColorAt(1, self.color.darker(155))
+        p.setBrush(g)
+        p.setPen(QPen(self.color.lighter(145) if self.underMouse() else self.color, 2))
+        p.drawEllipse(3, 3, 62, 62)
+        symbol("#0e2428").render(p, QRectF(13, 13, 42, 42))
+        p.end()
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self.anchor = event.globalPosition().toPoint()
+            self.offset = self.anchor - self.pos()
+            self.dragged = False
+
+    def mouseMoveEvent(self, event):
+        if self.anchor is None:
+            return
+        pos = event.globalPosition().toPoint()
+        if self.dragged or (pos - self.anchor).manhattanLength() >= QApplication.startDragDistance():
+            self.dragged = True
+            self.place(pos - self.offset, QApplication.screenAt(pos) or self.screen())
+            self.saved = self.pos()
+
+    def mouseReleaseEvent(self, event):
+        if self.anchor is not None and event.button() == Qt.LeftButton:
+            self.anchor = None
+            if not self.dragged:
+                self.restore.emit()
+
+    def keyPressEvent(self, event):
+        if event.key() in (Qt.Key_Return, Qt.Key_Space, Qt.Key_Escape):
+            self.restore.emit()
+        else:
+            super().keyPressEvent(event)
+
+    def closeEvent(self, event):
+        event.ignore()
+        self.restore.emit()
+
+
 class Titlebar(QWidget):
     """Barra de título con los colores de la app: reemplaza la gris del sistema."""
 
@@ -278,44 +377,44 @@ class Titlebar(QWidget):
         h = QHBoxLayout(self)
         h.setContentsMargins(12, 0, 6, 0)
         h.setSpacing(8)
-        logo = QLabel()
-        logo.setPixmap(self.orb())
-        h.addWidget(logo)
+        self.logo = QLabel()
+        h.addWidget(self.logo)
         h.addWidget(QLabel("OrbWisp", objectName="titletext"))
         h.addStretch(1)
-        for name, tip, action in (("min", "", window.showMinimized), ("close", tr("Cerrar"), window.close)):
+        for name, tip, action in (
+            ("bubble", "Minimizar a burbuja" if UI == "es" else "Minimize to bubble", window.show_bubble),
+            ("min", "Minimizar" if UI == "es" else "Minimize", window.showMinimized),
+            ("close", tr("Cerrar"), window.close),
+        ):
             b = QToolButton(objectName="win_" + name, toolTip=tip, cursor=Qt.PointingHandCursor, clicked=action)
             b.setFixedSize(30, 24)
             b.setAccessibleName(tip or "—")
-            b.setIcon(self.glyph(name))
+            if name == "bubble":
+                self.bubble_btn = b
+            else:
+                b.setIcon(self.glyph(name))
             b.setIconSize(QSize(12, 12))
             h.addWidget(b)
+        self.set_mode(False)
 
-    @staticmethod
-    def orb():
-        """Un orbe verde chiquito, como la bola de la app."""
-        pm = QPixmap(36, 36)
-        pm.fill(Qt.transparent)
-        p = QPainter(pm)
-        p.setRenderHint(QPainter.Antialiasing)
-        g = QRadialGradient(18, 18, 17)
-        for at, c in ((0, "#e9ffd2"), (0.35, "#bcf08c"), (0.7, "#4f8f45"), (1, "#bcf08c00")):
-            g.setColorAt(at, QColor(c))
-        p.setPen(Qt.NoPen)
-        p.setBrush(g)
-        p.drawEllipse(1, 1, 34, 34)
-        p.end()
-        pm.setDevicePixelRatio(2)
-        return pm
+    def set_mode(self, manual):
+        self.accent = QColor(MODE_COLORS[manual])
+        self.bubble_btn.setIcon(self.glyph("bubble"))
+        self.update()
+        self.logo.setPixmap(badge(self.accent.name(), 20))
 
-    @staticmethod
-    def glyph(name):
+    def glyph(self, name):
         pm = QPixmap(24, 24)
         pm.fill(Qt.transparent)
         p = QPainter(pm)
         p.setRenderHint(QPainter.Antialiasing)
         p.setPen(QPen(QColor("#b7c4bd"), 2.2, Qt.SolidLine, Qt.RoundCap))
-        if name == "min":
+        if name == "bubble":
+            p.drawEllipse(4, 4, 16, 16)
+            p.setBrush(self.accent)
+            p.setPen(Qt.NoPen)
+            p.drawEllipse(9, 9, 6, 6)
+        elif name == "min":
             p.drawLine(5, 17, 19, 17)
         else:
             p.drawLine(6, 6, 18, 18)
@@ -326,9 +425,9 @@ class Titlebar(QWidget):
     def paintEvent(self, _):
         p = QPainter(self)
         p.fillRect(self.rect(), QColor("#101413"))
-        g = QLinearGradient(0, 0, self.width(), 0)  # una línea fina verde que se desvanece
+        g = QLinearGradient(0, 0, self.width(), 0)
         for at, a in ((0, 0), (0.5, 120), (1, 0)):
-            c = QColor("#bcf08c")
+            c = QColor(self.accent)
             c.setAlpha(a)
             g.setColorAt(at, c)
         p.fillRect(QRect(0, self.height() - 1, self.width(), 1), g)
@@ -352,7 +451,8 @@ class Frame(QWidget):
         v = QVBoxLayout(self)
         v.setContentsMargins(EDGE, EDGE, EDGE, EDGE)
         v.setSpacing(0)
-        v.addWidget(Titlebar(window))
+        self.titlebar = Titlebar(window)
+        v.addWidget(self.titlebar)
         v.addWidget(body, 1)
 
     def paintEvent(self, _):

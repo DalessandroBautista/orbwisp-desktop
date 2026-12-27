@@ -23,16 +23,20 @@ if SPEECH != "es":
     VOICE_PROMPT += f"\nRespond in {INFO['name']} ({SPEECH}) even when system instructions are Spanish."
 
 
-def clean_env():
+def clean_env(root=None):
     """Sin claves de API ni variables de otra sesión: sólo el login de suscripción."""
-    return {k: v for k, v in os.environ.items()
+    env = {k: v for k, v in os.environ.items()
             if k == "CLAUDE_CONFIG_DIR" or not k.startswith(("CLAUDE", "ANTHROPIC"))}
+    if root:
+        env["CLAUDE_CONFIG_DIR"] = root
+    return env
 
 
 class Brain:
     """Los callbacks llegan desde el hilo lector."""
 
-    def __init__(self, on_delta, on_done, on_tool, on_permission, on_error, on_usage):
+    def __init__(self, on_delta, on_done, on_tool, on_permission, on_error, on_usage, *, root=None):
+        self.root = root
         self.on_delta, self.on_done, self.on_tool = on_delta, on_done, on_tool
         self.on_permission, self.on_error, self.on_usage = on_permission, on_error, on_usage
         self.lock = threading.RLock()
@@ -58,7 +62,7 @@ class Brain:
             self.busy = self.cut = False
             self.queued = None
             self.proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                         stderr=subprocess.STDOUT, cwd=cwd, env=clean_env(), **TEXT, **QUIET)
+                                         stderr=subprocess.STDOUT, cwd=cwd, env=clean_env(self.root), **TEXT, **QUIET)
             threading.Thread(target=self._read, args=(self.proc,), daemon=True).start()
 
     def stop(self):
