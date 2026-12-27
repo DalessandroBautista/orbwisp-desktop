@@ -19,6 +19,12 @@ class Profiles(unittest.TestCase):
             with self.assertRaises(ValueError):
                 accounts.profile("../outside")
 
+    def test_default_folder_is_left_to_claude(self):
+        """Nombrar ~/.claude hace que Claude Code ignore ~/.claude.json y muestre modelos sin versión."""
+        with patch.dict(os.environ, CLAUDE_CONFIG_DIR="original"):
+            self.assertNotIn("CLAUDE_CONFIG_DIR", clean_env(accounts.profile("home")))
+            self.assertEqual(clean_env()["CLAUDE_CONFIG_DIR"], "original")
+
     def test_status(self):
         with patch.object(accounts, "program", return_value=["claude"]), patch.object(accounts.subprocess, "run") as run:
             run.return_value.returncode = 0

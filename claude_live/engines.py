@@ -563,7 +563,7 @@ class Catalog:
         if root:
             import hashlib
             key = hashlib.sha256(os.fsencode(root)).hexdigest()[:20]
-            self.PATH = os.path.join(CACHE, f"modelos-{key}.json")
+            self.PATH = os.path.join(CACHE, f"modelos-2-{key}.json")
         self.consults = {}
         try:
             with open(self.PATH, encoding="utf-8") as f:

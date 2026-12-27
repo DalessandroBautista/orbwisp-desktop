@@ -27,7 +27,10 @@ def clean_env(root=None):
     """Sin claves de API ni variables de otra sesión: sólo el login de suscripción."""
     env = {k: v for k, v in os.environ.items()
             if k == "CLAUDE_CONFIG_DIR" or not k.startswith(("CLAUDE", "ANTHROPIC"))}
-    if root:
+    if root and os.path.realpath(root) == os.path.realpath(os.path.expanduser("~/.claude")):
+        # Con la carpeta predeterminada escrita a mano, Claude Code no lee ~/.claude.json: ahí están la cuenta y sus modelos.
+        env.pop("CLAUDE_CONFIG_DIR", None)
+    elif root:
         env["CLAUDE_CONFIG_DIR"] = root
     return env
 
