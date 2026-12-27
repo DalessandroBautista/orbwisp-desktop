@@ -60,8 +60,11 @@ def windows_path():
         except OSError:
             pass
     roaming, local = os.environ.get("APPDATA", ""), os.environ.get("LOCALAPPDATA", "")
-    return out + [os.path.join(roaming, "npm"), os.path.join(local, "Microsoft", "WinGet", "Links"), os.path.join(local, "pnpm"),
-                  os.path.join(local, "Volta", "bin"), os.path.join(HOME, "scoop", "shims"), os.path.join(HOME, ".bun", "bin")]
+    winget = os.path.join(local, "Microsoft", "WinGet")
+    # Links son enlaces simbólicos y Windows a veces no deja seguirlos: van también las carpetas verdaderas.
+    return out + [os.path.join(roaming, "npm"), os.path.join(winget, "Links"), os.path.join(local, "pnpm"),
+                  os.path.join(local, "Volta", "bin"), os.path.join(HOME, "scoop", "shims"), os.path.join(HOME, ".bun", "bin"),
+                  *sorted(glob.glob(os.path.join(winget, "Packages", "*", "")))]
 
 
 def prepare():
