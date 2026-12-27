@@ -19,11 +19,17 @@ $esc = { param($s) [Security.SecurityElement]::Escape($s) }
 $xml = $xml.Replace("@NAME@", (& $esc $name)).Replace("@PUBLISHER@", (& $esc $publisher)).Replace("@PUBLISHER_NAME@", (& $esc $publisherName)).Replace("@VERSION@", $v)
 [IO.File]::WriteAllText("$files\AppxManifest.xml", $xml)
 Run "$kit\makepri.exe" createconfig /cf "$out\pri.xml" /dq es-AR /pv 10.0.0 /o
+# Sin esto separa los íconos grandes en otro índice, que sólo sirve dentro de un .msixbundle.
+$pri = [xml](Get-Content "$out\pri.xml" -Raw)
+$split = $pri.resources.SelectSingleNode("packaging")
+if ($split) { $pri.resources.RemoveChild($split) | Out-Null; $pri.Save("$out\pri.xml") }
 Run "$kit\makepri.exe" new /pr $files /cf "$out\pri.xml" /mn "$files\AppxManifest.xml" /of "$files\resources.pri" /o
 # El índice va antes de copiar la app: sólo tiene que ver los íconos.
 Copy-Item build\app\orbwisp\* $files -Recurse
 $msix = "$out\orbwisp-$v-store.msix"
-Run "$kit\makeappx.exe" pack /d $files /p $msix /o
+& "$kit\makeappx.exe" pack /d $files /p $msix /o | Select-Object -Last 3 | Out-Host
+if ($LASTEXITCODE) { throw "makeappx terminó con $LASTEXITCODE" }
+if (Test-Path "$files\resources.*.pri") { throw "El índice de íconos quedó partido" }
 if (-not $Test) { exit 0 }
 
 $copy = "$out\prueba\orbwisp.msix"
@@ -31,7 +37,7 @@ New-Item "$out\prueba" -ItemType Directory | Out-Null
 Copy-Item $msix $copy
 $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My `
   -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
-Export-Certificate $cert -FilePath "$out\prueba\cert.cer" | Out-Null
+Export-Certificate -Cert $cert -FilePath "$out\prueba\cert.cer" | Out-Null
 Import-Certificate "$out\prueba\cert.cer" -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
 Run "$kit\signtool.exe" sign /fd SHA256 /sha1 $cert.Thumbprint $copy
 Add-AppxPackage $copy

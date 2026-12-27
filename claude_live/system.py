@@ -48,6 +48,22 @@ QUIET = {"creationflags": 0x08000000} if WINDOWS else {}  # sin ventanitas negra
 TEXT = {"text": True, "encoding": "utf-8", "errors": "replace"}
 
 
+def windows_path():
+    """Las carpetas de programas de Windows. El PATH heredado puede ser anterior a instalar la IA."""
+    import winreg
+    out = []
+    for root, key in ((winreg.HKEY_CURRENT_USER, "Environment"),
+                      (winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment")):
+        try:
+            with winreg.OpenKey(root, key) as k:
+                out += os.path.expandvars(winreg.QueryValueEx(k, "Path")[0]).split(os.pathsep)
+        except OSError:
+            pass
+    roaming, local = os.environ.get("APPDATA", ""), os.environ.get("LOCALAPPDATA", "")
+    return out + [os.path.join(roaming, "npm"), os.path.join(local, "Microsoft", "WinGet", "Links"), os.path.join(local, "pnpm"),
+                  os.path.join(local, "Volta", "bin"), os.path.join(HOME, "scoop", "shims"), os.path.join(HOME, ".bun", "bin")]
+
+
 def prepare():
     """Va una sola vez, antes de ejecutar cualquier otro programa."""
     if FROZEN and LINUX:  # los programas del sistema no tienen que cargar las bibliotecas que trae el paquete
@@ -58,7 +74,7 @@ def prepare():
     # Abierta desde el menú, la app no ve los programas instalados con npm, Homebrew y demás.
     more = [os.path.join(HOME, ".local", "bin")]
     if WINDOWS:
-        more += [os.path.join(os.environ.get("APPDATA", ""), "npm")]
+        more += windows_path()
     elif FROZEN:
         more += ["/opt/homebrew/bin", "/usr/local/bin", os.path.join(HOME, ".npm-global", "bin"), os.path.join(HOME, ".opencode", "bin")]
         try:

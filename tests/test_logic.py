@@ -186,6 +186,18 @@ class Logic(unittest.TestCase):
                 self.assertTrue(out[-1].endswith(want), out)
                 self.assertEqual(len(out), 2 if want.endswith(".js") else 1)
 
+    def test_windows_path_is_read_again(self):
+        """Una IA instalada después de iniciar la sesión de Windows se encuentra igual."""
+        reg = mock.MagicMock()
+        reg.QueryValueEx.side_effect = [(os.pathsep.join(("/nuevo", "/otro")), 2), OSError()]
+        with mock.patch.dict("sys.modules", winreg=reg), mock.patch.object(system, "WINDOWS", True), \
+                mock.patch.object(system, "FROZEN", False), mock.patch.dict(os.environ, {"PATH": "/viejo"}):
+            system.prepare()
+            path = os.environ["PATH"].split(os.pathsep)
+        self.assertEqual(path[0], "/viejo")
+        self.assertIn("/nuevo", path)
+        self.assertIn("/otro", path)
+
     def test_scaled_screen(self):
         """En Mac la captura trae más píxeles que unidades tiene la pantalla."""
         f = Frame(0, b"", None, (100, 0), 2)
