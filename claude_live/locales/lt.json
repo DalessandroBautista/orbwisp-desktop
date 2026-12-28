@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Šiai kalbai nėra kalbos atpažinimo. Galite rašyti arba pasirinkti kitą balso kalbą.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Atnaujinti",
+ "Buscar actualizaciones": "Ieškoti naujinimų",
+ "Buscar actualizaciones al abrir": "Ieškoti naujinimų paleidžiant",
+ "Ya tenés la última versión.": "Jau turite naujausią versiją."
 }

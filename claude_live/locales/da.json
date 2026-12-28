@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Der er ingen talegenkendelse for dette sprog. Du kan skrive eller vælge et andet stemmesprog.",
  "Palabras de voz": "Stemmeord",
  "Palabra de activación": "Vækkeord",
- "Pausar y reanudar por voz": "Pause og genoptag med stemmen"
+ "Pausar y reanudar por voz": "Pause og genoptag med stemmen",
+ "Actualizar": "Opdater",
+ "Buscar actualizaciones": "Søg efter opdateringer",
+ "Buscar actualizaciones al abrir": "Søg efter opdateringer ved start",
+ "Ya tenés la última versión.": "Du har allerede den nyeste version."
 }

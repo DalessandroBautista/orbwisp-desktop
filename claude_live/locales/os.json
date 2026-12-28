@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ацы æвзагæн нæй ныхасы раиртасæн. Дæ бон у ныффыссын кæнæ равзарын æндæр хъæлæсон æвзаг.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Сног кæнын",
+ "Buscar actualizaciones": "Ногдзинæдтæ агурын",
+ "Buscar actualizaciones al abrir": "Байгомы рæстæг ногдзинæдтæ агурын",
+ "Ya tenés la última versión.": "Фæстаг верси дæм ис."
 }

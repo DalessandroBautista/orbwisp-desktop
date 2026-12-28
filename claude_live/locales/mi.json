@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Karekau he mohiotanga korero mo tenei reo. Ka taea e koe te pato, te whiriwhiri ranei i tetahi atu reo reo.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Whakahou",
+ "Buscar actualizaciones": "Kimi whakahoutanga",
+ "Buscar actualizaciones al abrir": "Kimi whakahoutanga i te whakatuwheratanga",
+ "Ya tenés la última versión.": "Kei a koe kē te putanga hou rawa."
 }

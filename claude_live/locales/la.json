@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Non est agnitio sermonis huius linguae. Linguam unam vel aliam vocem eligere potes.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Renovare",
+ "Buscar actualizaciones": "Renovationes quaerere",
+ "Buscar actualizaciones al abrir": "Renovationes in initio quaerere",
+ "Ya tenés la última versión.": "Novissimam versionem iam habes."
 }

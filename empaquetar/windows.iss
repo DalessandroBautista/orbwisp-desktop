@@ -31,3 +31,28 @@ Name: "{autoprograms}\OrbWisp"; Filename: "{app}\orbwisp.exe"
 Name: "{autodesktop}\OrbWisp"; Filename: "{app}\orbwisp.exe"; Tasks: escritorio
 [Run]
 Filename: "{app}\orbwisp.exe"; Description: "Abrir OrbWisp"; Flags: nowait postinstall skipifsilent
+; Cuando la app se actualiza sola, se vuelve a abrir al terminar.
+Filename: "{app}\orbwisp.exe"; Flags: nowait; Check: Updating
+[Code]
+function OpenProcess(Access: DWORD; Inherit: BOOL; Pid: DWORD): THandle; external 'OpenProcess@kernel32.dll stdcall';
+function WaitForSingleObject(Process: THandle; Time: DWORD): DWORD; external 'WaitForSingleObject@kernel32.dll stdcall';
+function CloseHandle(Process: THandle): BOOL; external 'CloseHandle@kernel32.dll stdcall';
+
+function Updating: Boolean;
+begin
+  Result := StrToIntDef(ExpandConstant('{param:PID|0}'), 0) > 0;
+end;
+
+function InitializeSetup: Boolean;
+var
+  Process: THandle;
+begin
+  if Updating then begin
+    Process := OpenProcess($100000, False, StrToInt(ExpandConstant('{param:PID|0}')));  // SYNCHRONIZE
+    if Process <> 0 then begin
+      WaitForSingleObject(Process, 30000);
+      CloseHandle(Process);
+    end;
+  end;
+  Result := True;
+end;

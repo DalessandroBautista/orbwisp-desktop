@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Šai valodai nav runas atpazīšanas. Varat rakstīt vai izvēlēties citu balss valodu.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Atjaunināt",
+ "Buscar actualizaciones": "Meklēt atjauninājumus",
+ "Buscar actualizaciones al abrir": "Meklēt atjauninājumus palaišanas laikā",
+ "Ya tenés la última versión.": "Jums jau ir jaunākā versija."
 }

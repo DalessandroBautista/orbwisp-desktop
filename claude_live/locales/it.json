@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Non è disponibile il riconoscimento vocale per questa lingua. Puoi digitare o scegliere un'altra lingua vocale.",
  "Palabras de voz": "Parole vocali",
  "Palabra de activación": "Parola di attivazione",
- "Pausar y reanudar por voz": "Pausa e ripresa a voce"
+ "Pausar y reanudar por voz": "Pausa e ripresa a voce",
+ "Actualizar": "Aggiorna",
+ "Buscar actualizaciones": "Cerca aggiornamenti",
+ "Buscar actualizaciones al abrir": "Cerca aggiornamenti all'avvio",
+ "Ya tenés la última versión.": "Hai già l'ultima versione."
 }

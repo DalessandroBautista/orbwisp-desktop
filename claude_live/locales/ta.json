@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "இந்த மொழிக்கு பேச்சு அங்கீகாரம் இல்லை. நீங்கள் வேறு குரல் மொழியை தட்டச்சு செய்யலாம் அல்லது தேர்வு செய்யலாம்.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "புதுப்பி",
+ "Buscar actualizaciones": "புதுப்பிப்புகளைத் தேடு",
+ "Buscar actualizaciones al abrir": "தொடங்கும்போது புதுப்பிப்புகளைத் தேடு",
+ "Ya tenés la última versión.": "உங்களிடம் ஏற்கனவே சமீபத்திய பதிப்பு உள்ளது."
 }

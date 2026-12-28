@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Бұл тіл үшін сөйлеуді тану мүмкіндігі жоқ. Басқа дауыс тілін теруге немесе таңдауға болады.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Жаңарту",
+ "Buscar actualizaciones": "Жаңартуларды тексеру",
+ "Buscar actualizaciones al abrir": "Іске қосқанда жаңартуларды тексеру",
+ "Ya tenés la última versión.": "Сізде соңғы нұсқа бар."
 }

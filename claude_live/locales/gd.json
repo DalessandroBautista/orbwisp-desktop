@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Chan eil aithne cainnte ann airson a’ chànain seo. Faodaidh tu cànan guth eile a thaipeadh no a thaghadh.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Ùraich",
+ "Buscar actualizaciones": "Lorg ùrachaidhean",
+ "Buscar actualizaciones al abrir": "Lorg ùrachaidhean aig àm fosglaidh",
+ "Ya tenés la última versión.": "Tha an tionndadh as ùire agad mu thràth."
 }

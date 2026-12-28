@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "अस्याः भाषायाः वाक्परिचयः नास्ति । अन्यां स्वरभाषां टङ्कयितुं वा चिन्वितुं वा शक्नुवन्ति ।",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "अद्यतनं कुरुत",
+ "Buscar actualizaciones": "अद्यतनानि अन्विष्यत",
+ "Buscar actualizaciones al abrir": "उद्घाटने अद्यतनानि अन्विष्यत",
+ "Ya tenés la última versión.": "भवतां समीपे नवीनतमं संस्करणम् अस्ति।"
 }

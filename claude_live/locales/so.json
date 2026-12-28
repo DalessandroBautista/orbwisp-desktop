@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ma jiro aqoonsi luqadan. Waad qori kartaa ama dooran kartaa luqad kale oo cod ah.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Cusbooneysii",
+ "Buscar actualizaciones": "Raadi cusbooneysiin",
+ "Buscar actualizaciones al abrir": "Raadi cusbooneysiin marka la furo",
+ "Ya tenés la última versión.": "Waxaad horeba u haysataa nooca ugu dambeeya."
 }

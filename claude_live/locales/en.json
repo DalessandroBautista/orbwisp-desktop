@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "There is no speech recognition for this language. You can type or choose another voice language.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Update",
+ "Buscar actualizaciones": "Check for updates",
+ "Buscar actualizaciones al abrir": "Check for updates on startup",
+ "Ya tenés la última versión.": "You already have the latest version."
 }

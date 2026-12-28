@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "د دې ژبې لپاره د وینا پیژندنه شتون نلري. تاسو کولی شئ بله غږ ژبه ټایپ یا غوره کړئ.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "تازه کول",
+ "Buscar actualizaciones": "تازه نسخې لټول",
+ "Buscar actualizaciones al abrir": "د پرانیستلو پر مهال تازه نسخې لټول",
+ "Ya tenés la última versión.": "تاسو لا دمخه وروستۍ نسخه لرئ."
 }

@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "या भाषेसाठी कोणतीही उच्चार ओळख नाही. तुम्ही टाइप करू शकता किंवा दुसरी व्हॉइस भाषा निवडू शकता.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "अपडेट करा",
+ "Buscar actualizaciones": "अपडेट शोधा",
+ "Buscar actualizaciones al abrir": "उघडताना अपडेट शोधा",
+ "Ya tenés la última versión.": "तुमच्याकडे आधीच नवीनतम आवृत्ती आहे."
 }

@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Akukho ukuqashelwa kwenkulumo kwalolu limi. Ungathayipha noma ukhethe olunye ulimi lwezwi.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Buyekeza",
+ "Buscar actualizaciones": "Hlola izibuyekezo",
+ "Buscar actualizaciones al abrir": "Hlola izibuyekezo lapho kuvulwa",
+ "Ya tenés la última versión.": "Usunayo kakade inguqulo yakamuva."
 }

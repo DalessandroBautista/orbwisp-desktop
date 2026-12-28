@@ -22,7 +22,7 @@ OrbWisp recuerda el perfil activo y los correos de los perfiles agregados. Claud
 |---|---|---|
 | Debian, Ubuntu, Mint | `sudo apt install ./orbwisp_*.deb` | Debian 12, Ubuntu 22.04 o más nuevos |
 | Fedora | `sudo dnf install ./orbwisp-*.rpm` | |
-| Windows 10/11 | `orbwisp-*-windows.exe` | Sin firma: SmartScreen avisa la primera vez |
+| Windows 10/11 | `orbwisp-*-windows.exe` | Sin firma: SmartScreen puede avisar la primera vez. Después se actualiza sola |
 | Mac (macOS 14 o más nuevo) | `orbwisp-*-mac-*.dmg` | Sin firma: se autoriza en Ajustes › Privacidad y seguridad. Pide permiso de micrófono y de grabar la pantalla |
 
 La primera vez ofrece bajar los modelos de voz (~730 MB). Además hace falta tener instalada al menos una IA de consola, con la sesión iniciada.
@@ -36,6 +36,12 @@ Desde el código, con `uv`:
 - Linux: `./empaquetar/linux-docker.sh` deja el `.deb` y el `.rpm` en `dist/`.
 - Windows y Mac: sólo se pueden armar en cada sistema, con `empaquetar/windows.ps1` y `empaquetar/mac.sh`, o con el flujo Packages de GitHub Actions.
 - `orbwisp --revisar` comprueba que una instalación esté completa.
+
+### Actualizaciones en Windows
+
+Al abrir, la app consulta la última versión en GitHub y, si hay una nueva, ofrece instalarla. Se apaga en **Opciones**. Antes de ejecutar el instalador comprueba la firma Ed25519 de `latest.json` y que tamaño y SHA-256 coincidan. La versión de Microsoft Store, Linux y Mac no usan este mecanismo.
+
+Para publicar: subir la versión en `pyproject.toml` y `claude_live/__init__.py`, ejecutar `uv lock` y empujar la etiqueta `v*`. El flujo firma con el secreto `ORBWISP_UPDATER_KEY`; si se pierde esa clave, las instalaciones existentes no podrán actualizarse solas.
 
 ## Minimizar
 

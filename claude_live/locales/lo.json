@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ບໍ່ມີການຮັບຮູ້ສຽງເວົ້າສຳລັບພາສານີ້. ທ່ານສາມາດພິມ ຫຼືເລືອກພາສາສຽງອື່ນໄດ້.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "ອັບເດດ",
+ "Buscar actualizaciones": "ຊອກຫາອັບເດດ",
+ "Buscar actualizaciones al abrir": "ຊອກຫາອັບເດດເມື່ອເປີດ",
+ "Ya tenés la última versión.": "ທ່ານມີເວີຊັນຫຼ້າສຸດແລ້ວ."
 }

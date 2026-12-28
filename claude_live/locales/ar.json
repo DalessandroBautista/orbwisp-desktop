@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "لا يوجد التعرف على الكلام لهذه اللغة. يمكنك الكتابة أو اختيار لغة صوتية أخرى.",
  "Palabras de voz": "كلمات صوتية",
  "Palabra de activación": "كلمة التنشيط",
- "Pausar y reanudar por voz": "الإيقاف المؤقت والاستئناف بالصوت"
+ "Pausar y reanudar por voz": "الإيقاف المؤقت والاستئناف بالصوت",
+ "Actualizar": "تحديث",
+ "Buscar actualizaciones": "البحث عن تحديثات",
+ "Buscar actualizaciones al abrir": "البحث عن تحديثات عند بدء التشغيل",
+ "Ya tenés la última versión.": "لديك أحدث إصدار بالفعل."
 }

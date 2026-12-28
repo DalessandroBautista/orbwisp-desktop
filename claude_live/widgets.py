@@ -117,6 +117,7 @@ SHAPES = {
     "chat": '<path d="M4 5.5h16v11H10.5L6.5 20v-3.5H4z"/>',
     "history": '<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v3.5H8M12 8v4.3l2.8 1.7"/>',
     "again": '<path d="M19 12a7 7 0 1 1-2.2-5.1M19 4v3.8h-3.8"/>',
+    "close": '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
     "gear": '<path d="M4 8h8M17 8h3M4 16h3M12 16h8"/><circle cx="14.5" cy="8" r="2.5"/><circle cx="9.5" cy="16" r="2.5"/>',
 }
 

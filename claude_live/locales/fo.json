@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Tað er eingin talgilding til hetta málið. Tú kanst skriva ella velja eitt annað talmál.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Dagfør",
+ "Buscar actualizaciones": "Leita eftir dagføringum",
+ "Buscar actualizaciones al abrir": "Leita eftir dagføringum við byrjan",
+ "Ya tenés la última versión.": "Tú hevur longu nýggjastu útgávuna."
 }

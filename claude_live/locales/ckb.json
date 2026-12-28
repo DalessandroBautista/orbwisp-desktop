@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ناسینی قسەکردن بۆ ئەم زمانە نییە. دەتوانیت زمانێکی دەنگی تر بنووسیت یان هەڵبژێریت.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "نوێکردنەوە",
+ "Buscar actualizaciones": "گەڕان بەدوای نوێکردنەوەدا",
+ "Buscar actualizaciones al abrir": "گەڕان بەدوای نوێکردنەوەدا لە کاتی کردنەوەدا",
+ "Ya tenés la última versión.": "تۆ پێشتر نوێترین وەشانت هەیە."
 }

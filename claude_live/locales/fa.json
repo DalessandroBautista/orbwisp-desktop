@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "هیچ تشخیص گفتاری برای این زبان وجود ندارد. می توانید زبان صوتی دیگری را تایپ یا انتخاب کنید.",
  "Palabras de voz": "کلمات صوتی",
  "Palabra de activación": "کلمه فعال‌سازی",
- "Pausar y reanudar por voz": "مکث و ازسرگیری با صدا"
+ "Pausar y reanudar por voz": "مکث و ازسرگیری با صدا",
+ "Actualizar": "به‌روزرسانی",
+ "Buscar actualizaciones": "بررسی به‌روزرسانی‌ها",
+ "Buscar actualizaciones al abrir": "بررسی به‌روزرسانی‌ها هنگام شروع",
+ "Ya tenés la última versión.": "شما آخرین نسخه را دارید."
 }

@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Det finns ingen taligenkänning för detta språk. Du kan skriva eller välja ett annat röstspråk.",
  "Palabras de voz": "Röstord",
  "Palabra de activación": "Väckningsord",
- "Pausar y reanudar por voz": "Pausa och återuppta med rösten"
+ "Pausar y reanudar por voz": "Pausa och återuppta med rösten",
+ "Actualizar": "Uppdatera",
+ "Buscar actualizaciones": "Sök efter uppdateringar",
+ "Buscar actualizaciones al abrir": "Sök efter uppdateringar vid start",
+ "Ya tenés la última versión.": "Du har redan den senaste versionen."
 }

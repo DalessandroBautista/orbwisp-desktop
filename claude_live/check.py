@@ -25,6 +25,7 @@ def pieces():
         yield "sonido", lambda: __import__("sounddevice").query_hostapis()
         yield "cancelación de eco", echo
         yield "llavero", lambda: __import__("keyring").get_keyring()
+    yield "actualizaciones", update
     if system.PACKAGE:
         yield "paquete", package
     yield "voz por internet", lambda: __import__("edge_tts")
@@ -32,6 +33,17 @@ def pieces():
     yield "ventana", window
     if not models.missing():
         yield "voz y reconocimiento", talk
+
+
+def update():
+    """Que la comprobación de firmas funcione y rechace lo que no firmó OrbWisp."""
+    from .update import verify
+    fake = '{"payload": "{}", "signature": "' + "A" * 86 + '=="}'
+    try:
+        verify(fake)
+    except ValueError:
+        return
+    raise RuntimeError("aceptó una firma falsa")
 
 
 def package():

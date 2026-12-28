@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "មិនមានការទទួលស្គាល់ការនិយាយសម្រាប់ភាសានេះទេ។ អ្នកអាចវាយ ឬជ្រើសរើសភាសាសំឡេងផ្សេងទៀត។",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "ធ្វើបច្ចុប្បន្នភាព",
+ "Buscar actualizaciones": "ស្វែងរកបច្ចុប្បន្នភាព",
+ "Buscar actualizaciones al abrir": "ស្វែងរកបច្ចុប្បន្នភាពពេលបើក",
+ "Ya tenés la última versión.": "អ្នកមានកំណែចុងក្រោយបំផុតរួចហើយ។"
 }

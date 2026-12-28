@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Nu există recunoaștere a vorbirii pentru această limbă. Puteți introduce sau alege o altă limbă vocală.",
  "Palabras de voz": "Cuvinte vocale",
  "Palabra de activación": "Cuvânt de activare",
- "Pausar y reanudar por voz": "Pauză și reluare prin voce"
+ "Pausar y reanudar por voz": "Pauză și reluare prin voce",
+ "Actualizar": "Actualizează",
+ "Buscar actualizaciones": "Caută actualizări",
+ "Buscar actualizaciones al abrir": "Caută actualizări la pornire",
+ "Ya tenés la última versión.": "Ai deja cea mai recentă versiune."
 }

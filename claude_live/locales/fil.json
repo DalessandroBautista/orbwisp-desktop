@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Walang speech recognition para sa wikang ito. Maaari kang mag-type o pumili ng ibang voice language.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "I-update",
+ "Buscar actualizaciones": "Maghanap ng mga update",
+ "Buscar actualizaciones al abrir": "Maghanap ng mga update sa pagbukas",
+ "Ya tenés la última versión.": "Nasa iyo na ang pinakabagong bersyon."
 }

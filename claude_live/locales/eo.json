@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ne ekzistas parolrekono por ĉi tiu lingvo. Vi povas tajpi aŭ elekti alian voĉlingvon.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Ĝisdatigi",
+ "Buscar actualizaciones": "Serĉi ĝisdatigojn",
+ "Buscar actualizaciones al abrir": "Serĉi ĝisdatigojn ĉe lanĉo",
+ "Ya tenés la última versión.": "Vi jam havas la plej novan version."
 }

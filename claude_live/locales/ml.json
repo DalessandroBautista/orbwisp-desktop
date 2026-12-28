@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ഈ ഭാഷയ്‌ക്ക് സംഭാഷണ അംഗീകാരമില്ല. നിങ്ങൾക്ക് മറ്റൊരു ശബ്ദ ഭാഷ ടൈപ്പ് ചെയ്യാനോ തിരഞ്ഞെടുക്കാനോ കഴിയും.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "അപ്ഡേറ്റ് ചെയ്യുക",
+ "Buscar actualizaciones": "അപ്ഡേറ്റുകൾ തിരയുക",
+ "Buscar actualizaciones al abrir": "തുറക്കുമ്പോൾ അപ്ഡേറ്റുകൾ തിരയുക",
+ "Ya tenés la última versión.": "നിങ്ങൾക്ക് ഇതിനകം ഏറ്റവും പുതിയ പതിപ്പുണ്ട്."
 }

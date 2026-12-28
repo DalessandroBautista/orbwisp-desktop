@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ಈ ಭಾಷೆಗೆ ಯಾವುದೇ ಭಾಷಣ ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ. ನೀವು ಇನ್ನೊಂದು ಧ್ವನಿ ಭಾಷೆಯನ್ನು ಟೈಪ್ ಮಾಡಬಹುದು ಅಥವಾ ಆಯ್ಕೆ ಮಾಡಬಹುದು.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "ನವೀಕರಿಸಿ",
+ "Buscar actualizaciones": "ನವೀಕರಣಗಳನ್ನು ಹುಡುಕಿ",
+ "Buscar actualizaciones al abrir": "ತೆರೆಯುವಾಗ ನವೀಕರಣಗಳನ್ನು ಹುಡುಕಿ",
+ "Ya tenés la última versión.": "ನೀವು ಈಗಾಗಲೇ ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಯನ್ನು ಹೊಂದಿದ್ದೀರಿ."
 }

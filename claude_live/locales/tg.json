@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Барои ин забон эътирофи нутқ вуҷуд надорад. Шумо метавонед забони дигари овозиро нависед ё интихоб кунед.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Навсозӣ",
+ "Buscar actualizaciones": "Ҷустуҷӯи навсозиҳо",
+ "Buscar actualizaciones al abrir": "Ҷустуҷӯи навсозиҳо ҳангоми кушодан",
+ "Ya tenés la última versión.": "Шумо аллакай версияи охиринро доред."
 }

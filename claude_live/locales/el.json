@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Δεν υπάρχει αναγνώριση ομιλίας για αυτήν τη γλώσσα. Μπορείτε να πληκτρολογήσετε ή να επιλέξετε άλλη γλώσσα φωνής.",
  "Palabras de voz": "Φωνητικές λέξεις",
  "Palabra de activación": "Λέξη ενεργοποίησης",
- "Pausar y reanudar por voz": "Παύση και συνέχιση με τη φωνή"
+ "Pausar y reanudar por voz": "Παύση και συνέχιση με τη φωνή",
+ "Actualizar": "Ενημέρωση",
+ "Buscar actualizaciones": "Έλεγχος για ενημερώσεις",
+ "Buscar actualizaciones al abrir": "Έλεγχος για ενημερώσεις κατά την εκκίνηση",
+ "Ya tenés la última versión.": "Έχετε ήδη την τελευταία έκδοση."
 }

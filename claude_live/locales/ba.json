@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Был тел өсөн телмәр таныу ҡоролмаһы юҡ. Һеҙ тип йәки башҡа тауыш телен һайларға мөмкин.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Яңыртыу",
+ "Buscar actualizaciones": "Яңыртыуҙарҙы тикшереү",
+ "Buscar actualizaciones al abrir": "Асылғанда яңыртыуҙарҙы тикшереү",
+ "Ya tenés la última versión.": "Һеҙҙә инде һуңғы версия."
 }

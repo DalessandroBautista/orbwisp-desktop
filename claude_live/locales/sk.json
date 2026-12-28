@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Pre tento jazyk neexistuje rozpoznávanie reči. Môžete zadať alebo zvoliť iný jazyk hlasu.",
  "Palabras de voz": "Hlasové slová",
  "Palabra de activación": "Aktivačné slovo",
- "Pausar y reanudar por voz": "Pozastaviť a obnoviť hlasom"
+ "Pausar y reanudar por voz": "Pozastaviť a obnoviť hlasom",
+ "Actualizar": "Aktualizovať",
+ "Buscar actualizaciones": "Vyhľadať aktualizácie",
+ "Buscar actualizaciones al abrir": "Vyhľadávať aktualizácie pri spustení",
+ "Ya tenés la última versión.": "Už máte najnovšiu verziu."
 }

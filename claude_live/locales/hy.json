@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Այս լեզվի համար խոսքի ճանաչում չկա: Դուք կարող եք մուտքագրել կամ ընտրել այլ ձայնային լեզու:",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Թարմացնել",
+ "Buscar actualizaciones": "Ստուգել թարմացումները",
+ "Buscar actualizaciones al abrir": "Ստուգել թարմացումները գործարկելիս",
+ "Ya tenés la última versión.": "Դուք արդեն ունեք վերջին տարբերակը։"
 }

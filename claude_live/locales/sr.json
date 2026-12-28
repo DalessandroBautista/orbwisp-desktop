@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Не постоји препознавање говора за овај језик. You can type or choose another voice language.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Ажурирај",
+ "Buscar actualizaciones": "Провери ажурирања",
+ "Buscar actualizaciones al abrir": "Провери ажурирања при покретању",
+ "Ya tenés la última versión.": "Већ имате најновију верзију."
 }

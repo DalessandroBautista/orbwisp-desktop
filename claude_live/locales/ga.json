@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Níl aon aitheantas cainte don teanga seo. Is féidir leat teanga gutha eile a chlóscríobh nó a roghnú.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Nuashonraigh",
+ "Buscar actualizaciones": "Lorg nuashonruithe",
+ "Buscar actualizaciones al abrir": "Lorg nuashonruithe ag am tosaithe",
+ "Ya tenés la última versión.": "Tá an leagan is déanaí agat cheana."
 }

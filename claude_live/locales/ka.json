@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ამ ენისთვის მეტყველების ამოცნობა არ არსებობს. შეგიძლიათ აკრიფოთ ან აირჩიოთ სხვა ხმის ენა.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "განახლება",
+ "Buscar actualizaciones": "განახლებების შემოწმება",
+ "Buscar actualizaciones al abrir": "განახლებების შემოწმება გაშვებისას",
+ "Ya tenés la última versión.": "თქვენ უკვე გაქვთ უახლესი ვერსია."
 }

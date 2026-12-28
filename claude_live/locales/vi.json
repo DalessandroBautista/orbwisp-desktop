@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Không có nhận dạng giọng nói cho ngôn ngữ này. Bạn có thể nhập hoặc chọn ngôn ngữ giọng nói khác.",
  "Palabras de voz": "Từ khóa giọng nói",
  "Palabra de activación": "Từ đánh thức",
- "Pausar y reanudar por voz": "Tạm dừng và tiếp tục bằng giọng nói"
+ "Pausar y reanudar por voz": "Tạm dừng và tiếp tục bằng giọng nói",
+ "Actualizar": "Cập nhật",
+ "Buscar actualizaciones": "Kiểm tra bản cập nhật",
+ "Buscar actualizaciones al abrir": "Kiểm tra bản cập nhật khi khởi động",
+ "Ya tenés la última versión.": "Bạn đã có phiên bản mới nhất."
 }

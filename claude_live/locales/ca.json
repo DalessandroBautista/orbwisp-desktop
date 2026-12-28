@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "No hi ha reconeixement de veu per a aquest idioma. Podeu escriure o triar un altre idioma de veu.",
  "Palabras de voz": "Paraules de veu",
  "Palabra de activación": "Paraula d'activació",
- "Pausar y reanudar por voz": "Pausa i represa per veu"
+ "Pausar y reanudar por voz": "Pausa i represa per veu",
+ "Actualizar": "Actualitza",
+ "Buscar actualizaciones": "Cerca actualitzacions",
+ "Buscar actualizaciones al abrir": "Cerca actualitzacions en obrir",
+ "Ya tenés la última versión.": "Ja tens l'última versió."
 }

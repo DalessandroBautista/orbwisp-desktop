@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "この言語には音声認識がありません。別の音声言語を入力または選択できます。",
  "Palabras de voz": "音声ワード",
  "Palabra de activación": "ウェイクワード",
- "Pausar y reanudar por voz": "音声で一時停止・再開"
+ "Pausar y reanudar por voz": "音声で一時停止・再開",
+ "Actualizar": "更新",
+ "Buscar actualizaciones": "更新を確認",
+ "Buscar actualizaciones al abrir": "起動時に更新を確認",
+ "Ya tenés la última versión.": "すでに最新バージョンです。"
 }

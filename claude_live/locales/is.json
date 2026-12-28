@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Það er engin talgreining fyrir þetta tungumál. Þú getur slegið inn eða valið annað raddmál.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Uppfæra",
+ "Buscar actualizaciones": "Leita að uppfærslum",
+ "Buscar actualizaciones al abrir": "Leita að uppfærslum við ræsingu",
+ "Ya tenés la última versión.": "Þú ert nú þegar með nýjustu útgáfuna."
 }

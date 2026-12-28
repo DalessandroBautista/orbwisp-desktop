@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Для этого языка не существует распознавания речи. Вы можете ввести или выбрать другой язык голосовой связи.",
  "Palabras de voz": "Голосовые слова",
  "Palabra de activación": "Слово активации",
- "Pausar y reanudar por voz": "Пауза и возобновление голосом"
+ "Pausar y reanudar por voz": "Пауза и возобновление голосом",
+ "Actualizar": "Обновить",
+ "Buscar actualizaciones": "Проверить обновления",
+ "Buscar actualizaciones al abrir": "Проверять обновления при запуске",
+ "Ya tenés la última versión.": "У вас уже последняя версия."
 }

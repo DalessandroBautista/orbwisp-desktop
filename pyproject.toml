@@ -1,8 +1,9 @@
 [project]
 name = "claude-live"
-version = "0.1.5"
+version = "0.1.6"
 requires-python = ">=3.12"
 dependencies = [
+    "cryptography>=45",
     "edge-tts>=7.4.2",
     "faster-whisper>=1.2.1,<2",
     "imageio-ffmpeg>=0.8 ; sys_platform != 'linux'",

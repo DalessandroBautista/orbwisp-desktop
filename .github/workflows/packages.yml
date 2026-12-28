@@ -25,7 +25,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y rpm libgl1 libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
       - run: uv sync --frozen
-      - run: uv run --frozen python -m unittest tests.test_i18n
+      - run: uv run --frozen python -m unittest tests.test_i18n tests.test_update
       - if: runner.os == 'Windows'
         run: ./empaquetar/windows.ps1
       - if: runner.os == 'macOS'
@@ -40,6 +40,19 @@ jobs:
         run: |
           $process = Start-Process -FilePath build/app/orbwisp/orbwisp.exe -ArgumentList '--check-runtime' -Wait -PassThru
           exit $process.ExitCode
+      - name: Test the Windows self-update
+        if: runner.os == 'Windows'
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\OrbWisp\orbwisp.exe"
+          $setup = (Get-Item dist/*-windows.exe).FullName
+          # Plays the running app: opens the installer the way OrbWisp does and stays open for a while.
+          uv run --frozen python -c "import sys, time; from claude_live import update; update.install(sys.argv[1]); time.sleep(10)" $setup
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (Test-Path $app) { throw "The installer did not wait for the app to close" }
+          foreach ($i in 1..60) { if (Get-Process orbwisp -ea 0) { break }; Start-Sleep 2 }
+          Get-Process orbwisp | Select-Object Path
+          if ((Get-Process orbwisp)[0].Path -ne $app) { throw "OrbWisp did not reopen" }
+          Stop-Process -Name orbwisp -Force
       - name: Build and test the Microsoft Store package
         if: runner.os == 'Windows'
         env:
@@ -65,11 +78,21 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
       - uses: actions/download-artifact@v4
         with:
           path: release
           pattern: OrbWisp-*
           merge-multiple: true
+      - name: Sign the update manifest
+        env:
+          ORBWISP_UPDATER_KEY: ${{ secrets.ORBWISP_UPDATER_KEY }}
+        run: uv run --frozen python empaquetar/firmar.py release "${GITHUB_REF_NAME#v}"
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ehhez a nyelvhez nincs beszédfelismerés. Gépelhet vagy választhat másik hangnyelvet.",
  "Palabras de voz": "Hangszavak",
  "Palabra de activación": "Aktiváló szó",
- "Pausar y reanudar por voz": "Szüneteltetés és folytatás hanggal"
+ "Pausar y reanudar por voz": "Szüneteltetés és folytatás hanggal",
+ "Actualizar": "Frissítés",
+ "Buscar actualizaciones": "Frissítések keresése",
+ "Buscar actualizaciones al abrir": "Frissítések keresése indításkor",
+ "Ya tenés la última versión.": "Már a legújabb verziót használod."
 }

@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Et gëtt keng Riederkennung fir dës Sprooch. Dir kënnt eng aner Stëmm Sprooch tippen oder wielen.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Aktualiséieren",
+ "Buscar actualizaciones": "No Updates sichen",
+ "Buscar actualizaciones al abrir": "Beim Start no Updates sichen",
+ "Ya tenés la última versión.": "Dir hutt schonn déi neist Versioun."
 }

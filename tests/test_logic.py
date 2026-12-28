@@ -407,6 +407,34 @@ class Desktop(unittest.TestCase):
         self.assertFalse(w.used)
         self.assertIn("other@example.org", w.account_btn.text())
 
+    def test_update_bar(self):
+        """La búsqueda al abrir no molesta; una falla deja reintentar y nunca cierra la app."""
+        w = self.window()
+        w.close = mock.Mock()
+        info = {"version": "9.9.9", "size": 1, "sha256": "0" * 64}
+        w.on_update(None, "sin red", False)
+        self.assertTrue(w.update_bar.isHidden())
+        self.assertEqual(w.notice[0], "")
+        w.on_update(None, None, True)
+        self.assertEqual(w.notice[0], "Ya tenés la última versión.")
+        w.on_update(info, None, False)
+        self.assertFalse(w.update_bar.isHidden())
+        self.assertIn("9.9.9", w.update_btn.text())
+        with mock.patch.object(self.ui, "Job") as job, mock.patch.object(self.ui.update, "install") as install:
+            w.update_btn.click()
+            self.assertFalse(w.update_btn.isEnabled())
+            w.bus.update.emit(42)
+            self.assertIn("42 %", w.update_btn.text())
+            w.on_downloaded(None, "La descarga llegó dañada.")
+            install.assert_not_called()
+            w.close.assert_not_called()
+            self.assertTrue(w.update_btn.isEnabled())
+            w.update_btn.click()
+            self.assertEqual(job.call_count, 2)
+            w.on_downloaded("nuevo.exe", None)
+            install.assert_called_once_with("nuevo.exe")
+            w.close.assert_called_once()
+
     def test_no_implicit_fallback(self):
         w = self.window(("codex",))
         w.brain.start.assert_not_called()

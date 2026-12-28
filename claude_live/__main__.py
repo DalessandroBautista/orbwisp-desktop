@@ -37,7 +37,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import accounts, models
+from . import __version__, accounts, models, update
 from .audio import Ears, Mouth, SentenceSplitter
 from .engines import ALWAYS_ASK, CLIS, EFFORTS, Catalog, installed, make_brain
 from .garabato import badge
@@ -96,6 +96,7 @@ class Bus(QObject):
     speaking = Signal(bool)
     saying = Signal(str)
     event = Signal(object, object, object)
+    update = Signal(int)
 
 
 
@@ -173,6 +174,7 @@ class Window(QMainWindow):
         b.speaking.connect(self.on_speaking)
         b.saying.connect(self.on_saying)
         b.event.connect(self.dispatch)
+        b.update.connect(lambda n: self.update_btn.setText(f"OrbWisp {self.new_version['version']} · {n} %"))
 
         self.eyes = Eyes(b.error.emit)
         self.mouth = Mouth(b.speaking.emit, b.error.emit, args.sink, b.saying.emit)
@@ -204,6 +206,10 @@ class Window(QMainWindow):
         self.ears.start()
         self.pointer = QTimer(self, interval=33, timeout=self.track)
         self.pointer.start()
+        if update.supported():
+            update.clean()
+            if self.cfg["updates"]:
+                QTimer.singleShot(4000, self.check_update)
         if args.resume:
             self.add("aviso", tr("Retomé la charla anterior."))
         self.refresh()
@@ -211,7 +217,7 @@ class Window(QMainWindow):
     def _build(self):
         for key, default in (("mic", True), ("screen", True), ("pointer", True), ("voice", True), ("auto", False),
                              ("headphones", False), ("manual", False), ("chat", False), ("cli", "claude"), ("models", {}),
-                             ("speaker", DEFAULT), ("speed", 1.08), ("voice_pause", True), ("voice_wake", False)):
+                             ("speaker", DEFAULT), ("speed", 1.08), ("voice_pause", True), ("voice_wake", False), ("updates", True)):
             self.cfg.setdefault(key, default)
         if self.cfg.get("pause") not in [s for _, s in PAUSES]:
             self.cfg["pause"] = 2.0
@@ -253,6 +259,17 @@ class Window(QMainWindow):
         self.account_btn.setAccessibleName(accounts.TITLE)
         self.account_btn.setMaximumHeight(30)
         v.addWidget(self.account_btn)
+        self.new_version = None  # lo que dice latest.json, o None
+        self.updating = False
+        self.update_bar = QWidget(visible=False)
+        h = QHBoxLayout(self.update_bar)
+        h.setContentsMargins(0, 0, 0, 0)
+        self.update_btn = QPushButton(clicked=self.install_update)
+        self.update_later = tool("close", tr("Cerrar"))
+        self.update_later.clicked.connect(self.update_bar.hide)
+        h.addWidget(self.update_btn, 1)
+        h.addWidget(self.update_later)
+        v.addWidget(self.update_bar)
         self.grid = QGridLayout(horizontalSpacing=18, verticalSpacing=10)
         v.addLayout(self.grid, 1)
         self.controls = QWidget()
@@ -436,7 +453,56 @@ class Window(QMainWindow):
                 a.setChecked(value == self.cfg[key])
                 g.addAction(a)
             g.triggered.connect(lambda _, f=changed: f())
+        m.addSeparator()
+        m.addAction("OrbWisp " + __version__).setEnabled(False)
+        if update.supported():
+            m.addAction(tr("Buscar actualizaciones"), lambda: self.check_update(True))
+            auto = m.addAction(tr("Buscar actualizaciones al abrir"))
+            auto.setCheckable(True)
+            auto.setChecked(self.cfg["updates"])
+            auto.toggled.connect(self.change_updates)
         return m
+
+    # --- actualizaciones
+    def change_updates(self, on):
+        self.cfg["updates"] = on
+        self.apply()
+
+    def check_update(self, asked=False):
+        """La búsqueda al abrir es silenciosa: sólo avisa si hay una versión nueva."""
+        if not self.updating:
+            Job(update.check, lambda info, error: self.on_update(info, error, asked))
+
+    def on_update(self, info, error, asked):
+        if self.updating:
+            return
+        if info:
+            self.new_version = info
+            self.update_btn.setText(f"{tr('Actualizar')} · OrbWisp {info['version']}")
+            self.update_bar.show()
+        elif asked:
+            self.say_notice(tr("No se pudo completar:") + " " + error if error else tr("Ya tenés la última versión."))
+
+    def install_update(self):
+        self.updating = True
+        self.update_btn.setEnabled(False)
+        self.update_later.setEnabled(False)
+        info = self.new_version
+        Job(lambda: update.download(info, self.bus.update.emit), self.on_downloaded)
+
+    def on_downloaded(self, path, error):
+        if not error:
+            try:
+                update.install(path)
+                self.close()
+                return
+            except OSError as e:
+                error = str(e)
+        self.updating = False
+        self.update_btn.setEnabled(True)
+        self.update_later.setEnabled(True)
+        self.update_btn.setText(f"{tr('Reintentar')} · OrbWisp {self.new_version['version']}")
+        self.say_notice(tr("No se pudo completar:") + " " + error)
 
     def show_bubble(self):
         if self.picker_panel:

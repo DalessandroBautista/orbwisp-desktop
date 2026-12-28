@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu dil üçün nitqin tanınması yoxdur. You can type or choose another voice language.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Yenilə",
+ "Buscar actualizaciones": "Yeniləmələri yoxla",
+ "Buscar actualizaciones al abrir": "Açılışda yeniləmələri yoxla",
+ "Ya tenés la última versión.": "Artıq ən son versiyanız var."
 }

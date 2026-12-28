@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Selle keele kõnetuvastus puudub. Saate trükkida või valida mõne muu häälekeele.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Uuenda",
+ "Buscar actualizaciones": "Otsi uuendusi",
+ "Buscar actualizaciones al abrir": "Otsi uuendusi käivitamisel",
+ "Ya tenés la última versión.": "Sul on juba uusim versioon."
 }

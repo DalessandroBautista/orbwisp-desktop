@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "এই ভাষার জন্য কোন বক্তৃতা স্বীকৃতি নেই। আপনি অন্য ভয়েস ভাষা টাইপ বা চয়ন করতে পারেন।",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "আপডেট করুন",
+ "Buscar actualizaciones": "আপডেট খুঁজুন",
+ "Buscar actualizaciones al abrir": "চালুর সময় আপডেট খুঁজুন",
+ "Ya tenés la última versión.": "আপনার কাছে ইতিমধ্যে সর্বশেষ সংস্করণ আছে।"
 }

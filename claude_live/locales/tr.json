@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu dil için konuşma tanıma özelliği yoktur. Başka bir ses dili yazabilir veya seçebilirsiniz.",
  "Palabras de voz": "Sesli sözcükler",
  "Palabra de activación": "Uyandırma sözcüğü",
- "Pausar y reanudar por voz": "Sesle duraklat ve devam et"
+ "Pausar y reanudar por voz": "Sesle duraklat ve devam et",
+ "Actualizar": "Güncelle",
+ "Buscar actualizaciones": "Güncellemeleri denetle",
+ "Buscar actualizaciones al abrir": "Açılışta güncellemeleri denetle",
+ "Ya tenés la última versión.": "Zaten en son sürüme sahipsiniz."
 }

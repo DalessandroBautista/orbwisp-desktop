@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Er is geen spraakherkenning voor deze taal. U kunt typen of een andere stemtaal kiezen.",
  "Palabras de voz": "Spraakwoorden",
  "Palabra de activación": "Activeringswoord",
- "Pausar y reanudar por voz": "Pauzeren en hervatten met je stem"
+ "Pausar y reanudar por voz": "Pauzeren en hervatten met je stem",
+ "Actualizar": "Bijwerken",
+ "Buscar actualizaciones": "Controleren op updates",
+ "Buscar actualizaciones al abrir": "Bij het opstarten controleren op updates",
+ "Ya tenés la última versión.": "Je hebt al de nieuwste versie."
 }

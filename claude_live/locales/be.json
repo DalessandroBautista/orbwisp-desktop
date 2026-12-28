@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Для гэтай мовы не існуе распазнавання маўлення. Вы можаце ўвесці або выбраць іншую мову голасу.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Абнавіць",
+ "Buscar actualizaciones": "Праверыць абнаўленні",
+ "Buscar actualizaciones al abrir": "Правяраць абнаўленні пры запуску",
+ "Ya tenés la última versión.": "У вас ужо апошняя версія."
 }

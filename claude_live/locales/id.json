@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Tidak ada pengenalan ucapan untuk bahasa ini. Anda dapat mengetik atau memilih bahasa suara lainnya.",
  "Palabras de voz": "Kata suara",
  "Palabra de activación": "Kata pengaktif",
- "Pausar y reanudar por voz": "Jeda dan lanjutkan dengan suara"
+ "Pausar y reanudar por voz": "Jeda dan lanjutkan dengan suara",
+ "Actualizar": "Perbarui",
+ "Buscar actualizaciones": "Periksa pembaruan",
+ "Buscar actualizaciones al abrir": "Periksa pembaruan saat dibuka",
+ "Ya tenés la última versión.": "Anda sudah memiliki versi terbaru."
 }

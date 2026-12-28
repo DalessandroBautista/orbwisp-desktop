@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Hizkuntza honetarako ez dago hizketa-aitorpenik. Beste ahots-hizkuntza bat idatzi edo hauta dezakezu.",
  "Palabras de voz": "Ahots-hitzak",
  "Palabra de activación": "Aktibazio-hitza",
- "Pausar y reanudar por voz": "Ahotsez pausatu eta berrekin"
+ "Pausar y reanudar por voz": "Ahotsez pausatu eta berrekin",
+ "Actualizar": "Eguneratu",
+ "Buscar actualizaciones": "Bilatu eguneratzeak",
+ "Buscar actualizaciones al abrir": "Bilatu eguneratzeak irekitzean",
+ "Ya tenés la última versión.": "Azken bertsioa duzu dagoeneko."
 }

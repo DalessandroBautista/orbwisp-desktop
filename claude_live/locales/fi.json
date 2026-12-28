@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Tällä kielellä ei ole puheentunnistusta. Voit kirjoittaa tai valita toisen puhekielen.",
  "Palabras de voz": "Ääniohjaussanat",
  "Palabra de activación": "Herätesana",
- "Pausar y reanudar por voz": "Tauko ja jatko äänellä"
+ "Pausar y reanudar por voz": "Tauko ja jatko äänellä",
+ "Actualizar": "Päivitä",
+ "Buscar actualizaciones": "Tarkista päivitykset",
+ "Buscar actualizaciones al abrir": "Tarkista päivitykset käynnistettäessä",
+ "Ya tenés la última versión.": "Sinulla on jo uusin versio."
 }

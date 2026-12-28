@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu dil üçin söz tanamak ýok. Başga ses dilini ýazyp ýa-da saýlap bilersiňiz.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Täzele",
+ "Buscar actualizaciones": "Täzelenmeleri barla",
+ "Buscar actualizaciones al abrir": "Açylanda täzelenmeleri barla",
+ "Ya tenés la última versión.": "Sizde eýýäm iň soňky wersiýa bar."
 }

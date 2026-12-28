@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Ne postoji prepoznavanje govora za ovaj jezik. Možete tipkati ili odabrati drugi govorni jezik.",
  "Palabras de voz": "Glasovne riječi",
  "Palabra de activación": "Riječ za aktivaciju",
- "Pausar y reanudar por voz": "Pauza i nastavak glasom"
+ "Pausar y reanudar por voz": "Pauza i nastavak glasom",
+ "Actualizar": "Ažuriraj",
+ "Buscar actualizaciones": "Provjeri ažuriranja",
+ "Buscar actualizaciones al abrir": "Provjeri ažuriranja pri pokretanju",
+ "Ya tenés la última versión.": "Već imate najnoviju verziju."
 }

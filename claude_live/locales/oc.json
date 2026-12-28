@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "I a pas cap de reconeissença vocala per aquesta lenga. Podètz picar o causir una autra lenga vocala.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Metre a jorn",
+ "Buscar actualizaciones": "Cercar de mesas a jorn",
+ "Buscar actualizaciones al abrir": "Cercar de mesas a jorn a la dobertura",
+ "Ya tenés la última versión.": "Avètz ja la darrièra version."
 }

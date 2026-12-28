@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "මෙම භාෂාව සඳහා කථන හඳුනාගැනීමක් නොමැත. ඔබට වෙනත් හඬ භාෂාවක් ටයිප් කිරීමට හෝ තෝරා ගැනීමට හැකිය.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "යාවත්කාලීන කරන්න",
+ "Buscar actualizaciones": "යාවත්කාලීන සොයන්න",
+ "Buscar actualizaciones al abrir": "විවෘත කරන විට යාවත්කාලීන සොයන්න",
+ "Ya tenés la última versión.": "ඔබට දැනටමත් නවතම අනුවාදය ඇත."
 }

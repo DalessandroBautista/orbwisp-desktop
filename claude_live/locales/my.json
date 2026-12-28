@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ဤဘာသာစကားအတွက် စကားပြောအသိအမှတ်ပြုခြင်း မရှိပါ။ သင်သည် အခြားအသံဘာသာစကားကို ရိုက်ထည့်နိုင်သည် သို့မဟုတ် ရွေးချယ်နိုင်သည်။",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "အပ်ဒိတ်လုပ်ရန်",
+ "Buscar actualizaciones": "အပ်ဒိတ်များ ရှာရန်",
+ "Buscar actualizaciones al abrir": "ဖွင့်ချိန်တွင် အပ်ဒိတ်များ ရှာရန်",
+ "Ya tenés la última versión.": "သင့်တွင် နောက်ဆုံးဗားရှင်း ရှိပြီးဖြစ်သည်။"
 }

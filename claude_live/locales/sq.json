@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Nuk ka njohje të të folurit për këtë gjuhë. Mund të shkruani ose të zgjidhni një gjuhë tjetër zanore.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Përditëso",
+ "Buscar actualizaciones": "Kontrollo për përditësime",
+ "Buscar actualizaciones al abrir": "Kontrollo për përditësime në nisje",
+ "Ya tenés la última versión.": "E ke tashmë versionin më të fundit."
 }

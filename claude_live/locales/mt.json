@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "M'hemm l-ebda rikonoxximent tad-diskors għal din il-lingwa. Tista' ttajpja jew tagħżel lingwa oħra tal-vuċi.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Aġġorna",
+ "Buscar actualizaciones": "Fittex aġġornamenti",
+ "Buscar actualizaciones al abrir": "Fittex aġġornamenti meta tiftaħ",
+ "Ya tenés la última versión.": "Diġà għandek l-aħħar verżjoni."
 }

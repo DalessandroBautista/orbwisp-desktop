@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "W tym języku nie ma funkcji rozpoznawania mowy. Możesz wpisać lub wybrać inny język głosowy.",
  "Palabras de voz": "Słowa głosowe",
  "Palabra de activación": "Słowo aktywujące",
- "Pausar y reanudar por voz": "Pauza i wznawianie głosem"
+ "Pausar y reanudar por voz": "Pauza i wznawianie głosem",
+ "Actualizar": "Aktualizuj",
+ "Buscar actualizaciones": "Sprawdź aktualizacje",
+ "Buscar actualizaciones al abrir": "Sprawdzaj aktualizacje przy uruchomieniu",
+ "Ya tenés la última versión.": "Masz już najnowszą wersję."
 }

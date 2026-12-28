@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Tsy misy fanekena kabary ho an'ity fiteny ity. Afaka mitendry na misafidy fiteny hafa amin'ny feo ianao.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Havaozy",
+ "Buscar actualizaciones": "Hitady fanavaozana",
+ "Buscar actualizaciones al abrir": "Hitady fanavaozana rehefa manokatra",
+ "Ya tenés la última versión.": "Efa manana ny kinova farany ianao."
 }

@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Bu til uchun nutqni aniqlash imkoniyati mavjud emas. Siz boshqa ovozli tilni yozishingiz yoki tanlashingiz mumkin.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Yangilash",
+ "Buscar actualizaciones": "Yangilanishlarni tekshirish",
+ "Buscar actualizaciones al abrir": "Ochilganda yangilanishlarni tekshirish",
+ "Ya tenés la última versión.": "Sizda allaqachon eng soʻnggi versiya bor."
 }

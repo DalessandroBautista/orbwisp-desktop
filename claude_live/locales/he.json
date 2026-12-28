@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "אין זיהוי דיבור לשפה זו. אתה יכול להקליד או לבחור שפה קולית אחרת.",
  "Palabras de voz": "מילות קול",
  "Palabra de activación": "מילת הפעלה",
- "Pausar y reanudar por voz": "השהיה והמשך בקול"
+ "Pausar y reanudar por voz": "השהיה והמשך בקול",
+ "Actualizar": "עדכון",
+ "Buscar actualizaciones": "חיפוש עדכונים",
+ "Buscar actualizaciones al abrir": "חיפוש עדכונים בהפעלה",
+ "Ya tenés la última versión.": "כבר יש לך את הגרסה האחרונה."
 }

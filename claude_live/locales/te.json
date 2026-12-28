@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ఈ భాషకు ప్రసంగ గుర్తింపు లేదు. మీరు మరొక వాయిస్ భాషను టైప్ చేయవచ్చు లేదా ఎంచుకోవచ్చు.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "నవీకరించు",
+ "Buscar actualizaciones": "నవీకరణల కోసం చూడు",
+ "Buscar actualizaciones al abrir": "ప్రారంభంలో నవీకరణల కోసం చూడు",
+ "Ya tenés la última versión.": "మీ వద్ద ఇప్పటికే తాజా వెర్షన్ ఉంది."
 }

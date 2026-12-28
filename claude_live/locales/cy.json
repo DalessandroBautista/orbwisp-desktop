@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "Nid oes unrhyw adnabyddiaeth lleferydd ar gyfer yr iaith hon. Gallwch deipio neu ddewis iaith lais arall.",
  "Palabras de voz": "Voice words",
  "Palabra de activación": "Wake word",
- "Pausar y reanudar por voz": "Pause and resume by voice"
+ "Pausar y reanudar por voz": "Pause and resume by voice",
+ "Actualizar": "Diweddaru",
+ "Buscar actualizaciones": "Chwilio am ddiweddariadau",
+ "Buscar actualizaciones al abrir": "Chwilio am ddiweddariadau wrth agor",
+ "Ya tenés la última versión.": "Mae'r fersiwn ddiweddaraf gennych eisoes."
 }

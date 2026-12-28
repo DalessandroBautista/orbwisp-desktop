@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "這種語言沒有語音辨識功能。您可以鍵入或選擇其他語音語言。",
  "Palabras de voz": "語音詞",
  "Palabra de activación": "喚醒詞",
- "Pausar y reanudar por voz": "語音暫停與恢復"
+ "Pausar y reanudar por voz": "語音暫停與恢復",
+ "Actualizar": "更新",
+ "Buscar actualizaciones": "檢查更新",
+ "Buscar actualizaciones al abrir": "啟動時檢查更新",
+ "Ya tenés la última versión.": "已是最新版本。"
 }

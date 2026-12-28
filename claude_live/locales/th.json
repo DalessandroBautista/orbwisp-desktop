@@ -331,5 +331,9 @@
  "No hay reconocimiento de voz para este idioma. Puedes escribir o elegir otro idioma de voz.": "ไม่มีการรู้จำคำพูดสำหรับภาษานี้ คุณสามารถพิมพ์หรือเลือกภาษาเสียงอื่นได้",
  "Palabras de voz": "คำสั่งเสียง",
  "Palabra de activación": "คำปลุก",
- "Pausar y reanudar por voz": "หยุดชั่วคราวและเริ่มต่อด้วยเสียง"
+ "Pausar y reanudar por voz": "หยุดชั่วคราวและเริ่มต่อด้วยเสียง",
+ "Actualizar": "อัปเดต",
+ "Buscar actualizaciones": "ตรวจหาอัปเดต",
+ "Buscar actualizaciones al abrir": "ตรวจหาอัปเดตเมื่อเปิดแอป",
+ "Ya tenés la última versión.": "คุณใช้เวอร์ชันล่าสุดอยู่แล้ว"
 }
