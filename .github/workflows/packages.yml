@@ -14,10 +14,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         with:
           enable-cache: false
       - if: runner.os == 'Linux'
@@ -61,12 +61,12 @@ jobs:
           STORE_PUBLISHER_NAME: ${{ vars.STORE_PUBLISHER_NAME }}
         run: ./empaquetar/msix.ps1 -Test
       - if: runner.os == 'Windows'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: Store-msix
           path: build/store/*.msix
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: OrbWisp-${{ runner.os }}
           path: dist/*
@@ -78,21 +78,23 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         with:
           enable-cache: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: release
           pattern: OrbWisp-*
           merge-multiple: true
+      # Installed before the key is available; uv.lock pins every hash.
+      - run: uv sync --frozen
       - name: Sign the update manifest
         env:
           ORBWISP_UPDATER_KEY: ${{ secrets.ORBWISP_UPDATER_KEY }}
-        run: uv run --frozen python empaquetar/firmar.py release "${GITHUB_REF_NAME#v}"
+        run: .venv/bin/python empaquetar/firmar.py release "${GITHUB_REF_NAME#v}"
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
