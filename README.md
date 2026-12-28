@@ -47,7 +47,7 @@ Para publicar: subir la versión en `pyproject.toml` y `claude_live/__init__.py`
 
 En la barra de título, **—** minimiza la ventana al sistema. El **círculo** deja una burbuja flotante, verde en automático y azul en manual. Arrastrala para moverla o hacé clic para volver. Si llega un pedido de permiso mientras usás la burbuja, se vuelve a abrir la ventana.
 
-En X11, la burbuja reserva **Alt + N** mientras está visible si la combinación está libre, aunque los atajos globales estén desactivados. Al volver se respeta tu preferencia. La ventana principal también muestra el modo en verde o azul.
+En Windows y X11, la burbuja reserva **Alt + N** mientras está visible si la combinación está libre, aunque los atajos globales estén desactivados. Al volver se respeta tu preferencia. La ventana principal también muestra el modo en verde o azul.
 
 Ambas opciones mantienen los ajustes de micrófono y pantalla. Para dejar de escuchar, apagá el micrófono.
 
@@ -59,7 +59,7 @@ Ambas opciones mantienen los ajustes de micrófono y pantalla. Para dejar de esc
 | Alt + N | Alternar entre «Detecta cuándo termino» y «Hasta que yo avise». Terminá el turno antes de cambiar. |
 | Alt + Shift + M | En modo manual, empezar a hablar y volver a pulsar para enviar. Activa el micrófono si estaba apagado. |
 
-En macOS usá Opción en lugar de Alt. En X11 podés activar **Opciones → Atajos de teclado → Usar también desde otras ventanas**. Si otra aplicación ocupa una combinación, los tres atajos quedan disponibles sólo dentro de OrbWisp.
+En macOS usá Opción en lugar de Alt. En Windows y X11 funcionan desde cualquier programa; se desactiva en **Opciones → Atajos de teclado → Usar también desde otras ventanas**. Si otra aplicación ocupa una combinación, los tres atajos quedan disponibles sólo dentro de OrbWisp.
 
 ## Privacidad y controles
 

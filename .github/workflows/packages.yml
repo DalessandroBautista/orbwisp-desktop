@@ -27,7 +27,10 @@ jobs:
       - run: uv sync --frozen
       - run: uv run --frozen python -m unittest tests.test_i18n tests.test_update
       - if: runner.os == 'Windows'
-        run: ./empaquetar/windows.ps1
+        run: |
+          uv run --frozen python -m unittest tests.test_logic.Desktop.test_windows_global_keys
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./empaquetar/windows.ps1
       - if: runner.os == 'macOS'
         run: bash empaquetar/mac.sh
       - if: runner.os == 'Linux'

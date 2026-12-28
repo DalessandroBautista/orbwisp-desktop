@@ -194,7 +194,7 @@ class Window(QMainWindow):
         self.shortcuts = Shortcuts(self, (self.toggle_mic, self.toggle_mode, self.toggle_record))
         self.global_keys.setVisible(self.shortcuts.supported)
         self.global_keys.toggled.connect(self.configure_keys)
-        self.global_keys.setChecked(self.shortcuts.supported and self.cfg.get("global_keys", False))
+        self.global_keys.setChecked(self.shortcuts.supported and self.cfg.get("global_keys", True))
         self.apply()
         if self.available:
             self.check_name()
@@ -302,12 +302,15 @@ class Window(QMainWindow):
         # Renombrar el botón enfocado al detectar voz hace que AT-SPI lo anuncie.
         self.actions_stack = QStackedWidget()
         self.voice_actions = {}
-        for label in ("Silenciar", "Activar micrófono", "Ya terminé", "Hablar", "Enviar audio",
+        for label in ("Silenciar", "Activar micrófono", "Hablar", "Enviar audio",
                       "Interrumpir y hablar", "Idioma y voz"):
             button = QPushButton(tr(label), objectName="voiceAction", clicked=self.on_main)
             button.setFocusPolicy(Qt.TabFocus)
             button.setProperty("manual", label in ("Hablar", "Enviar audio", "Interrumpir y hablar"))
             button.setProperty("rec", label == "Enviar audio")
+            button.setProperty("muted", label == "Activar micrófono")
+            if label in ("Silenciar", "Activar micrófono"):
+                button.setToolTip(tr("Alt+M · Activar o silenciar el micrófono"))
             if button.property("manual"):
                 button.setToolTip(tr("Alt+Shift+M · Hablar o enviar en modo manual"))
             self.actions_stack.addWidget(button)
@@ -699,17 +702,12 @@ class Window(QMainWindow):
         if not self.available:
             self.pick_model()
             return
+        if not self.cfg["manual"]:
+            self.toggle_mic()  # silencia siempre, también a mitad de una frase
+            return
         if not self.cfg["mic"]:
             self.boxes["mic"].setChecked(True)
-            if not self.cfg["manual"]:
-                return
         if not self.ready():
-            return
-        if not self.cfg["manual"]:
-            if self.ears.engaged():
-                self.ears.finish()  # sin esperar el silencio
-            else:
-                self.boxes["mic"].setChecked(False)
             return
         if self.ears.recording:
             self.ears.finish()
@@ -729,6 +727,9 @@ class Window(QMainWindow):
     def on_side(self):
         if self.ears.recording:
             self.ears.finish(discard=True)
+        elif self.side_action == "Ya terminé":
+            if self.ears.engaged():
+                self.ears.finish()  # sin esperar el silencio
         else:
             self.cut()
         self.refresh()
@@ -971,10 +972,10 @@ class Window(QMainWindow):
         self.eyes.screens = [(g.x() * k, g.y() * k, g.width() * k, g.height() * k) for s in QApplication.screens()
                              for g, k in ((s.geometry(), s.devicePixelRatio()),)]
 
-        awake = self.is_awake()
-        if awake != getattr(self, "was_awake", awake):
+        now = self.is_awake(), self.ears.engaged()  # «Ya terminé» sigue al micrófono
+        if now != getattr(self, "was", now):
             self.refresh()
-        self.was_awake = awake
+        self.was = now
         # Si lo que lo calló era un ruido (no quedó nada por transcribir), sigue hablando.
         now = time.monotonic()
         if not self.mouth.paused or self.ears.engaged() or self.ears.recording:
@@ -1292,7 +1293,7 @@ class Window(QMainWindow):
 
     # --- dibujo
     def on_talking(self, on):
-        self.is_talking = on
+        self.is_talking = on and not self.ears.muted  # el aviso puede llegar después de silenciar
         self.refresh()
 
     def on_speaking(self, on):
@@ -1396,13 +1397,17 @@ class Window(QMainWindow):
         elif manual:
             action = "Enviar audio" if rec else "Interrumpir y hablar" if busy and not self.asks else "Hablar"
         else:
-            action = ("Ya terminé" if self.ears.engaged() else "Silenciar") if self.cfg["mic"] else "Activar micrófono"
+            action = "Silenciar" if self.cfg["mic"] else "Activar micrófono"
         self.main_btn = self.voice_actions[action]
         self.actions_stack.setCurrentWidget(self.main_btn)
         self.actions_stack.setEnabled(ready or not STT)
-        self.side_btn.setText(tr("Descartar") if rec else tr("Interrumpir"))
-        self.side_btn.setVisible((rec or busy) and not self.asks)
-        self.side_btn.setEnabled(rec or busy)
+        # En automático queda siempre a la vista: si apareciera al hablar, movería «Silenciar» bajo el cursor.
+        hearing = not manual and not self.ears.muted
+        cuts = busy and not self.asks
+        self.side_action = "Descartar" if rec else "Interrumpir" if cuts or not hearing else "Ya terminé"
+        self.side_btn.setText(tr(self.side_action))
+        self.side_btn.setVisible((hearing or rec or busy) and not self.asks)
+        self.side_btn.setEnabled(rec or cuts or hearing and self.ears.engaged())
 
     def add(self, who, text):
         self.log.append((who, text))

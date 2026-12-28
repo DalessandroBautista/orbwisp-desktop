@@ -566,10 +566,23 @@ class Desktop(unittest.TestCase):
         self.assertEqual(mute.text(), self.ui.tr("Silenciar"))
         QTest.mouseClick(w.main_btn, Qt.LeftButton)
         self.assertIs(w.main_btn, mute)
+        # A mitad de una frase, «Silenciar» sigue en el mismo lugar y silencia.
+        self.assertFalse(w.side_btn.isEnabled())
+        before = w.actions_stack.geometry()
         w.ears._live = True
-        w.refresh()
-        self.assertIsNot(w.main_btn, mute)
-        self.assertEqual(mute.text(), self.ui.tr("Silenciar"))
+        w.on_talking(True)
+        self.app.processEvents()
+        self.assertIs(w.main_btn, mute)
+        self.assertEqual(w.actions_stack.geometry(), before)
+        QTest.mouseClick(w.side_btn, Qt.LeftButton)
+        self.assertIsNotNone(w.ears._end_at)
+        self.assertFalse(w.ears.muted)
+        QTest.mouseClick(mute, Qt.LeftButton)
+        self.assertTrue(w.ears.muted)
+        self.assertFalse(w.ears.engaged())
+        w.on_talking(True)  # aviso atrasado del micrófono
+        self.assertFalse(w.is_talking)
+        self.assertEqual(w.caption.text(), self.ui.tr("Micrófono apagado"))
         w.mouth.say.assert_not_called()
 
     def test_bubble_shortcut_scope(self):
@@ -630,6 +643,25 @@ class Desktop(unittest.TestCase):
         press(Qt.Key_N)
         self.assertFalse(w.ears.manual)
         self.assertEqual(w.entry.text(), "")
+
+    @unittest.skipUnless(os.name == "nt", "registro de atajos de Windows")
+    def test_windows_global_keys(self):
+        import ctypes
+        from PySide6.QtTest import QTest
+        from claude_live import shortcuts
+
+        heard, taken = mock.Mock(), mock.Mock()
+        keys, other = shortcuts.WindowsKeys(), shortcuts.WindowsKeys()
+        self.addCleanup(other.close)
+        self.assertTrue(keys.add("M", heard))
+        self.assertFalse(other.add("M", taken))
+        press = ctypes.windll.user32.keybd_event
+        for key, up in ((0x12, 0), (ord("M"), 0), (ord("M"), 2), (0x12, 2)):
+            press(key, 0, up, 0)
+        QTest.qWait(300)
+        heard.assert_called_once_with()
+        keys.close()
+        self.assertTrue(other.add("M", taken))  # al cerrar queda libre
 
     def test_zone_is_one_shot(self):
         w = self.window()

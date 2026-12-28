@@ -88,6 +88,8 @@ QPushButton#voiceAction { background: #63e59c; color: #131712; border: none; bor
 QPushButton#voiceAction:hover { background: #8af5ba; }
 QPushButton#voiceAction:focus { border: 2px solid #69bb78; padding: 6px 12px; }
 QPushButton#voiceAction:disabled { background: #303a36; color: #a3b2a9; }
+QPushButton#voiceAction[muted="true"]:enabled { background: #3a2226; color: #ffb3ba; border: 1px solid #ff7b88; }
+QPushButton#voiceAction[muted="true"]:hover { background: #4d2a30; }
 QPushButton#voiceAction[manual="true"]:enabled { background: #58afff; }
 QPushButton#voiceAction[manual="true"]:hover { background: #89c9ff; }
 QPushButton#voiceAction[manual="true"]:focus { border-color: #a5d8ff; }
