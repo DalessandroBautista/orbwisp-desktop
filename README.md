@@ -1,6 +1,6 @@
 # OrbWisp
 
-[Website · Download · Languages](https://orbwisp.vercel.app/#download)
+[Website · Download · Languages](https://orbwisp.com/#download)
 
 Free, open-source voice assistant for Windows, macOS and Linux. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and sign in to a supported AI CLI. From this folder run `uv run --frozen python -m claude_live`. On Linux, install PulseAudio utilities, PipeWire, libsecret tools, FFmpeg and Qt system libraries first.
 
